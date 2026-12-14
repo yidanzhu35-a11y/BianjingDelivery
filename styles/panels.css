@@ -1,0 +1,48 @@
+dialog {
+  width:55cqw;
+  max-height:51cqw;
+  padding:2.1cqw 2.65cqw;
+  border: .32cqw double #bc915b;
+  border-radius:.64cqw;
+  color:#452d1e;
+  background:linear-gradient(112deg,#fff9e7,#f9edd2 76%,#efdbb0);
+  font-size:1.45cqw;
+  line-height:1.65;
+  box-shadow:0 1cqw 4cqw #15272259;
+  text-align:center;
+}
+dialog::backdrop {background:#08181877;backdrop-filter:blur(3px)}
+h2,h3,p {margin:0}
+h2 {font-size:2.15cqw;letter-spacing:.1em;color:var(--ink);margin-bottom:1cqw}
+h3 {font-size:1.85cqw;color:var(--red)}
+.exit {position:absolute;top:.7cqw;right:.95cqw;font-size:2.3cqw;line-height:1;width:3cqw;height:3cqw}
+.actions,.facts,.suspects {display:flex; gap:.8cqw;flex-wrap:wrap;justify-content:center;margin-top:1.4cqw}
+.actions:empty {display:none}
+dialog button:not(.exit) {
+  background:#fff8e2;
+  border:1px solid #bd9a68;
+  padding:.54cqw 1.18cqw;
+  border-radius:.42cqw;
+  font-size:1.33cqw;
+  color:#503623;
+}
+dialog button:not(.exit):hover {background:#ffedbb;filter:none}
+dialog button:is(.primary,[aria-pressed=true],.selected):not(.exit) {background:#16534b;color:#fff2ce;border-color:#17433b}
+dialog p+p {margin-top:.9cqw}
+.talk {width:62cqw;text-align:left;min-height:18cqw}
+.talk.illustrated {padding-left:18cqw}
+.talk .actions {justify-content:flex-start}
+.portrait {position:absolute;bottom:0;left:1cqw;width:16cqw;height:96%;object-fit:contain;object-position:center bottom}
+.notes, table,article {text-align:left}
+.notes {border-left:.28cqw solid #b49460;padding-left:1.3cqw}
+table {width:100%;margin:1cqw 0;border-collapse:collapse}
+th,td {border-bottom:1px solid #d8c29a;padding:.35cqw .8cqw}
+th {color:var(--ink);background:#ebdaba}
+.book {display:grid;grid-template-columns:14cqw 1fr;gap:2cqw}
+aside {display:grid;gap:.55cqw;align-content:start}
+article {min-height:25cqw;border-left:1px solid #c5a16a;padding-left:2cqw;font-size:1.3cqw}
+article img {width:100%;height:11cqw;object-fit:contain;margin:.7cqw 0;display:block}
+article small {display:block;color:#755533;margin-top:1cqw}
+.receipt img {height:12cqw}
+.suspects img {display:block;margin:auto;height:11cqw}
+.facts button:not(.exit) {padding:.4cqw .8cqw}

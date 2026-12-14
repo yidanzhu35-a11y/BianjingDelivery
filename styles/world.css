@@ -1,0 +1,148 @@
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+:root {
+  --cream:#fff5d9;
+  --ink:#173d39;
+  --gold:#f8ce7e;
+  --red:#a63f24;
+  --night:#102f30ed;
+  --serif:"STKaiti","Kaiti SC","KaiTi","Songti SC","SimSun",serif;
+}
+body {
+  margin:0;
+  background:#102626;
+  height:100dvh;
+  display:grid;
+  place-items:center;
+  color:var(--cream);
+  font-family:var(--serif);
+}
+#game {
+  width:min(100vw,177.7778dvh);
+  aspect-ratio:16/9;
+  position:relative;
+  overflow:hidden;
+  container-type:size;
+  font-size:1.45vw;
+  user-select:none;
+}
+button {
+  cursor:pointer;
+  color:inherit;
+  font:inherit;
+  background:transparent;
+  border:none;
+  padding:0;
+  transition:filter .15s,background-color .15s,box-shadow .15s;
+}
+button:hover { filter:brightness(1.14) }
+button:focus-visible { outline:.23cqw solid #ea932b; outline-offset:.16cqw }
+#cover,#world,#actors,#rain { position:absolute; inset:0; background-size:cover }
+#cover {
+  background-image:linear-gradient(90deg,rgba(13,39,36,.87),rgba(18,48,44,.6) 33%,transparent 65%),
+    linear-gradient(transparent 66%,#253b3277),url(../assets/scenes/market.webp);
+}
+.lead {
+  position:absolute;
+  height:53%;
+  bottom:7%;
+  left:69%;
+  transform:scaleX(-1);
+  filter:drop-shadow(0 1cqw .65cqw #3b281c69);
+}
+#cover::before,.player::before,.npc::before {
+  content:"";
+  position:absolute;
+  background:radial-gradient(ellipse,#2e190c91,transparent 70%);
+  width:126%;height:10%;left:-13%;bottom:-4%;
+}
+#cover::before {width:15%;left:67%;bottom:4%}
+.title { position:absolute; left:8%; top:24%; text-shadow:0 .3cqw 1cqw #192921 }
+.series { color:var(--gold); font-size:1.6cqw; letter-spacing:.44em; display:flex; align-items:center; gap:1.4cqw }
+.series::before { content:""; width:4cqw; height:1px; background:currentColor }
+h1 { font-size:9cqw; letter-spacing:.025em; line-height:1.2; margin:1.3cqw 0 5.4cqw; font-weight:900 }
+h1 small {
+  display:inline-block;
+  color:#fff2ca;
+  vertical-align:top;
+  background:#b74423;
+  font-size:2.1cqw;
+  line-height:1;
+  padding:.4cqw;
+  margin:.9cqw 0 0 1.2cqw;
+  border:1px solid #fec496;
+  outline:.22cqw solid #b74423;
+  transform:rotate(5deg);
+  text-shadow:none;
+}
+#cover button {
+  font-size:1.65cqw;
+  font-weight:bold;
+  padding:1.05cqw 2.75cqw;
+  border-radius:.35cqw;
+}
+#start {
+  color:#472512;
+  background:linear-gradient(135deg,#ffebaf,#f4bc68);
+  outline:1px solid #926234;
+  outline-offset:-.36cqw;
+  box-shadow:0 .4cqw 1.5cqw #1d211a7a;
+}
+#guide {text-decoration:underline; text-underline-offset:.55em; text-decoration-thickness:1px}
+#rain {
+  pointer-events:none;
+  background:repeating-linear-gradient(102deg,transparent 0 31px,#ffffff2e 32px,transparent 33px 68px);
+  mask-image:repeating-linear-gradient(0deg,transparent 0 67px,black 73px,transparent 86px 129px);
+  opacity:.42;
+  animation:shower .72s linear infinite;
+}
+@keyframes shower {to {mask-position:0 129px}}
+#world {font-size:1.35cqw}
+header,footer {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  position:absolute;
+  left:2.2%;right:2.2%;top:3.8%;
+  pointer-events:none;
+}
+#actors {isolation:isolate; cursor:crosshair}
+nav, #mission,footer span,#routes button,output:not(:empty) {
+  background:var(--night);
+  border:1px solid #e5be73ac;
+  box-shadow:0 .2cqw .55cqw #2c201d45;
+  border-radius:.45cqw;
+  padding:.85cqw 1.3cqw;
+}
+nav {display:flex;padding:0;pointer-events:auto}
+nav button {padding:.85cqw 1.2cqw}
+nav button+button {border-left:1px solid #d2ae7159}
+nav button:hover,#routes button:hover { background:#245754 }
+#place,#money {color:var(--gold)}
+#place {margin-right:1.4cqw}
+footer {top:auto;bottom:2%;font-size:1.16cqw;align-items:end}
+footer span {padding:.52cqw 1.1cqw}
+#routes button {position:absolute;top:54%; font-size:1.38cqw; padding:.65cqw .95cqw}
+.west {left:0}
+.east {right:0}
+.npc,.player,.spot {position:absolute;transform:translate(-50%,-100%);height:27%}
+.npc img,.player img {height:100%;position:relative;display:block}
+.player {pointer-events:none}
+.player.moving img {animation:walk .32s ease-in-out infinite}
+@keyframes walk {50% {translate:0 -3%}}
+.spot {height:auto}
+.npc span,.spot span {
+  white-space:nowrap;
+  display:block;
+  color:white;
+  background:#302418e6;
+  border:1px solid #ffe5b1;
+  border-radius:1.5cqw;
+  font-size:1.22cqw;
+  padding:.42cqw .88cqw;
+}
+.npc span {position:absolute;bottom:104%;left:50%;transform:translateX(-50%)}
+.important span,.npc:hover span,.spot:hover span {background:var(--gold);color:#452813;font-weight:bold}
+.important span::before {content:"◆ ";color:var(--red)}
+output {position:absolute;bottom:14%;left:50%;transform:translateX(-50%);pointer-events:none;font-size:1.35cqw}
+@media(prefers-reduced-motion:reduce){* {animation:none!important}}

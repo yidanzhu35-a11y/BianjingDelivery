@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>雨落汴京 · 清明上河图里送外卖</title>
+  <link rel="stylesheet" href="styles/world.css">
+  <link rel="stylesheet" href="styles/panels.css">
+  <link rel="stylesheet" href="styles/puzzles.css">
+  <link rel="stylesheet" href="styles/review.css">
+</head>
+<body>
+<main id="game">
+  <section id="world" hidden>
+    <div id="actors"></div>
+    <header>
+      <div id="mission"><b id="place"></b><span id="goal"></span></div>
+      <nav>
+        <button id="clues">线索簿</button>
+        <button id="book">汴京见闻录</button>
+        <button id="help" aria-label="操作与菜单">？</button>
+      </nav>
+    </header>
+    <div id="routes"></div>
+    <footer><span id="hint"></span><span id="money"></span></footer>
+  </section>
+  <section id="cover">
+    <img class="lead" src="assets/cast/side.webp" alt="背着食盒的送餐姑娘">
+    <div class="title">
+      <div class="series">清明上河图里送外卖</div>
+      <h1>雨落汴京<small>壹</small></h1>
+      <button id="start">接下第一单　›</button>
+      <button id="guide">玩法说明</button>
+    </div>
+  </section>
+  <div id="rain"></div>
+  <dialog aria-labelledby="heading"></dialog>
+  <output role="status"></output>
+</main>
+<script src="src/core.js"></script>
+<script src="src/ui/journal.js"></script>
+<script src="src/ui/collection.js"></script>
+<script src="src/games/lunchbox.js"></script>
+<script src="src/games/sort.js"></script>
+<script src="src/games/delivery.js"></script>
+<script src="src/scenes/shop.js"></script>
+<script src="src/scenes/market.js"></script>
+<script src="src/scenes/bridge.js"></script>
+<script src="src/scenes/tea.js"></script>
+<script src="src/world.js"></script>
+<script src="src/review.js"></script>
+</body>
+</html>

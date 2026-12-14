@@ -1,0 +1,293 @@
+/* ============================================================
+   审阅工具（文字编辑 + 评论模式）——独立样式，rv- 前缀避免冲突
+   ============================================================ */
+
+/* 给游戏弹窗加定位上下文，仅用于承载浮层，不改变其视觉布局 */
+dialog { position: relative; }
+
+/* 编辑/评论时允许选中文字（游戏默认 user-select:none） */
+body.rv-editing #game,
+body.rv-commenting #game { user-select: text; }
+
+/* ---- 根容器：随游戏弹窗/主界面移动 ---- */
+.rv-root {
+  position: absolute;
+  z-index: 100;
+  pointer-events: none;
+  font-family: "STKaiti","Kaiti SC","KaiTi","Songti SC","SimSun",serif;
+  color: #452d1e;
+  /* 隔离游戏 dialog 的 text-align:center / line-height 继承 */
+  text-align: left;
+  line-height: 1.5;
+}
+.rv-root > * { pointer-events: auto; }
+
+/* 弹窗内：根容器只承载侧栏等覆盖层，工具条由 JS 定位到弹窗外侧 */
+.rv-root.in-dialog { top: .8cqw; left: .8cqw; right: .8cqw; bottom: .8cqw; }
+.rv-root.in-game { left: 0; right: 0; bottom: 2.2%; }
+
+/* ---- 工具条胶囊（fixed：弹窗打开时贴在弹窗边缘外部） ---- */
+.rv-bar {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: .25cqw;
+  width: max-content;
+  background: #102f30f2;
+  border: 1px solid #e5be73;
+  border-radius: .8cqw;
+  box-shadow: 0 .25cqw .8cqw #2c201d66;
+  padding: .35cqw .5cqw;
+}
+.rv-root .rv-bar-btn {
+  display: flex;
+  align-items: center;
+  gap: .35cqw;
+  padding: .55cqw .95cqw;
+  border-radius: .5cqw;
+  color: #fff2ce;
+  font-size: 1.1cqw;
+  line-height: 1;
+  white-space: nowrap;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.rv-root .rv-bar-btn:hover { background: #245754; filter: none; }
+.rv-root .rv-bar-btn.on { background: #16534b; color: #f8ce7e; }
+.rv-badge {
+  min-width: 1.7cqw;
+  padding: .1cqw .45cqw;
+  border-radius: 2cqw;
+  background: #b74423;
+  color: #fff;
+  font-size: .9cqw;
+  text-align: center;
+}
+.rv-sep { width: 1px; height: 1.6cqw; background: #d2ae7180; margin: 0 .3cqw; }
+
+/* ---- 评论面板（右侧固定侧栏，可突破游戏弹窗的边界） ---- */
+.rv-sheet {
+  position: fixed;
+  top: 7vh; bottom: 7vh; right: 3vw;
+  width: 27cqw;
+  min-width: 280px;
+  max-width: 430px;
+  display: none;
+  flex-direction: column;
+  background: linear-gradient(112deg,#fff9e7,#f9edd2 76%,#efdbb0);
+  border: .32cqw double #bc915b;
+  border-radius: .8cqw;
+  padding: 1.6cqw 2cqw;
+  overflow: hidden;
+}
+.rv-sheet.open { display: flex; }
+
+.rv-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+}
+.rv-sheet-title {
+  margin: 0;
+  font-size: 1.8cqw;
+  color: #173d39;
+  letter-spacing: .08em;
+}
+.rv-root .rv-close {
+  flex: none;
+  width: 3cqw; height: 3cqw;
+  border-radius: 50%;
+  border: 1px solid #bd9a68;
+  background: #fff8e2;
+  color: #503623;
+  font-size: 1.8cqw;
+  line-height: 1;
+  cursor: pointer;
+}
+.rv-root .rv-close:hover { background: #ffedbb; filter: none; }
+
+.rv-ctx-line {
+  margin: .9cqw 0 .4cqw;
+  font-size: 1.1cqw;
+  color: #755533;
+}
+.rv-ctx-line b { color: #a63f24; }
+
+.rv-tabs { display: flex; gap: .5cqw; margin-bottom: .9cqw; }
+.rv-root .rv-tab {
+  padding: .4cqw 1cqw;
+  border-radius: .5cqw;
+  border: 1px solid #bd9a68;
+  background: #fff8e2;
+  color: #503623;
+  font-size: 1.05cqw;
+  cursor: pointer;
+}
+.rv-root .rv-tab.on { background: #16534b; color: #fff2ce; border-color: #17433b; }
+
+/* 表单：标签与输入框同一行，紧凑布局 */
+.rv-form-row {
+  display: flex;
+  align-items: center;
+  gap: .8cqw;
+  margin-top: .7cqw;
+}
+.rv-form-top { align-items: flex-start; }
+.rv-form-label {
+  flex: none;
+  width: 3.2em;
+  padding-top: .55cqw;
+  font-size: 1.1cqw;
+  color: #503623;
+  text-align: justify;
+  text-align-last: justify;
+}
+.rv-form-top .rv-form-label { padding-top: .7cqw; }
+.rv-input, .rv-textarea {
+  flex: 1;
+  font: inherit;
+  font-size: 1.2cqw;
+  color: #452d1e;
+  border: 1px solid #bd9a68;
+  border-radius: .5cqw;
+  background: #fffdf5;
+  padding: .7cqw .9cqw;
+}
+.rv-input { height: 3.2cqw; }
+/* 意见框：初始单行，JS 随内容自动增高，到上限再滚动 */
+.rv-textarea {
+  resize: none;
+  min-height: 3.4cqw;
+  max-height: 16cqw;
+  overflow-y: hidden;
+  line-height: 1.5;
+}
+
+.rv-anchor {
+  display: none;
+  margin: .7cqw 0 0;
+  padding: .7cqw 1cqw;
+  border-left: .3cqw solid #b74423;
+  background: #f3e2c2;
+  border-radius: 0 .5cqw .5cqw 0;
+  font-size: 1.1cqw;
+}
+.rv-anchor.open { display: flex; justify-content: space-between; gap: 1cqw; align-items: flex-start; }
+.rv-anchor blockquote { margin: 0; color: #755533; }
+.rv-root .rv-anchor button {
+  flex: none;
+  border: none;
+  background: transparent;
+  color: #b74423;
+  font-size: 1cqw;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.rv-row-actions { display: flex; gap: .7cqw; margin-top: .9cqw; flex: none; }
+.rv-root .rv-btn {
+  padding: .6cqw 1.3cqw;
+  border-radius: .5cqw;
+  border: 1px solid #bd9a68;
+  background: #fff8e2;
+  color: #503623;
+  font-size: 1.1cqw;
+  cursor: pointer;
+}
+.rv-root .rv-btn:hover { background: #ffedbb; filter: none; }
+.rv-root .rv-btn.primary { background: #16534b; color: #fff2ce; border-color: #17433b; }
+
+.rv-list {
+  flex: 1;
+  overflow: auto;
+  margin-top: .6cqw;
+  padding-right: .5cqw;
+}
+.rv-empty { margin: 1.2cqw 0; text-align: center; color: #8a7155; font-size: 1.15cqw; }
+
+.rv-comment {
+  /* 重置游戏 panels.css 对 article 的全局样式（min-height:25cqw / 左边框 / 左缩进） */
+  min-height: 0;
+  border-left: none;
+  padding-left: 0;
+  padding: .7cqw 0;
+  border-top: 1px solid #d8c29a;
+}
+.rv-comment.resolved { opacity: .5; }
+.rv-comment-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1cqw;
+  font-size: 1cqw;
+  color: #8a7155;
+}
+.rv-comment-meta b { color: #452d1e; font-size: 1.15cqw; }
+.rv-comment-text { margin: .3cqw 0; font-size: 1.2cqw; line-height: 1.5; }
+.rv-root .rv-comment-quote {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: .25cqw 0;
+  padding: .45cqw .8cqw;
+  border-left: .3cqw solid #16534b;
+  background: #eef0e4;
+  border-radius: 0 .4cqw .4cqw 0;
+  color: #3d5a50;
+  font-size: 1.05cqw;
+  cursor: pointer;
+}
+.rv-root .rv-comment-quote:hover { background: #e2e8d8; filter: none; }
+.rv-comment-acts { display: flex; gap: .6cqw; }
+.rv-root .rv-mini-btn {
+  padding: .3cqw .8cqw;
+  border-radius: .4cqw;
+  border: 1px solid #c9b088;
+  background: transparent;
+  color: #755533;
+  font-size: 1cqw;
+  cursor: pointer;
+}
+.rv-root .rv-mini-btn:hover { background: #f3e2c2; filter: none; }
+
+.rv-hint { margin: .8cqw 0 0; font-size: .95cqw; color: #8a7155; line-height: 1.5; }
+
+/* ---- 选中文字后的浮动按钮 ---- */
+.rv-root .rv-sel-btn {
+  position: absolute;
+  display: none;
+  padding: .5cqw 1cqw;
+  border-radius: .5cqw;
+  background: #16534b;
+  color: #fff2ce;
+  border: 1px solid #e5be73;
+  font-size: 1.05cqw;
+  cursor: pointer;
+  box-shadow: 0 .3cqw 1cqw #0006;
+}
+.rv-root .rv-sel-btn.open { display: block; }
+.rv-root .rv-sel-btn:hover { filter: brightness(1.15); }
+
+/* ---- 轻提示 ---- */
+.rv-toast {
+  position: fixed;
+  left: 50%;
+  top: 9%;
+  transform: translateX(-50%);
+  display: none;
+  padding: .8cqw 1.6cqw;
+  border-radius: .6cqw;
+  background: #102f30f2;
+  color: #fff2ce;
+  border: 1px solid #e5be73;
+  font-size: 1.15cqw;
+  white-space: nowrap;
+}
+.rv-toast.show { display: block; }
+
+/* 引用定位的原生高亮 */
+::highlight(rv-location) {
+  background: rgba(248, 206, 126, .75);
+  color: #452d1e;
+}

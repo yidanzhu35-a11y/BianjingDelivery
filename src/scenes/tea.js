@@ -1,0 +1,46 @@
+(() => {
+  const {talk,choice,close} = Game;
+  Game.guests = {
+    xu:{name:"许生",role:"书生",taste:"不加姜",item:"青衫、书箱",
+      food:"羊肉馒头。还得劳烦叮嘱一声，千万别放姜。我一闻那味儿，文章都背不出了。",
+      carry:"青？想必说的是我这件新裁的青衫。包袱倒没有，背上是赶考的书箱。"},
+    chen:{name:"陈客商",role:"布商",taste:"多加姜",item:"青布包",
+      food:"我订了羊肉馒头。赶了一夜的路，特地要他们多搁些姜，好暖暖身子。",
+      carry:"这青布包里都是新到的料子。你瞧，包袱上的花纹还是我自个儿挑的。"},
+    liu:{name:"刘二郎",role:"船工",taste:"不加姜",item:"青布包",
+      food:"要的是羊肉馒头，托人带话，半点姜都不要放。掌柜可记下了？",
+      carry:"这只青布包？是我出船时带的。湿了两角，里头的东西倒还干爽。"}
+  };
+  function question(id, key) {
+    const guest = Game.guests[id];
+    const notes = Game.state.witnesses[id] ??= {};
+    if (key) notes[key] = true;
+    talk(id,guest.role + " · " + guest.name,key ? guest[key] : "你是来送羊肉馒头的？我正等着呢！",[
+      choice((notes.food ? "✓ " : "") + "订了什么？口味呢？",() => question(id,"food")),
+      choice((notes.carry ? "✓ " : "") + "随身带了什么？",() => question(id,"carry")),
+      Game.canSolve() && !Game.state.delivered ? choice("核对线索并交付",Game.journal,true) : choice("记下了",close)
+    ]);
+  }
+  Game.scenes.tea = {
+    name:"对岸茶棚",
+    goal() {
+      if (!Game.state.mark) return "向伙计小满打听「青」字";
+      if (Game.canSolve()) return "打开线索簿，选人交付";
+      const count = Object.keys(Game.guests).filter(Game.interviewed).length;
+      return "问清三人的口味与随身物品　" + count + "/3";
+    },
+    actors:[
+      {name:"伙计小满",sprite:"waiter",x:26,y:76,active:() => !Game.state.mark,action() {
+        Game.state.mark = true;
+        talk("waiter","茶棚伙计 · 小满","送馒头？这三位都说自己订了。先前来捎口信的人指了指肩膀，说要认准一只青布包。你再问问他们各自的口味吧。");
+      }},
+      ...Object.entries(Game.guests).map(([id,g],i) => ({
+        name:g.name,sprite:id,x:[45,63,81][i],y:[78,74,78][i],
+        active:() => Game.state.mark && !Game.interviewed(id),
+        action:() => question(id)
+      })),
+      {name:"旁听码头闲谈",x:15,y:39,action:() =>
+        talk(null,"码头闲谈","“船一靠岸，我就得把这几匹绢扛到车上。”<br>“那可得快些，车夫还要赶进城，布铺里的人都等着呢。”")}
+    ]
+  };
+})();

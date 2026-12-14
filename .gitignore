@@ -1,0 +1,24 @@
+# ---- macOS / 编辑器 / 系统垃圾 ----
+.DS_Store
+**/.DS_Store
+.~*
+*.swp
+*.swo
+*~
+.Rhistory
+
+# ---- 依赖与构建产物（本项目为纯静态页面，预留）----
+node_modules/
+dist/
+build/
+*.log
+.env
+.env.*
+
+# ---- 审阅 / 评论数据 ----
+# 文字修改与评论只保存在浏览器 localStorage（key: yuluo-bianjing-review-v1），
+# 不属于仓库内容；若曾把导出的 JSON 放进项目目录，也不提交。
+*审阅数据*.json
+*review-export*.json
+*review-data*.json
+*comments*.json
