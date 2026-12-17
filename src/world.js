@@ -52,11 +52,6 @@
     destination = null;
     const next = Game.state.location + direction;
     if (!route[next]) return;
-    if (direction > 0 && !scene.ready()) {
-      Game.toast(scene.goal());
-      x = 93;
-      return;
-    }
     enter(next, direction < 0);
   }
 
@@ -148,8 +143,8 @@
     if ($("#cover").hidden) options.push(choice("重新开始", () =>
       panel("重新接单？","本局调查和图鉴进度将清空。",[choice("继续本局",close),choice("重新开始",Game.start,true)])));
     panel("跑腿须知",`<p>替食店把一盒羊肉馒头送到虹桥边。订单淋了雨，得靠街坊的口信找到客人。</p>
-      <p>用 WASD 或方向键走动，靠近后按 E 交谈。也可以直接点击人物、地面和两侧路标。金色标记指向当前任务。</p>
-      <p>拖动道具，或先点道具再点目标。按 C 查看线索，按 B 翻阅见闻录，Esc 关闭面板。通关后可以回城补齐见闻。进度仅在本次打开期间保留。</p>`,options);
+      <p>用 WASD 或方向键走动，靠近后按 E 交谈。也可以点击人物或地面。点两侧路标可自由往返，随时回来继续调查。金色标记指向当前任务。</p>
+      <p>拼字可拖放，装果子时先选筐，再点按或长按果子。按 C 查看线索，按 B 翻阅见闻录，Esc 关闭面板。通关后可以回城补齐见闻。进度仅在本次打开期间保留。</p>`,options);
   }
 
   Game.start = () => {

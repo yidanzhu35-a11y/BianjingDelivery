@@ -1,15 +1,15 @@
 (() => {
   const {talk,choice} = Game;
-  const ready = () => Game.state.sorted.length === 6;
+  const ready = () => Game.state.unlocked.includes("fruit");
   Game.scenes.bridge = {
     name:"虹桥",ready,
     enter:() => Game.unlock("river"),
-    goal:() => ready() ? "往右下桥，到茶棚问问「青」字" : "帮货郎阿福把果子分好",
+    goal:() => ready() ? "往右下桥，到茶棚问问「青」字" : "帮货郎阿福装满两筐果子",
     actors:[
       {name:"货郎阿福",sprite:"fu",x:52,y:76,active:() => !ready(),action() {
         if (ready()) return Game.reportFruit();
-        talk("fu","货郎 · 阿福","哎哟！方才避雨，扁担一歪，鲜的干的滚了一地。你问谁在等馒头？帮我把这两筐货分清，我就告诉你。",[
-          choice("帮他分果子",Game.sort,true)
+        talk("fu","货郎 · 阿福","哎哟！方才避雨，扁担一歪，果子都滚出来了。你问谁在等馒头？帮我把这两筐装满，我就告诉你。桃儿、梨儿、枣包，混着放就成！",[
+          choice(Game.state.packing.moves.length ? "继续装筐" : "帮他装筐",Game.sort,true)
         ]);
       }},
       {name:"听船工说话",x:69,y:41,action() {

@@ -16,9 +16,3 @@ dialog button.corner:not(.exit) {
 .paper {background:url(../assets/props/order.webp) center/100% 100%;height:11cqw;font-size:2cqw}
 .slot {min-width:7cqw;padding:1cqw;border:1px dashed #805533}
 .pieces button:not(.exit) {font-size:2cqw;background:#e8c080;border-radius:0;cursor:grab}
-.fruit,.baskets {display:flex;align-items:center;justify-content:center;gap:.65cqw;margin:1.6cqw 0}
-.fruit>* {flex:1;min-width:0}
-.fruit button:not(.exit) {padding:.6cqw .1cqw;cursor:grab}
-.fruit img,.baskets img {display:block;object-fit:contain;margin:.45cqw auto;pointer-events:none}
-.fruit img {width:6cqw;height:5cqw}
-.baskets img {width:12cqw;height:9cqw}

@@ -24,7 +24,7 @@
     ]);
   }
   Game.scenes.market = {
-    name:"街市", ready:() => Game.state.across,
+    name:"街市",
     goal:() => Game.state.across ? "往右上虹桥，找卖果子的阿福" : "问问茶摊的周娘子",
     floor:x => Math.max(72,86-x*0.42),
     actors:[{name:"周娘子",sprite:"zhou",x:36,y:74,action:ask,active:() => !Game.state.across}]

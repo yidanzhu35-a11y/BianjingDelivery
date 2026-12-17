@@ -5,7 +5,10 @@
   Game.deduce = (message = "选一位收餐人，再选两条能排除另外两人的线索。") => {
     const s = Game.state;
     if (!Game.canSolve()) {
-      talk("waiter","小满","先跟我核对口信，再问清三人的口味和行李。万一送错，可就凉了。",[
+      const hint = !s.order ? "先回食店找掌柜接过食盒吧。" :
+        s.assembled.length < 3 ? "打开线索簿继续检查食盒，拼好夹层里的字条，才能核对口味。" :
+        "先跟我核对口信，再问清三人的口味和行李。万一送错，可就凉了。";
+      talk("waiter","小满",hint,[
         choice("查看待问项",Game.journal),choice("继续调查",close,true)
       ]);
       return;

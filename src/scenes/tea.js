@@ -24,9 +24,10 @@
   Game.scenes.tea = {
     name:"对岸茶棚",
     goal() {
-      if (!Game.state.mark) return "向伙计小满打听「青」字";
+      if (!Game.state.mark) return "找伙计小满打听收餐人";
       if (Game.canSolve()) return "打开线索簿，选人交付";
       const count = Object.keys(Game.guests).filter(Game.interviewed).length;
+      if (count === 3) return Game.state.order ? "在线索簿继续检查食盒，拼好字条" : "回食店找掌柜接单";
       return "问清三人的口味与随身物品　" + count + "/3";
     },
     actors:[

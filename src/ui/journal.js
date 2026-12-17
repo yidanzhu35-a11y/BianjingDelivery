@@ -4,7 +4,8 @@
     const entry = Game.state.witnesses[id];
     return entry?.food && entry.carry;
   };
-  Game.canSolve = () => Game.state.mark && Object.keys(Game.guests).every(Game.interviewed);
+  Game.canSolve = () => Game.state.order && Game.state.assembled.length === 3 &&
+    Game.state.mark && Object.keys(Game.guests).every(Game.interviewed);
 
   Game.journal = () => {
     const s = Game.state;
@@ -12,7 +13,7 @@
       s.read && "湿订单　羊肉馒头 · 虹桥 · 茶",
       s.assembled.length === 3 && "夹层字条　二枚，勿姜",
       s.across && "周娘子　桥对面也有一家茶棚",
-      s.sorted.length === 6 && "阿福　收餐人与「青」有关",
+      s.unlocked.includes("fruit") && "阿福　收餐人与「青」有关",
       s.mark && "小满　捎口信的人说要认准青布包"
     ].filter(Boolean);
     const rows = Object.entries(Game.guests).map(([id,g]) => {

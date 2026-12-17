@@ -6,7 +6,7 @@ const Game = {
   reset() {
     this.state = {
       location: 0, coins: 5, order: false, read: false,
-      scraps: [], assembled: [], across: false, sorted: [], mark: false,
+      scraps: [], assembled: [], across: false, packing: { moves: [], selected: null }, mark: false,
       witnesses: {}, recipient: "", evidence: [], unlocked: [], delivered: false
     };
   },
@@ -61,7 +61,7 @@ const Game = {
     clearTimeout(Game.toastTimer);
     Game.toastTimer = setTimeout(() => output.textContent = "", 2800);
   },
-  // Both puzzles support drag-and-drop as well as select-then-place.
+  // The paper puzzle supports drag-and-drop as well as select-then-place.
   bindDrop(selector, accept) {
     const dialog = document.querySelector("dialog");
     for (const piece of dialog.querySelectorAll("[data-piece]")) {
