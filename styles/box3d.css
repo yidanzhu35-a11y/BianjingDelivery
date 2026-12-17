@@ -1,0 +1,157 @@
+/* 3D 食盒查看器：全屏 overlay，宣纸风 UI */
+#box3d {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #f3eee3;
+  overflow: hidden;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+#box3d[hidden] { display: none; }
+#box3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+.box3d-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1cqw 1.6cqw;
+  background: linear-gradient(180deg, rgba(255,249,231,.96), rgba(249,237,210,.82) 70%, rgba(249,237,210,0));
+  pointer-events: none;
+}
+.box3d-title {
+  font-size: 1.5cqw;
+  letter-spacing: .12em;
+  color: #452d1e;
+  font-weight: 600;
+  text-shadow: 0 1px 0 #fff8e2;
+}
+.box3d-title span {
+  display: inline-block;
+  margin-left: .8cqw;
+  padding: .15cqw .8cqw;
+  border: 1px solid #bc915b;
+  border-radius: 999px;
+  background: #fff8e2;
+  color: #16534b;
+  font-size: 1.25cqw;
+  letter-spacing: .05em;
+}
+#box3d-close {
+  pointer-events: auto;
+  width: 3.1cqw;
+  height: 3.1cqw;
+  min-width: 34px;
+  min-height: 34px;
+  border: .18cqw solid #bc915b;
+  border-radius: 50%;
+  background: #fff8e2;
+  color: #503623;
+  font-size: 2.1cqw;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 .2cqw .8cqw #15272233;
+}
+#box3d-close:hover { background: #ffedbb; }
+.box3d-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 4.4cqw;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1cqw;
+  z-index: 2;
+}
+.box3d-controls button {
+  padding: .7cqw 1.8cqw;
+  border: .16cqw solid #bc915b;
+  border-radius: 999px;
+  background: rgba(255,248,226,.96);
+  color: #503623;
+  font-size: 1.25cqw;
+  letter-spacing: .1em;
+  cursor: pointer;
+  box-shadow: 0 .2cqw .8cqw #15272226;
+  transition: background .15s, color .15s;
+}
+.box3d-controls button:hover { background: #ffedbb; }
+.box3d-controls button.on {
+  background: #16534b;
+  border-color: #17433b;
+  color: #fff2ce;
+}
+.box3d-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6cqw;
+  transform: translateX(-50%);
+  padding: .7cqw 1.6cqw;
+  border: 1px solid #d8c29a;
+  border-radius: 999px;
+  background: rgba(255,248,226,.92);
+  color: #8a7a5c;
+  font-size: 1.15cqw;
+  letter-spacing: .12em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 .2cqw .8cqw #1527221a;
+}
+.box3d-tooltip {
+  position: absolute;
+  z-index: 2;
+  padding: .35cqw .9cqw;
+  border-radius: .4cqw;
+  background: rgba(22,83,75,.92);
+  color: #fff2ce;
+  font-size: 1.1cqw;
+  letter-spacing: .08em;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translateY(-100%);
+}
+.box3d-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqw;
+  background: #f3eee3;
+  color: #755533;
+  font-size: 1.4cqw;
+  letter-spacing: .15em;
+  text-align: center;
+  padding: 2cqw;
+}
+.box3d-spinner {
+  width: 2.6cqw;
+  height: 2.6cqw;
+  min-width: 28px;
+  min-height: 28px;
+  border: .25cqw solid #d8c29a;
+  border-top-color: #16534b;
+  border-radius: 50%;
+  animation: box3d-spin .9s linear infinite;
+}
+@keyframes box3d-spin { to { transform: rotate(360deg); } }
+
+/* 小屏 / 窄窗时 cqw 失效，用固定字号兜底 */
+@media (max-width: 760px) {
+  .box3d-title { font-size: 15px; }
+  .box3d-title span { font-size: 13px; }
+  #box3d-close { width: 38px; height: 38px; font-size: 24px; }
+  .box3d-controls { bottom: 52px; gap: 8px; }
+  .box3d-controls button { font-size: 13px; padding: 7px 14px; }
+  .box3d-tip { font-size: 12px; bottom: 12px; padding: 6px 12px; white-space: normal; width: 88%; text-align: center; }
+  .box3d-tooltip { font-size: 12px; }
+  .box3d-loading { font-size: 14px; }
+}

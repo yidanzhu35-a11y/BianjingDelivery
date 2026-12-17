@@ -7,7 +7,7 @@
   player.innerHTML = '<img alt="我" draggable="false">';
   const sprite = player.firstChild;
   let x, y, destination, nearby, actors, scene;
-  const paused = () => $("#cover").hidden === false || $("dialog").open;
+  const paused = () => $("#cover").hidden === false || $("dialog").open || ($("#box3d") && !$("#box3d").hidden);
 
   function enter(index, fromRight = false) {
     Game.state.location = index;
@@ -175,6 +175,7 @@
     if (key === "b") Game.collection();
     if (key === "escape") {
       event.preventDefault();
+      if ($("#box3d") && !$("#box3d").hidden) { Game.closeBox3d(); return; }
       instructions();
     }
   });

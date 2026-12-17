@@ -13,6 +13,7 @@ WASD 或方向键移动，E 交互，C 看线索，B 看见闻，Esc 关闭普�
 | 货郎、船工和桥面 | src/scenes/bridge.js |
 | 对岸人物、证词对话 | src/scenes/tea.js |
 | 找纸片和拼字 | src/games/lunchbox.js |
+| 3D 食盒查看器（旋转/缩放/开合/拾取碎纸） | src/games/box3d.js、styles/box3d.css |
 | 货物分类 | src/games/sort.js |
 | 推理、结局和结算 | src/games/delivery.js |
 | 线索簿和见闻录 | src/ui/journal.js、src/ui/collection.js |
@@ -24,7 +25,24 @@ WASD 或方向键移动，E 交互，C 看线索，B 看见闻，Esc 关闭普�
 
 场景以 Game.scenes 注册，actors 的 x、y 是相对画面的百分比，人物锚点为脚底中央。active 决定金色提示，action 处理交互，goal 返回任务提示，ready 控制向右通行。切换场景和关闭面板时刷新任务栏。
 
-游戏内图片在 assets 下，scenes 为 16:9 背景，cast 为透明全身像，props 为透明道具。按原名替换 WebP 即可。工作区 art 保存定标原图和生成提示词。打包时选 index.html、src、styles、assets 即可。
+游戏内图片在 assets 下，scenes 为 16:9 背景，cast 为透明全身像，props 为透明道具。按原名替换 WebP 即可。工作区 art 保存定标原图和生成提示词。打包时选 index.html、src、styles、assets、vendor、art 即可。
+
+## 3D 食盒查看器
+
+食店掌柜处接过食盒、读完湿订单后，点「检查食盒」进入全屏 3D 查看器。鼠标拖动任意角度旋转、滚轮缩放；点盒盖或「掀开盒盖」按钮开盖，点抽屉或「拉开抽屉」按钮拉出下层。三片碎纸分别在盒顶（一眼可见）、开盖后的上层、拉开抽屉后的第二层，点击发光纸片拾取；集齐三片自动进入拼字。
+
+模型为 `art/双层食盒3d.glb`（宋代朱红漆木双层提盒）。为兼容双击 `index.html` 离线运行（file:// 下浏览器禁止 fetch 本地 glb），three.js 与 GLTFLoader/OrbitControls 用 esbuild 打包成普通脚本 `vendor/three-bundle.js`（挂 `window.THREE` 等），glb 转 base64 内联在 `vendor/shihhe-glb.js`（`window.SHIHE_GLB_B64`，打开查看器时按需动态注入）；http 服务下则直接 fetch 原 glb。
+
+更换模型后重新生成两个 vendor 文件（在装有 three 与 esbuild 的 node 环境）：
+
+```bash
+# 1. 打包 three（入口 import * as THREE from 'three'; import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'; import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';）
+npx esbuild three-entry.js --bundle --format=iife --outfile=vendor/three-bundle.js
+# 2. glb 转 base64 内联
+node -e "const fs=require('fs');fs.writeFileSync('vendor/shihhe-glb.js','window.SHIHE_GLB_B64='+JSON.stringify(fs.readFileSync('art/双层食盒3d.glb').toString('base64'))+';')"
+```
+
+模型节点与开合参数（Lid 铰链枢轴、LowerDrawer 抽屉位移、碎片点位）见 `src/games/box3d.js` 顶部常量，换模型后需按新包围盒重新校准。
 
 ## 合并后试玩检查
 

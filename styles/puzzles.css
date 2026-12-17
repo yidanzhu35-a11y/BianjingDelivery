@@ -1,4 +1,5 @@
 .inventory img {display:block;width:11cqw;height:9cqw;object-fit:contain;margin:.8cqw}
+.lunchbox-progress {margin-top:.6cqw;color:#755533;font-size:1.25cqw;letter-spacing:.08em}
 .inspect {position:relative;width:23cqw;margin:1.5cqw auto}
 .inspect img {display:block;width:100%}
 .inspect .base {transform:rotate(180deg)}
