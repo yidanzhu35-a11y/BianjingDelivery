@@ -114,7 +114,29 @@ nav, #mission,footer span,#routes button,output:not(:empty) {
   border-radius:.45cqw;
   padding:.85cqw 1.3cqw;
 }
-nav {display:flex;padding:0;pointer-events:auto}
+nav {display:flex;padding:0;pointer-events:auto;margin-right:4.3cqw}
+#music {
+  --unit:min(1vw,1.777778dvh);
+  position:fixed;
+  top:calc(50dvh - 26 * var(--unit));
+  right:calc(50vw - 47.8 * var(--unit));
+  z-index:95;
+  width:calc(3.45 * var(--unit));
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:1px solid #e5be73ac;
+  border-radius:50%;
+  background:var(--night);
+  color:var(--gold);
+  box-shadow:0 2px 7px #2c201d45;
+}
+#music:hover {background:#245754}
+#music svg {width:56%}
+#music[aria-pressed=true] .slash {display:none}
+#music[aria-pressed=false] {color:#e3ddca}
+#music .slash {filter:drop-shadow(1px -1px #102f30)}
 nav button {padding:.85cqw 1.2cqw}
 nav button+button {border-left:1px solid #d2ae7159}
 nav button:hover,#routes button:hover { background:#245754 }

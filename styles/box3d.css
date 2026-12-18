@@ -23,7 +23,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.1cqw 1.6cqw;
+  padding: 1.1cqw max(6.5vw, 50vw - 77dvh) 1.1cqw 1.6cqw;
   background: linear-gradient(180deg, rgba(255,249,231,.96), rgba(249,237,210,.82) 70%, rgba(249,237,210,0));
   pointer-events: none;
 }
