@@ -115,7 +115,13 @@
   function positionBar() {
     const dlg = document.querySelector("dialog");
     const br = bar.getBoundingClientRect();
-    if (dlg && dlg.open) {
+    if (dlg?.open && dlg.classList.contains("speech")) {
+      const game = document.getElementById("game").getBoundingClientRect();
+      bar.style.top = (game.bottom - br.height - game.height * .022) + "px";
+      bar.style.left = "50%";
+      bar.style.bottom = "auto";
+      bar.style.transform = "translateX(-50%)";
+    } else if (dlg && dlg.open) {
       const r = dlg.getBoundingClientRect();
       const gap = 8;
       let top = r.top - br.height - gap;

@@ -1,5 +1,5 @@
 (() => {
-  const {choice, close, talk} = Game;
+  const {talk} = Game;
   const baskets = [
     {name:"深竹筐", width:3, depth:3, layers:2},
     {name:"长竹筐", width:5, depth:2, layers:1}
@@ -71,8 +71,9 @@
     }
   }
 
-  Game.reportFruit = () => talk("fu","货郎 · 阿福","多亏你啦！对岸茶棚，确实有人等着收馒头。我只听清了一个“青”字。青衣裳？青头巾？问问那里的伙计小满准没错。<br>已收录「宋代果品」。",[
-    choice("记下「青」字",close,true)
+  Game.reportFruit = () => talk("fu","货郎 · 阿福",[
+    "多亏你啦！对岸茶棚，确实有人等着收馒头。我只听清了一个“青”字。",
+    "青衣裳？青头巾？问问那里的伙计小满准没错。"
   ]);
 
   Game.sort = () => {
@@ -244,6 +245,7 @@
     };
     handover.onclick = () => {
       dispose();
+      Game.newNote("fu");
       Game.unlock("fruit");
       Game.reportFruit();
     };

@@ -24,6 +24,7 @@
     actors = scene.actors.map(actor => {
       const el = document.createElement("button");
       el.className = actor.sprite ? "npc" : "spot";
+      el.dataset.actor = actor.sprite || "spot";
       el.style.left = actor.x + "%";
       el.style.top = actor.y + "%";
       el.style.zIndex = Math.round(actor.y);
@@ -63,6 +64,7 @@
     if (!scene) return;
     const s = Game.state;
     $("#goal").textContent = s.delivered ? "已送达 · 可自由探索" : scene.goal();
+    $("#clues").classList.toggle("fresh", s.unread.length > 0);
     $("#money").textContent = s.coins + " 文";
     $("#book").textContent = "汴京见闻录　" + s.unlocked.length + "/5";
     $("#clues").textContent = s.location === 3 && Game.canSolve() && !s.delivered ? "线索簿 · 交付" : "线索簿";
@@ -143,7 +145,7 @@
     if ($("#cover").hidden) options.push(choice("重新开始", () =>
       panel("重新接单？","本局调查和图鉴进度将清空。",[choice("继续本局",close),choice("重新开始",Game.start,true)])));
     panel("跑腿须知",`<p>替食店把一盒羊肉馒头送到虹桥边。订单淋了雨，得靠街坊的口信找到客人。</p>
-      <p>用 WASD 或方向键走动，靠近后按 E 交谈。也可以点击人物或地面。点两侧路标可自由往返，随时回来继续调查。金色标记指向当前任务。</p>
+      <p>用 WASD 或方向键走动，靠近后按 E 交谈。也可以点击人物或地面。点两侧路标可自由往返，随时回来继续调查。点击画面或按空格逐句交谈，红点表示线索簿有新记录。</p>
       <p>拼字可拖放，装果子时先选筐，再点按或长按果子。按 C 查看线索，按 B 翻阅见闻录，Esc 关闭面板。通关后可以回城补齐见闻。进度仅在本次打开期间保留。</p>`,options);
   }
 

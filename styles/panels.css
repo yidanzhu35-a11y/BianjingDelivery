@@ -29,10 +29,6 @@ dialog button:not(.exit) {
 dialog button:not(.exit):hover {background:#ffedbb;filter:none}
 dialog button:is(.primary,[aria-pressed=true],.selected):not(.exit) {background:#16534b;color:#fff2ce;border-color:#17433b}
 dialog p+p {margin-top:.9cqw}
-.talk {width:62cqw;text-align:left;min-height:18cqw}
-.talk.illustrated {padding-left:18cqw}
-.talk .actions {justify-content:flex-start}
-.portrait {position:absolute;bottom:0;left:1cqw;width:16cqw;height:96%;object-fit:contain;object-position:center bottom}
 .notes, table,article {text-align:left}
 .notes {border-left:.28cqw solid #b49460;padding-left:1.3cqw}
 table {width:100%;margin:1cqw 0;border-collapse:collapse}

@@ -1,0 +1,87 @@
+dialog.speech {
+  position:fixed;
+  inset:0;
+  width:100cqw;
+  height:100cqh;
+  max-width:none;
+  max-height:none;
+  margin:auto;
+  padding:0;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+  outline:none;
+  text-align:left;
+}
+dialog.speech::backdrop {
+  background:transparent;
+  backdrop-filter:none;
+}
+#game:has(.speech[open]) :is(.npc span,.spot,#hint,#routes) {visibility:hidden}
+.speech .bubble {
+  position:absolute;
+  width:38cqw;
+  padding:1.85cqw 2.15cqw 1.55cqw;
+  background:linear-gradient(125deg,#fffbedfa,#fff0d3f5);
+  border:1px solid #b5894e;
+  border-radius:1.9cqw;
+  box-shadow:0 .4cqw 1.35cqw #2d1c0f47,inset 0 0 0 .24cqw #fff9e9;
+  color:#462e1e;
+  font-size:1.62cqw;
+  font-weight:600;
+}
+.bubble:not(.narration)::before {
+  content:"";
+  position:absolute;
+  top:calc(100% - 1px);
+  left:var(--tip);
+  translate:-50% 0;
+  border:1.14cqw solid transparent;
+  border-top:1.55cqw solid #fff5e0;
+}
+.bubble h2 {
+  position:absolute;
+  left:1.45cqw;
+  top:-1.48cqw;
+  margin:0;
+  padding:.2cqw 1.55cqw;
+  font-size:1.38cqw;
+  background:#164941;
+  border:1px solid #ffdf9b;
+  border-radius:2cqw;
+  color:#fff5db;
+}
+.bubble .exit {top:.1cqw;right:.25cqw;font-size:1.85cqw;color:#80654a}
+.bubble.continue {cursor:pointer}
+.bubble.continue::after {
+  content:"";
+  position:absolute;
+  right:1.8cqw;
+  bottom:.9cqw;
+  border:.53cqw solid transparent;
+  border-bottom:0;
+  border-top:.68cqw solid var(--red);
+}
+.bubble .actions {display:grid;gap:.52cqw;margin-top:1cqw;justify-content:stretch}
+.bubble .actions:empty {display:none}
+.speech .bubble .actions button {
+  text-align:left;
+  font-size:1.38cqw;
+  padding:.44cqw .9cqw;
+  background:#fffdf4;
+  border-radius:.75cqw;
+}
+.bubble .actions button::before {content:"›　";color:#ae5526}
+.speech .bubble .actions button:hover {background:#ffe3ac}
+#clues {position:relative}
+#clues.fresh::after,.new-note::before {
+  content:"";
+  display:inline-block;
+  width:.62cqw;
+  height:.62cqw;
+  background:#c54124;
+  border:1px solid #ffe7a7;
+  border-radius:50%;
+  margin-right:.3cqw;
+}
+#clues.fresh::after {position:absolute;right:.1cqw;top:.4cqw;box-shadow:0 0 .6cqw #ffc978}

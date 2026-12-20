@@ -7,7 +7,7 @@ const Game = {
     this.state = {
       location: 0, coins: 5, order: false, read: false,
       scraps: [], assembled: [], across: false, packing: { moves: [], selected: null }, mark: false,
-      witnesses: {}, recipient: "", evidence: [], unlocked: [], delivered: false
+      unread: [], witnesses: {}, recipient: "", evidence: [], unlocked: [], delivered: false
     };
   },
   image(name, folder = "props") {
@@ -49,11 +49,6 @@ const Game = {
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     dialog.querySelector("button")?.focus({preventScroll:true});
-  },
-  talk(actor, name, line, choices = [Game.choice("知道了", Game.close, true)], locked = false) {
-    const portrait = actor ? `<img class="portrait" src="${Game.image(actor, "cast")}" alt="">` : "";
-    Game.panel(name, portrait + "<p>" + line + "</p>", choices,
-      {style: "talk" + (actor ? " illustrated" : ""), locked});
   },
   toast(message) {
     const output = document.querySelector("output");

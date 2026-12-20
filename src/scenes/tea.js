@@ -1,5 +1,5 @@
 (() => {
-  const {talk,choice,close} = Game;
+  const {talk,choice} = Game;
   Game.guests = {
     xu:{name:"许生",role:"书生",taste:"不加姜",item:"青衫、书箱",
       food:"羊肉馒头。还得劳烦叮嘱一声，千万别放姜。我一闻那味儿，文章都背不出了。",
@@ -14,12 +14,19 @@
   function question(id, key) {
     const guest = Game.guests[id];
     const notes = Game.state.witnesses[id] ??= {};
-    if (key) notes[key] = true;
-    talk(id,guest.role + " · " + guest.name,key ? guest[key] : "你是来送羊肉馒头的？我正等着呢！",[
-      choice((notes.food ? "✓ " : "") + "订了什么？口味呢？",() => question(id,"food")),
-      choice((notes.carry ? "✓ " : "") + "随身带了什么？",() => question(id,"carry")),
-      Game.canSolve() && !Game.state.delivered ? choice("核对线索并交付",Game.journal,true) : choice("记下了",close)
-    ]);
+    if (key && !notes[key]) {
+      notes[key] = true;
+      Game.newNote(id + "-" + key);
+    }
+    const questions = {
+      food:"您订的什么馅儿？口味可有讲究？",
+      carry:"您随身带了什么行李？"
+    };
+    const replies = Object.entries(questions)
+      .filter(([topic]) => !key || !notes[topic])
+      .map(([topic,line]) => choice(line, () => question(id,topic)));
+    talk(id,guest.role + " · " + guest.name,
+      key ? guest[key] : "你是来送羊肉馒头的？我正等着呢！",{replies});
   }
   Game.scenes.tea = {
     name:"对岸茶棚",
@@ -32,8 +39,9 @@
     },
     actors:[
       {name:"伙计小满",sprite:"waiter",x:26,y:76,active:() => !Game.state.mark,action() {
+        if (!Game.state.mark) Game.newNote("waiter");
         Game.state.mark = true;
-        talk("waiter","茶棚伙计 · 小满","送馒头？这三位都说自己订了。先前来捎口信的人指了指肩膀，说要认准一只青布包。你再问问他们各自的口味吧。");
+        talk("waiter","茶棚伙计 · 小满",["送馒头？这三位都说自己订了。捎口信的人说，要认准一只青布包。","你再问问他们各自的口味吧。"]);
       }},
       ...Object.entries(Game.guests).map(([id,g],i) => ({
         name:g.name,sprite:id,x:[45,63,81][i],y:[78,74,78][i],
@@ -41,7 +49,7 @@
         action:() => question(id)
       })),
       {name:"旁听码头闲谈",x:15,y:39,action:() =>
-        talk(null,"码头闲谈","“船一靠岸，我就得把这几匹绢扛到车上。”<br>“那可得快些，车夫还要赶进城，布铺里的人都等着呢。”")}
+        talk("spot","码头闲谈",["“船一靠岸，我就得把这几匹绢扛到车上。”","“那可得快些，车夫还要赶进城，布铺里的人都等着呢。”"])}
     ]
   };
 })();

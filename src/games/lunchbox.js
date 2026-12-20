@@ -1,5 +1,5 @@
 (() => {
-  const {panel,choice,image,talk,close} = Game;
+  const {panel,choice,image,talk} = Game;
   const pieces = ["二","枚，勿","姜"];
 
   function puzzle(message = "按阅读顺序，把三片字条从左到右拼回去。") {
@@ -15,9 +15,8 @@
       if (index !== Number(target)) return puzzle("这里读不通，换个位置试试。");
       if (!s.assembled.includes(index)) s.assembled.push(index);
       if (s.assembled.length < 3) return puzzle();
-      talk("front","二枚，勿姜","两枚羊肉馒头，不加姜。再看那几个没被雨冲掉的字……虹桥、茶。先去街市的茶摊问问吧！",[
-        choice("记入线索簿",close,true)
-      ]);
+      Game.newNote("order");
+      talk("front","我",["二枚，勿姜……两枚羊肉馒头，不加姜。","虹桥、茶……先去街市的茶摊问问吧！"]);
     }
     Game.bindDrop(".slot",place);
     for (const button of document.querySelectorAll("[data-piece]")) {

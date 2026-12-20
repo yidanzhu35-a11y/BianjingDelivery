@@ -8,9 +8,7 @@
       const hint = !s.order ? "先回食店找掌柜接过食盒吧。" :
         s.assembled.length < 3 ? "打开线索簿继续检查食盒，拼好夹层里的字条，才能核对口味。" :
         "先跟我核对口信，再问清三人的口味和行李。万一送错，可就凉了。";
-      talk("waiter","小满",hint,[
-        choice("查看待问项",Game.journal),choice("继续调查",close,true)
-      ]);
+      talk("waiter","小满",hint);
       return;
     }
     const cards = Object.entries(Game.guests).map(([id,g]) =>
@@ -42,29 +40,39 @@
       xu:"青布包？小娘子，你看我只有一只书箱。再问问旁人吧。",
       chen:"这盒里没放姜？我可是特地嘱咐要多放姜的！"
     };
-    if (errors[s.recipient]) return talk(s.recipient,Game.guests[s.recipient].name,errors[s.recipient],[
-      choice("重新核对",Game.journal,true),choice("继续调查",close)
-    ]);
+    if (errors[s.recipient]) {
+      return talk(s.recipient,Game.guests[s.recipient].name,errors[s.recipient],{next:Game.journal});
+    }
     if (!s.evidence.includes("青布包") || !s.evidence.includes("不加姜")) {
       return Game.deduce("再想想，哪两条能同时对上纸条和小满的口信？");
     }
-    talk("liu","刘二郎","正是我的！青布包在这儿。两枚，没放姜……太好了，丫头快来，馒头还热着！",[
-      choice("把食盒递过去",reunion,true)
-    ],true);
+    talk("liu","刘二郎",[
+      "正是我的！青布包在这儿。两枚，没放姜……",
+      "太好了，丫头快来，馒头还热着！"
+    ],{next:reunion,locked:true});
   }
 
   function reunion() {
-    talk(null,"雨过虹桥","一个小姑娘从茶棚后探出脑袋，踮起脚闻了闻。<br><br>“爹，你还记得我不吃姜呀！”<br>“跑船走得再远，爹也记得。趁热吃吧。”<br><br>她把另一枚塞回爹爹手里。河上又响起了船工的号子。",[
-      choice("收下跑腿钱",() => {
-        const s = Game.state;
-        if (!s.delivered) {
-          s.coins += 20;
-          s.delivered = true;
-          Game.unlock("jobs");
-        }
-        Game.summary();
-      },true)
-    ],true);
+    const ending = [
+      [null,"雨过虹桥","一个小姑娘从茶棚后探出脑袋，踮起脚闻了闻。"],
+      [null,"刘二郎的女儿","爹，你还记得我不吃姜呀！"],
+      ["liu","刘二郎","跑船走得再远，爹也记得。趁热吃吧。"],
+      [null,"雨过虹桥","她把另一枚塞回爹爹手里。河上又响起了船工的号子。"]
+    ];
+    function play(index) {
+      if (index < ending.length) {
+        talk(...ending[index],{locked:true,next:() => play(index + 1)});
+        return;
+      }
+      const s = Game.state;
+      if (!s.delivered) {
+        s.coins += 20;
+        s.delivered = true;
+        Game.unlock("jobs");
+      }
+      Game.summary();
+    }
+    play(0);
   }
 
   Game.summary = () => {
