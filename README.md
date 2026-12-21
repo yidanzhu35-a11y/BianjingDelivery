@@ -1,6 +1,8 @@
 # 雨落汴京
 
-用桌面 Chrome 打开 index.html。解压试玩包后保留目录结构，资源全部本地加载。进度仅在当前页面有效。
+解压 [雨落汴京-MVP.zip](雨落汴京-MVP.zip) 后，用桌面 Chrome 打开其中的 `index.html`。从 GitHub 下载整仓源码或在本地克隆后，也可以直接打开仓库根目录的 `index.html`。保留原有目录结构，进度仅在当前页面有效。
+
+第一次和队友一起改项目，可以看 [GitHub 协作速查](GITHUB_GUIDE.md)。
 
 WASD 或方向键移动，E 交互，C 看线索，B 看见闻，Esc 关闭普通面板或打开菜单。也可以全程用鼠标点选。先点击人物会自动走近，点两侧路标可往返。拼字可拖放或点击。装筐时先点竹筐，再点果子，长按可连续装入。点筐里的货物可单独取回，点「查看底层」可调整被遮住的果子。
 
@@ -25,7 +27,13 @@ WASD 或方向键移动，E 交互，C 看线索，B 看见闻，Esc 关闭普�
 
 场景以 Game.scenes 注册，actors 的 x、y 是相对画面的百分比，人物锚点为脚底中央。active 决定金色提示，action 处理交互，goal 返回任务提示，各场景可自由往返，交付前由 Game.canSolve 核对订单和调查进度。切换场景和关闭面板时刷新任务栏。
 
-游戏内图片在 assets 下，scenes 为 16:9 背景，cast 为透明全身像，props 为透明道具。按原名替换 WebP 即可。工作区 art 保存定标原图和生成提示词。打包时选 index.html、src、styles、assets、vendor、art 即可。
+游戏内图片在 assets 下，scenes 为 16:9 背景，cast 为透明全身像，props 为透明道具。按原名替换 WebP 即可。工作区 art 保存定标原图和生成提示词。制作试玩包时，保留 `index.html`、`src/`、`styles/`、`assets/`、`vendor/` 和 `art/双层食盒3d.glb` 的相对路径。
+
+## 水彩人物与卷轴界面
+
+主角有正面、侧面和背面三张图，其他七位人物各一张。人物素材为透明 WebP，统一了画布高度和脚底留白。四张新版场景仍使用 `assets/scenes/` 下的原文件名，纸纹位于 `assets/ui/paper.webp`。
+
+`index.html` 在基础样式之后加载 `styles/ink.css` 和 `styles/parchment.css`。卷轴样式覆盖首页、路标、导航、对话选项和小游戏按钮。调整界面时，试玩检查线索红点、选中态和键盘焦点。
 
 ## 3D 食盒查看器
 

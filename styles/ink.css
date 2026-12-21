@@ -1,0 +1,131 @@
+/* 与纸本场景配套的界面；图像与交互仍使用原有图层。 */
+:root {
+  --cream:#f4ead6;
+  --ink:#3b3930;
+  --gold:#bea16c;
+  --red:#8d4436;
+  --night:#f1e6d0f5;
+  --serif:"STKaiti","Kaiti SC","KaiTi","FangSong","Songti SC","Noto Serif CJK SC",serif;
+  --paper:url(../assets/ui/paper.webp);
+  --rule:#867352;
+  --soft-shadow:0 .16cqw .4cqw #40352324;
+}
+body {background:#292c27}
+button:hover {filter:none}
+button:focus-visible {outline:.15cqw solid var(--red);outline-offset:.2cqw}
+#cover {
+  background-image:linear-gradient(90deg,#e5d9bdf2,#e5d9bdc9 28%,#e5d9bd45 53%,transparent 74%),
+    linear-gradient(transparent 72%,#4c493526),url(../assets/scenes/market.webp);
+  color:var(--ink);
+}
+.title {left:8%;top:23%;text-shadow:0 1px #f8f2df8c}
+.series {color:#605942;font-size:1.4cqw;letter-spacing:.34em}
+h1 {font-size:7.8cqw;letter-spacing:.1em;font-weight:600;margin:1.7cqw 0 5.4cqw}
+h1 small {background:var(--red);outline-color:var(--red);border-color:#d8bea0;color:var(--cream)}
+#cover button {border-radius:.12cqw;font-size:1.5cqw;letter-spacing:.08em}
+#start {
+  background:var(--red);
+  color:var(--cream);
+  border:1px solid #6e3529;
+  outline:1px solid #dab59b;
+  outline-offset:-.3cqw;
+  box-shadow:var(--soft-shadow);
+}
+#start:hover {background-color:#75382e}
+#guide {color:#4e493a;text-underline-offset:.4em;margin-left:.6cqw}
+#cover .lead {filter:saturate(.82) contrast(.96) sepia(.08) drop-shadow(0 .4cqw .4cqw #49382130)}
+#rain {opacity:.16}
+nav,#mission,footer span,#routes button,output:not(:empty) {
+  color:var(--ink);
+  background-color:#f1e6d0;
+  background-image:linear-gradient(#f2e8d6b0,#f2e8d6b0),var(--paper);
+  background-size:auto,22cqw;
+  border:1px solid var(--rule);
+  border-radius:.12cqw;
+  box-shadow:var(--soft-shadow),inset 0 0 0 .12cqw #fff6e55c;
+}
+#mission {padding:.7cqw 1.1cqw;border-left:.25cqw solid var(--red)}
+#place,#money {color:var(--red);font-weight:600}
+nav button {padding:.7cqw 1.1cqw;letter-spacing:.06em}
+nav button+button {border-left-color:#96846366}
+nav button:hover,#routes button:hover {background-color:#dcd0b8}
+#routes button {padding:.65cqw 1.05cqw;font-size:1.25cqw}
+footer span {padding:.45cqw .9cqw}
+#music {
+  color:var(--ink);
+  background-color:#eee1c8;
+  background-image:var(--paper);
+  background-size:cover;
+  border-color:var(--rule);
+  box-shadow:var(--soft-shadow);
+}
+#music:hover {background-color:#ded0b4}
+#music[aria-pressed=false] {color:#857965}
+#music .slash {filter:none}
+.npc img,.player img {filter:saturate(.82) contrast(.96) sepia(.08)}
+#cover::before,.player::before,.npc::before {
+  background:radial-gradient(ellipse,#4d3d282f,transparent 70%);
+}
+.npc span,.spot span {
+  color:var(--ink);
+  background-color:#ede1c8;
+  background-image:linear-gradient(#f2e8d680,#f2e8d680),var(--paper);
+  background-size:auto,18cqw;
+  border-color:var(--rule);
+  border-radius:.12cqw;
+  font-size:1.12cqw;
+  padding:.36cqw .78cqw;
+  box-shadow:var(--soft-shadow);
+}
+.important span,.npc:hover span,.spot:hover span {
+  color:var(--cream);
+  background:var(--red);
+  border-color:#71372b;
+  font-weight:600;
+}
+.important span::before {color:#e5c5a2}
+dialog:not(.speech) {
+  color:var(--ink);
+  background-color:#f1e6d0;
+  background-image:linear-gradient(#f2e8d6bd,#f2e8d6bd),var(--paper);
+  background-size:auto,42cqw;
+  border-color:var(--rule);
+  border-radius:.16cqw;
+  box-shadow:0 .6cqw 2.4cqw #3a302b40;
+}
+dialog::backdrop {background:#302b244f;backdrop-filter:blur(2px)}
+dialog button:not(.exit) {border-radius:.12cqw;border-color:#a38c65;background:#f5ecd9;color:var(--ink)}
+dialog button:not(.exit):hover {background:#e1d3b8}
+dialog button:is(.primary,[aria-pressed=true],.selected):not(.exit) {
+  background:var(--red);color:var(--cream);border-color:#71372b;
+}
+h2 {color:var(--ink)}
+h3 {color:var(--red)}
+th {background:#d9ccb1}
+article,.notes {border-color:#a38c65}
+dialog.speech::backdrop {background:transparent;backdrop-filter:none}
+.speech .bubble {
+  color:var(--ink);
+  background-color:#f1e6d0;
+  background-image:linear-gradient(#f2e8d6b0,#f2e8d6b0),var(--paper);
+  background-size:auto,32cqw;
+  border-color:var(--rule);
+  border-radius:.3cqw;
+  box-shadow:var(--soft-shadow),inset 0 0 0 .18cqw #fff6e55c;
+  font-weight:500;
+}
+.bubble:not(.narration)::before {border-top-color:#f1e6d0}
+.bubble h2 {background:var(--red);color:var(--cream);border-color:#dab59b;border-radius:.12cqw}
+.speech .bubble .actions button {border-radius:.12cqw;background:#f5ecd9}
+.speech .bubble .actions button:hover {background:#e1d3b8}
+.bubble .actions button::before {color:var(--red)}
+.bubble .exit {color:#73634a}
+#clues.fresh::after,.new-note::before {background:var(--red);border-color:#f3e5c9}
+#clues.fresh::after {box-shadow:none}
+.rv-root .rv-bar {background:#f0e4cf;color:var(--ink);border-color:var(--rule);box-shadow:var(--soft-shadow)}
+.rv-root .rv-bar-btn {color:var(--ink);border-radius:.12cqw}
+.rv-root .rv-bar-btn:hover {background:#ddceb0}
+.rv-root .rv-bar-btn.on,.rv-root .rv-submit {background:var(--red);color:var(--cream)}
+.rv-root .rv-tab.on {background:var(--red);color:var(--cream);border-color:#71372b}
+#box3d-close,.box3d-controls button {border-radius:.12cqw}
+.box3d-controls button.on,.box3d-tooltip {background:var(--red);color:var(--cream)}
