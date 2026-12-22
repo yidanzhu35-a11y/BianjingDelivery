@@ -164,3 +164,145 @@ body:has(#box3d:not([hidden])) .rv-bar {top:1.1cqw!important;bottom:auto!importa
 .rv-tabs {gap:.7cqw}
 .rv-sheet,.rv-toast {border-color:var(--scroll-rule);color:var(--scroll-ink)}
 .rv-sheet-title,.rv-form-label,.rv-input,.rv-textarea {color:var(--scroll-ink)}
+
+/* 汴京食店：只覆盖任务、常用入口、人物对话与协作工具条。 */
+#mission, #world nav, #music, #actors .npc, dialog.speech, .rv-bar {
+  --silk:#F3E7D0;
+  --celadon:#B8C6BA;
+  --pine:#344C4B;
+  --seal:#A3422D;
+  --soot:#352D25;
+  --ochre:#B69A72;
+  --fine:1px solid var(--ochre);
+  --lift:0 .14em .28em #39281744,inset 0 0 0 2px #fff7dc66;
+}
+#world #mission {
+  padding:.68cqw 3cqw .68cqw .7cqw;
+  color:var(--soot);
+  border:var(--fine);
+  background:var(--silk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath fill='%23848953' opacity='.55' d='M51 0Q18 26 0 27Q21 22 51 0M42 7Q27 3 15 13Q31 13 42 7M39 9Q25 20 24 43Q35 32 39 9M46 5Q37 26 44 35Q49 25 46 5M24 18Q8 23 3 39Q18 31 24 18'/%3E%3C/svg%3E") right top/2.9cqw auto no-repeat;
+  box-shadow:var(--lift);
+}
+#mission #place {
+  padding:.19em .35em;
+  margin-right:.85em;
+  background:var(--seal);
+  color:var(--silk);
+  border-radius:.18em;
+  box-shadow:inset 0 0 0 2px #90341e,inset 0 0 0 3px #f3e7d079;
+}
+#world nav button, #game dialog.speech .bubble button, .rv-root .rv-bar button:is(#rv-edit,#rv-comment,#rv-export,#rv-import) {
+  color:var(--soot);
+  border:var(--fine);
+  background:var(--silk);
+  border-radius:.34em;
+  box-shadow:var(--lift);
+  text-shadow:none;
+}
+#world nav button::before, #world nav button:not(.fresh)::after,
+#game dialog.speech .bubble button::before, #game dialog.speech .bubble button::after,
+.rv-root .rv-bar button:is(#rv-edit,#rv-comment,#rv-export,#rv-import)::before, .rv-root .rv-bar button:is(#rv-edit,#rv-comment,#rv-export,#rv-import)::after,
+:is(body,#game) button#music::before, :is(body,#game) button#music::after {content:none}
+
+#world nav #clues {
+  color:var(--silk);
+  padding-left:1.55em;
+  border-color:#293837;
+  background:
+    linear-gradient(90deg,transparent 12%,#d6bc95 12% 14%,transparent 14%),
+    linear-gradient(transparent 23%,#e6cfaa 23% 27%,transparent 27% 73%,#e6cfaa 73% 77%,transparent 77%) left/17% 100% no-repeat,
+    var(--pine);
+}
+#world nav #book {
+  padding-left:3.35em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 32'%3E%3Cpath fill='none' stroke='%235b5847' d='M1 29Q30 -17 59 29M1 26Q30 -22 59 26M6 29Q30 -12 54 29M10 29Q30 -8 50 29M0 29H60M10 18v-8m10 1V4m10 4V1m10 10V4m10 14v-8'/%3E%3C/svg%3E") .5em center/2.5em auto no-repeat,
+    linear-gradient(#f3e7d066,#f3e7d044),var(--celadon);
+  border-radius:.65em .22em;
+}
+#world nav #help, :is(body,#game) button#music {
+  --flower:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath id='f' d='M25 25C31 -7 69 -7 75 25C107 31 107 69 75 75C69 107 31 107 25 75C-7 69 -7 31 25 25Z'/%3E%3C/svg%3E");
+  border:0;
+  padding:0;
+  box-shadow:none;
+  color:var(--soot);
+  background:radial-gradient(circle,#ffffff32 40%,transparent 70%),var(--glaze,#EDE0C5);
+  mask:var(--flower) center/contain no-repeat;
+}
+#world nav #help {width:3.45cqw;height:3.45cqw;text-indent:.45em}
+:is(body,#game) button#music, :is(body,#game) button#music:hover {
+  --glaze:var(--celadon);
+  outline:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg transform='rotate(32 30 30)' fill='%23352D25'%3E%3Cpath d='M27 6Q30 3 33 6L32 22C33 30 42 34 41 44C40 57 20 57 19 44C18 34 27 30 28 22Z'/%3E%3Cpath stroke='%23352D25' stroke-width='3' stroke-linecap='round' d='M24 11H36M24 16H36'/%3E%3Cpath stroke='%23F3E7D0' fill='none' d='M29 19L26 46M31 19L34 46M30 19V46M24 46H36'/%3E%3C/g%3E%3C/svg%3E") center/81% no-repeat,var(--glaze);
+}
+#music svg > :not(.slash) {display:none}
+:is(body,#game) button#music[aria-pressed=false] {color:var(--seal);opacity:.8}
+#world nav button:hover, :is(body,#game) button#music:hover {filter:brightness(1.09)}
+#actors .npc span {
+  background:var(--silk);
+  border:var(--fine);
+  border-radius:1.3em;
+  color:var(--soot);
+  box-shadow:var(--lift);
+}
+#actors .npc:is(:hover,:focus-visible) span {
+  background:var(--pine);
+  color:var(--silk);
+  border-radius:.45em;
+}
+#actors .npc.important span::before {content:"••• ";color:inherit}
+#game dialog.speech .bubble {
+  color:var(--soot);
+  background:var(--silk) var(--paper) center/cover;
+  background-blend-mode:soft-light;
+  border:var(--fine);
+  border-radius:.6em;
+  box-shadow:var(--lift), inset 0 0 0 .21em var(--silk),inset 0 0 0 calc(.21em + 1px) var(--ochre);
+}
+#game dialog.speech .bubble::before {border-top-color:var(--silk)}
+#game dialog.speech .bubble h2 {
+  background:linear-gradient(#ffffff16,#44180325),#914C34;
+  border:var(--fine);
+  border-radius:1em;
+  color:var(--silk);
+  box-shadow:var(--lift);
+}
+#game dialog.speech .bubble button.exit {
+  padding:0;
+  background:none;
+  border:1px solid currentColor;
+  border-radius:50%;
+  box-shadow:none;
+  line-height:1;
+}
+#game dialog.speech .bubble.continue::after {border-top-color:var(--seal)}
+.rv-root .rv-bar {
+  background:linear-gradient(#fff4df,#e6cbaa);
+  box-shadow:var(--lift);
+  border:var(--fine);
+  gap:0;
+}
+.rv-root .rv-bar .rv-sep {display:none}
+.rv-root .rv-bar button:is(#rv-edit,#rv-comment,#rv-export,#rv-import) {
+  box-shadow:none;
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+.rv-root .rv-bar button:is(#rv-edit,#rv-comment,#rv-export,#rv-import) + button,
+.rv-root .rv-bar button#rv-export {border-left:var(--fine)}
+.rv-root .rv-bar button:is(#rv-edit,#rv-comment,#rv-export,#rv-import):is(.on,:hover),
+#game dialog.speech .bubble button:not(.exit):hover {background:var(--pine);color:var(--silk)}
+
+/* 折枝橘纹留在末行右侧，不覆盖对话及选项。 */
+#game dialog.speech .bubble.continue {
+  padding-bottom:2.1cqw;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34'%3E%3Cg opacity='.75'%3E%3Cpath d='M5 30Q76 12 84 13L114 2M52 18L35 7M81 13L68 25M90 11L96 20' fill='none' stroke='%23774a26' stroke-width='2'/%3E%3Cpath fill='%23737a44' d='M36 8Q22 -1 11 9Q26 14 36 8M52 17Q43 1 33 2Q37 14 52 17M76 14Q70 0 57 1Q61 12 76 14M39 21Q26 34 14 32Q20 24 39 21M94 9Q104 20 119 15Q107 7 94 9'/%3E%3Cg fill='%23d98635' stroke='%23aa602d'%3E%3Cellipse cx='67' cy='25' rx='10' ry='8'/%3E%3Cellipse cx='94' cy='21' rx='7' ry='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),var(--paper);
+  background-position:right 3.2cqw bottom .44cqw,center;
+  background-size:5.8cqw auto,cover;
+  background-repeat:no-repeat;
+  background-blend-mode:normal,soft-light;
+}
+#world nav #help:focus-visible, :is(body,#game) button#music:focus-visible {
+  filter:brightness(.8);
+  background-color:#eac28e;
+}
