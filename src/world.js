@@ -1,4 +1,20 @@
 (() => {
+  // Heights and foot positions are percentages of the game canvas.
+  const BASE_CHARACTER_HEIGHT = 27;
+  const CHARACTER_SCALE = 1.4;
+  const GROUND_FAR_Y = 72;
+  const GROUND_NEAR_Y = 88;
+  const GROUND_FAR_SCALE = 0.85;
+  const GROUND_NEAR_SCALE = 1.15;
+  const PLAYER_START_Y = 82.5;
+
+  const IDLE_SPRITE_PATH = "assets/cast/front.webp";
+  const WALK_SPRITESHEET_PATH = "assets/cast/player-walk.png";
+  const WALK_FRAME_COUNT = 8;
+  // Cycles per percentage point of the canvas width actually travelled.
+  const WALK_ANIM_SPEED = 1 / 25;
+  const SPRITE_DEFAULT_FACING = "right";
+
   const fonts = document.createElement("link");
   fonts.rel = "stylesheet";
   fonts.href = "src/game.css";
@@ -11,36 +27,114 @@
   const keys = new Set();
   const player = document.createElement("div");
   player.className = "player";
-  player.innerHTML = '<img alt="我" draggable="false">';
-  const sprite = player.firstChild;
+  player.dataset.animation = "idle";
+  player.innerHTML = '<img alt="我" draggable="false"><canvas class="player-walk-sprite" aria-hidden="true"></canvas>';
+  const idleSprite = player.querySelector("img");
+  idleSprite.src = IDLE_SPRITE_PATH;
+  const walkCanvas = player.querySelector("canvas");
+  const walkContext = walkCanvas.getContext("2d");
+  const walkSheet = new Image();
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let walkPhase = 0;
+  let paintedFrame = -1;
+
+  // A missing or invalid sheet leaves the standing image available as a fallback.
+  walkSheet.onload = () => {
+    const frameWidth = walkSheet.naturalWidth / WALK_FRAME_COUNT;
+    if (!walkContext || !Number.isInteger(frameWidth) || frameWidth < 1 || !walkSheet.naturalHeight) return;
+    walkCanvas.width = frameWidth;
+    walkCanvas.height = walkSheet.naturalHeight;
+    paintWalkFrame();
+    player.style.removeProperty("--player-stride");
+    player.classList.add("has-walk-sprite");
+  };
+  walkSheet.src = WALK_SPRITESHEET_PATH;
+
+  function paintWalkFrame() {
+    const frame = Math.floor(walkPhase * WALK_FRAME_COUNT);
+    if (frame === paintedFrame) return;
+    const {width, height} = walkCanvas;
+    walkContext.clearRect(0, 0, width, height);
+    walkContext.drawImage(walkSheet, frame * width, 0, width, height, 0, 0, width, height);
+    paintedFrame = frame;
+  }
+
+  function facePlayer(direction) {
+    if (player.dataset.facing === direction) return;
+    player.dataset.facing = direction;
+    player.style.setProperty("--player-mirror", direction === SPRITE_DEFAULT_FACING ? 1 : -1);
+  }
+
+  function idlePlayer() {
+    if (player.dataset.animation === "idle") return;
+    player.dataset.animation = "idle";
+    walkPhase = 0;
+    player.style.removeProperty("--player-stride");
+  }
+
+  function animatePlayer(dx, dy) {
+    if (dx) facePlayer(dx < 0 ? "left" : "right");
+    const distance = Math.hypot(dx, dy * 9 / 16);
+    if (!distance || reducedMotion.matches) {
+      idlePlayer();
+      return;
+    }
+    if (player.dataset.animation !== "walk") player.dataset.animation = "walk";
+    walkPhase = (walkPhase + distance * WALK_ANIM_SPEED) % 1;
+    if (player.classList.contains("has-walk-sprite")) {
+      paintWalkFrame();
+    } else {
+      const stride = 1 - 0.015 * Math.sin(walkPhase * 2 * Math.PI) ** 2;
+      player.style.setProperty("--player-stride", stride);
+    }
+  }
+
   let x, y, destination, nearby, actors, scene;
+  let animatedNpcs = [];
+  let disposeAmbient;
   const paused = () => Game.mapOpen || $("#cover").hidden === false || $("dialog").open || ($("#box3d") && !$("#box3d").hidden);
 
+  const clampGroundY = y => Math.max(GROUND_FAR_Y, Math.min(GROUND_NEAR_Y, y));
+
+  function placeActor(el, x, y, hasSprite) {
+    el.style.left = x + "%";
+    el.style.top = y + "%";
+    el.style.zIndex = Math.round(y * 100);
+    if (hasSprite) {
+      const depth = (clampGroundY(y) - GROUND_FAR_Y) / (GROUND_NEAR_Y - GROUND_FAR_Y);
+      const scale = GROUND_FAR_SCALE + depth * (GROUND_NEAR_SCALE - GROUND_FAR_SCALE);
+      el.style.height = BASE_CHARACTER_HEIGHT * CHARACTER_SCALE * scale + "%";
+    }
+  }
+
   function enter(index, fromRight = false) {
+    disposeAmbient?.();
     Game.state.location = index;
     scene = scenes[route[index]];
     destination = null;
     x = index === 0 && !fromRight ? 33 : fromRight ? 87 : 13;
-    y = 85;
-    sprite.src = image("front", "cast");
-    sprite.dataset.pose = "front";
-    sprite.style.transform = "";
-    $("#world").style.backgroundImage = "url(" + image(route[index], "scenes") + ")";
+    y = clampGroundY(PLAYER_START_Y);
+    idlePlayer();
+    const world = $("#world");
+    const background = image(route[index], "scenes");
+    world.style.backgroundImage = "url(" + background + ")";
+    disposeAmbient = scene.mountAmbient?.(world,background);
     $("#place").textContent = scene.name;
     $("#actors").replaceChildren(player);
     actors = scene.actors.map(actor => {
       const el = document.createElement("button");
       el.className = actor.sprite ? "npc" : "spot";
       el.dataset.actor = actor.sprite || "spot";
-      el.style.left = actor.x + "%";
-      el.style.top = actor.y + "%";
-      el.style.zIndex = Math.round(actor.y);
+      placeActor(el, actor.x, actor.y, Boolean(actor.sprite));
       el.innerHTML = '<span>' + actor.name + '</span>';
       if (actor.sprite) el.innerHTML += `<img draggable="false" src="${image(actor.sprite,"cast")}" alt="">`;
-      el.onclick = () => walkTo(actor);
+      const entry = {...actor, el};
+      entry.behavior = Game.attachNpcBehavior(entry);
+      el.onclick = () => walkTo(entry);
       $("#actors").append(el);
-      return {...actor, el};
+      return entry;
     });
+    animatedNpcs = actors.filter(actor => actor.behavior);
     $("#routes").replaceChildren();
     for (const direction of [-1,1]) {
       const next = scenes[route[index + direction]];
@@ -48,7 +142,7 @@
       const button = document.createElement("button");
       button.className = direction < 0 ? "west" : "east";
       button.textContent = direction < 0 ? "‹ " + next.name : next.name + " ›";
-      button.onclick = () => destination = {x:direction < 0 ? 2 : 98, y:86, action:() => travel(direction)};
+      button.onclick = () => destination = {x:direction < 0 ? 2 : 98, y:clampGroundY(86), action:() => travel(direction)};
       $("#routes").append(button);
     }
     scene.enter?.();
@@ -69,7 +163,13 @@
   }
 
   function walkTo(actor) {
-    destination = {x:actor.x + (actor.x > x ? -8 : 8), y:83, action:actor.action};
+    actor.behavior?.engage(x);
+    destination = {
+      x:actor.x + (actor.x > x ? -8 : 8),
+      y:clampGroundY(actor.sprite ? actor.y : 83),
+      actor,
+      action:actor.action
+    };
   }
 
   Game.refresh = () => {
@@ -84,10 +184,7 @@
   };
 
   function position() {
-    player.style.left = x + "%";
-    player.style.top = y + "%";
-    player.style.zIndex = Math.round(y);
-    player.style.height = (26 + (y-73)*0.26) + "%";
+    placeActor(player, x, y, true);
     nearby = null;
     let best = 13;
     for (const actor of actors) {
@@ -100,13 +197,12 @@
     $("#hint").textContent = nearby ? "E　" + nearby.name : "WASD / 方向键 移动　·　点击人物或路标前往";
   }
 
-  const floor = x => scene.floor?.(x) ?? 73;
   $("#actors").onclick = event => {
     if (event.target !== $("#actors")) return;
     const rect = $("#actors").getBoundingClientRect();
     const tx = Math.max(3,Math.min(97,100*(event.clientX-rect.left)/rect.width));
     const ty = 100*(event.clientY-rect.top)/rect.height;
-    destination = {x:tx,y:Math.max(floor(tx),Math.min(94,ty))};
+    destination = {x:tx,y:clampGroundY(ty)};
   };
 
   let last = 0;
@@ -114,10 +210,14 @@
     requestAnimationFrame(frame);
     const step = Math.min(0.15,(time-last)/1000)*37;
     last = time;
-    if (paused()) {
+    const gamePaused = paused();
+    for (const actor of animatedNpcs) {
+      actor.behavior.update(time,x,y,gamePaused || destination?.actor === actor,gamePaused ? undefined : nearby === actor);
+    }
+    if (gamePaused) {
       keys.clear();
       destination = null;
-      player.classList.remove("moving");
+      idlePlayer();
       return;
     }
     const held = (letter,arrow) => Number(keys.has(letter) || keys.has(arrow));
@@ -129,24 +229,26 @@
       dy = (destination.y - y)*9/16;
       if (Math.hypot(dx,dy) <= step) {
         const action = destination.action;
+        if (dx) facePlayer(dx < 0 ? "left" : "right");
         x = destination.x;
         y = destination.y;
         destination = null;
-        player.classList.remove("moving");
+        idlePlayer();
         action?.();
         position();
         return;
       }
     }
     const length = Math.hypot(dx,dy);
-    player.classList.toggle("moving", length > 0);
-    if (!length) return;
+    if (!length) {
+      idlePlayer();
+      return;
+    }
+    const previousX = x;
+    const previousY = y;
     x = Math.max(2,Math.min(98,x + step*dx/length));
-    y = Math.max(floor(x),Math.min(94,y + step*dy/length*16/9));
-    const pose = Math.abs(dx) > Math.abs(dy) ? "side" : dy < 0 ? "back" : "front";
-    if (sprite.dataset.pose !== pose) sprite.src = image(pose,"cast");
-    sprite.dataset.pose = pose;
-    sprite.style.transform = pose === "side" && dx < 0 ? "scaleX(-1)" : "";
+    y = clampGroundY(y + step*dy/length*16/9);
+    animatePlayer(x - previousX, y - previousY);
     if (x === 2 && dx < 0) travel(-1);
     if (x === 98 && dx > 0) travel(1);
     position();
@@ -161,14 +263,16 @@
       <p>拼字可拖放，装果子时先选筐，再点按或长按果子。按 C 查看线索，按 B 翻阅见闻录，Esc 关闭面板。通关后可以回城补齐见闻。进度仅在本次打开期间保留。</p>`,options);
   }
 
-  Game.start = () => {
+  function startGame(playerName) {
     $("dialog").close();
     $("output").textContent = "";
     $("#cover").hidden = true;
     $("#world").hidden = false;
-    Game.reset();
+    Game.reset(playerName);
+    facePlayer(SPRITE_DEFAULT_FACING);
     enter(0);
-  };
+  }
+  Game.start = () => Game.choosePlayerName(startGame);
   $("#start").onclick = Game.start;
   $("#guide").onclick = $("#help").onclick = instructions;
   $("#clues").onclick = Game.journal;
@@ -179,7 +283,10 @@
     if (key.startsWith("arrow")) event.preventDefault();
     if (event.repeat) return;
     keys.add(key);
-    if (key === "e") nearby?.action();
+    if (key === "e" && nearby) {
+      nearby.behavior?.engage(x);
+      nearby.action();
+    }
     if (key === "c") Game.journal();
     if (key === "b") Game.collection();
     if (key === "escape") {

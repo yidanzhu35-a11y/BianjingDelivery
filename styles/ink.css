@@ -63,7 +63,7 @@ footer span {padding:.45cqw .9cqw}
 #music[aria-pressed=false] {color:#857965}
 #music .slash {filter:none}
 .npc img,.player img {filter:saturate(.82) contrast(.96) sepia(.08)}
-#cover::before,.player::before,.npc::before {
+#cover::before {
   background:radial-gradient(ellipse,#4d3d282f,transparent 70%);
 }
 .npc span,.spot span {

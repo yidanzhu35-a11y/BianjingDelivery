@@ -6,7 +6,7 @@
     enter:() => Game.unlock("river"),
     goal:() => ready() ? "往右下桥，到茶棚问问「青」字" : "帮货郎阿福装满两筐果子",
     actors:[
-      {name:"货郎阿福",sprite:"fu",x:52,y:76,active:() => !ready(),action() {
+      {name:"货郎阿福",sprite:"fu",x:52,y:83,active:() => !ready(),action() {
         if (ready()) return Game.reportFruit();
         talk("fu","货郎 · 阿福",Game.state.packing.moves.length ?
           "还差几样就装好了，劳烦你再搭把手！" : [

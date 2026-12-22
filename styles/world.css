@@ -50,13 +50,12 @@ button:focus-visible { outline:.23cqw solid #ea932b; outline-offset:.16cqw }
   transform:scaleX(-1);
   filter:drop-shadow(0 1cqw .65cqw #3b281c69);
 }
-#cover::before,.player::before,.npc::before {
+#cover::before {
   content:"";
   position:absolute;
   background:radial-gradient(ellipse,#2e190c91,transparent 70%);
-  width:126%;height:10%;left:-13%;bottom:-4%;
+  width:15%;height:10%;left:67%;bottom:4%;
 }
-#cover::before {width:15%;left:67%;bottom:4%}
 .title { position:absolute; left:8%; top:24%; text-shadow:0 .3cqw 1cqw #192921 }
 .series { color:var(--gold); font-size:1.6cqw; letter-spacing:.44em; display:flex; align-items:center; gap:1.4cqw }
 .series::before { content:""; width:4cqw; height:1px; background:currentColor }
@@ -147,12 +146,31 @@ footer span {padding:.52cqw 1.1cqw}
 #routes button {position:absolute;top:54%; font-size:1.38cqw; padding:.65cqw .95cqw}
 .west {left:0}
 .east {right:0}
-.npc,.player,.spot {position:absolute;transform:translate(-50%,-100%);height:27%}
+.npc,.player,.spot {position:absolute;transform:translate(-50%,-100%)}
+.npc,.player,.npc img,.player img {transform-origin:bottom center}
 .npc img,.player img {height:100%;position:relative;display:block}
+.npc::before,.player::before {
+  content:"";
+  position:absolute;
+  left:50%;top:100%;
+  width:100%;height:11%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse closest-side,#33251980,#33251935 55%,transparent);
+  pointer-events:none;
+}
 .player {pointer-events:none}
-.player.moving img {animation:walk .32s ease-in-out infinite}
-@keyframes walk {50% {translate:0 -3%}}
-.spot {height:auto}
+.player > :is(img,.player-walk-sprite) {transform:scaleX(var(--player-mirror,1))}
+.player > img {scale:1 var(--player-stride,1)}
+.player > .player-walk-sprite {
+  position:absolute;
+  left:50%;bottom:0;
+  translate:-50% 0;
+  width:auto;height:100%;
+  transform-origin:bottom center;
+  visibility:hidden;
+}
+.player.has-walk-sprite[data-animation=walk] > img {visibility:hidden}
+.player.has-walk-sprite[data-animation=walk] > .player-walk-sprite {visibility:visible}
 .npc span,.spot span {
   white-space:nowrap;
   display:block;
@@ -163,7 +181,7 @@ footer span {padding:.52cqw 1.1cqw}
   font-size:1.22cqw;
   padding:.42cqw .88cqw;
 }
-.npc span {position:absolute;bottom:104%;left:50%;transform:translateX(-50%)}
+.npc span {position:absolute;bottom:calc(100% + 1.2cqh);left:50%;transform:translateX(-50%)}
 .important span,.npc:hover span,.spot:hover span {background:var(--gold);color:#452813;font-weight:bold}
 .important span::before {content:"◆ ";color:var(--red)}
 output {position:absolute;bottom:14%;left:50%;transform:translateX(-50%);pointer-events:none;font-size:1.35cqw}

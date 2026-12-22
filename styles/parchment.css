@@ -306,3 +306,34 @@ body:has(#box3d:not([hidden])) .rv-bar {top:1.1cqw!important;bottom:auto!importa
   filter:brightness(.8);
   background-color:#eac28e;
 }
+
+dialog.name-entry {
+  width:min(clamp(20rem,43cqw,34rem),calc(100vw - 2rem));
+  max-height:calc(100dvh - 2rem);
+  padding:clamp(1.2rem,2.5cqw,2.25rem);
+  border:1px solid var(--scroll-rule);
+  background:var(--scroll-paper) #e8cf9d;
+  color:var(--scroll-ink);
+  font-size:clamp(1rem,1.55cqw,1.25rem);
+}
+dialog.name-entry::backdrop {background:#30231b75;backdrop-filter:none}
+.name-entry h2 {color:inherit;font-size:clamp(1.35rem,2.25cqw,2rem);margin-bottom:.75rem}
+.name-form {display:grid;justify-items:center;gap:.65rem}
+.name-form input {
+  width:min(100%,20rem);
+  border:1px solid #876638;
+  border-radius:.1rem;
+  padding:.55em .8em;
+  background:#fff5dd;
+  color:inherit;
+  font:inherit;
+  text-align:center;
+}
+.name-form input::placeholder {color:#786344}
+.name-form input:focus {outline:1px solid #854837;outline-offset:2px}
+.name-form #name-hint {font-size:.85em;color:#6b5233}
+.name-form .actions {gap:.75rem;margin-top:.45rem}
+.name-entry .name-form button {font-size:clamp(.9rem,1.33cqw,1.15rem)}
+dialog.name-entry.name-closing {animation:name-entry-fade .18s ease-out forwards;pointer-events:none}
+dialog.name-entry.name-closing::backdrop {animation:name-entry-fade .18s ease-out forwards}
+@keyframes name-entry-fade {to {opacity:0}}

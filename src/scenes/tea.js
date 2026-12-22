@@ -38,13 +38,13 @@
       return "问清三人的口味与随身物品　" + count + "/3";
     },
     actors:[
-      {name:"伙计小满",sprite:"waiter",x:26,y:76,active:() => !Game.state.mark,action() {
+      {name:"伙计小满",sprite:"waiter",x:26,y:81,active:() => !Game.state.mark,action() {
         if (!Game.state.mark) Game.newNote("waiter");
         Game.state.mark = true;
-        talk("waiter","茶棚伙计 · 小满",["送馒头？这三位都说自己订了。捎口信的人说，要认准一只青布包。","你再问问他们各自的口味吧。"]);
+        talk("waiter","茶棚伙计 · 小满",["送馒头？这三位都说自己订了。捎口信的人说，要认准一只青布包。","{{playerName}}，劳烦你再问问他们各自的口味。"]);
       }},
       ...Object.entries(Game.guests).map(([id,g],i) => ({
-        name:g.name,sprite:id,x:[45,63,81][i],y:[78,74,78][i],
+        name:g.name,sprite:id,x:[45,63,81][i],y:[83,80,82][i],
         active:() => Game.state.mark && !Game.interviewed(id),
         action:() => question(id)
       })),

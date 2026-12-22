@@ -1,10 +1,16 @@
 "use strict";
+const DEFAULT_PLAYER_NAME = "阿满";
+const ALWAYS_ASK_NAME_ON_START = true;
+const PLAYER_NAME_STORAGE_KEY = "game_player_name";
+const MAX_PLAYER_NAME_LENGTH = 6;
+
 // Classic scripts share one namespace so the game also runs over file://.
 const Game = {
   scenes: {},
   route: ["shop", "market", "bridge", "tea"],
-  reset() {
+  reset(playerName = DEFAULT_PLAYER_NAME) {
     this.state = {
+      playerName,
       location: 0, coins: 5, order: false, read: false,
       scraps: [], assembled: [], across: false, packing: { moves: [], selected: null }, mark: false,
       unread: [], witnesses: {}, recipient: "", evidence: [], unlocked: [], delivered: false
@@ -12,6 +18,9 @@ const Game = {
   },
   image(name, folder = "props") {
     return "assets/" + folder + "/" + name + ".webp";
+  },
+  formatDialogueText(text, playerName = Game.state.playerName) {
+    return text.replaceAll("{{playerName}}", () => playerName);
   },
   choice(label, action, primary = false) {
     return { label, action, primary };

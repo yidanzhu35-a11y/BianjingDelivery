@@ -6,8 +6,8 @@
       talk("cook","食店掌柜","两枚羊肉馒头，没搁姜。快去虹桥边的茶摊打听打听！雨停了，人可就散了。");
       return;
     }
-    const lines = s.order ? ["食盒里兴许还夹着纸条。你再翻翻？"] : [
-      "姑娘，正找你呢！这盒羊肉馒头得趁热送到虹桥边。",
+    const lines = s.order ? ["{{playerName}}，食盒里兴许还夹着纸条。你再翻翻？"] : [
+      "{{playerName}}，正找你呢！这盒羊肉馒头得趁热送到虹桥边。",
       "偏偏一阵急雨，连收餐人的名字都洇没了……"
     ];
     talk("cook","食店掌柜",lines,{next() {
@@ -24,7 +24,7 @@
       return "找掌柜领取第一单";
     },
     actors:[
-      {name:"食店掌柜",sprite:"cook",x:51,y:76,action:order,active:() => !Game.scenes.shop.ready()},
+      {name:"食店掌柜",sprite:"cook",x:51,y:81.5,action:order,active:() => !Game.scenes.shop.ready()},
       {name:"看招牌",x:25,y:39,action() {
         Game.unlock("trade");
         talk("front","我","招幌画着一枝金橘，和食盒上的图样正好相配。街头这么多铺子，远远望见这枝橘，便知道去哪儿取餐了。");

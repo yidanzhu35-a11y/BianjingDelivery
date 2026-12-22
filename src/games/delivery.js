@@ -37,7 +37,7 @@
     const s = Game.state;
     if (!s.recipient || s.evidence.length !== 2) return Game.deduce("还需选定一位客人和两条依据。");
     const errors = {
-      xu:"青布包？小娘子，你看我只有一只书箱。再问问旁人吧。",
+      xu:"青布包？{{playerName}}，你看我只有一只书箱。再问问旁人吧。",
       chen:"这盒里没放姜？我可是特地嘱咐要多放姜的！"
     };
     if (errors[s.recipient]) {
@@ -48,7 +48,7 @@
     }
     talk("liu","刘二郎",[
       "正是我的！青布包在这儿。两枚，没放姜……",
-      "太好了，丫头快来，馒头还热着！"
+      "多谢你，{{playerName}}！丫头快来，馒头还热着！"
     ],{next:reunion,locked:true});
   }
 
