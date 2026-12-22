@@ -1,4 +1,11 @@
 (() => {
+  const fonts = document.createElement("link");
+  fonts.rel = "stylesheet";
+  fonts.href = "src/game.css";
+  const mapScript = document.createElement("script");
+  mapScript.src = "src/map.js";
+  document.head.append(fonts, mapScript);
+
   const { scenes, route, choice, panel, close, image } = Game;
   const $ = selector => document.querySelector(selector);
   const keys = new Set();
@@ -7,7 +14,7 @@
   player.innerHTML = '<img alt="我" draggable="false">';
   const sprite = player.firstChild;
   let x, y, destination, nearby, actors, scene;
-  const paused = () => $("#cover").hidden === false || $("dialog").open || ($("#box3d") && !$("#box3d").hidden);
+  const paused = () => Game.mapOpen || $("#cover").hidden === false || $("dialog").open || ($("#box3d") && !$("#box3d").hidden);
 
   function enter(index, fromRight = false) {
     Game.state.location = index;
@@ -48,6 +55,11 @@
     Game.refresh();
     position();
   }
+
+  Game.goToScene = i => {
+    if (!paused() && Number.isInteger(i) && route[i] && i !== Game.state.location)
+      enter(i, i < Game.state.location);
+  };
 
   function travel(direction) {
     destination = null;
