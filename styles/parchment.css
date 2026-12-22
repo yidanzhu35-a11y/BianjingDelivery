@@ -199,7 +199,7 @@ body:has(#box3d:not([hidden])) .rv-bar {top:1.1cqw!important;bottom:auto!importa
   box-shadow:var(--lift);
   text-shadow:none;
 }
-#world nav button::before, #world nav button:not(.fresh)::after,
+#game #world nav button::before, #world nav button:not(.fresh)::after,
 #game dialog.speech .bubble button::before, #game dialog.speech .bubble button::after,
 .rv-root .rv-bar button:is(#rv-edit,#rv-comment,#rv-export,#rv-import)::before, .rv-root .rv-bar button:is(#rv-edit,#rv-comment,#rv-export,#rv-import)::after,
 :is(body,#game) button#music::before, :is(body,#game) button#music::after {content:none}
