@@ -1,5 +1,6 @@
 (() => {
   const {talk,choice} = Game;
+  const {actors:npcConfig,groundFarY,groundNearY,dock} = TEASHED_SCENE_CONFIG;
   Game.guests = {
     xu:{name:"许生",role:"书生",taste:"不加姜",item:"青衫、书箱",
       food:"羊肉馒头。还得劳烦叮嘱一声，千万别放姜。我一闻那味儿，文章都背不出了。",
@@ -30,6 +31,10 @@
   }
   Game.scenes.tea = {
     name:"对岸茶棚",
+    groundFarY,
+    groundNearY,
+    mountAmbient:Game.mountTeashedAmbient,
+    updateAmbient:Game.updateTeashedAmbient,
     goal() {
       if (!Game.state.mark) return "找伙计小满打听收餐人";
       if (Game.canSolve()) return "打开线索簿，选人交付";
@@ -38,17 +43,18 @@
       return "问清三人的口味与随身物品　" + count + "/3";
     },
     actors:[
-      {name:"伙计小满",sprite:"waiter",x:26,y:81,active:() => !Game.state.mark,action() {
+      {name:"伙计小满",sprite:"waiter",...npcConfig.waiter.placement,
+        attachBehavior:Game.attachTeashedNpc,active:() => !Game.state.mark,action() {
         if (!Game.state.mark) Game.newNote("waiter");
         Game.state.mark = true;
         talk("waiter","茶棚伙计 · 小满",["送馒头？这三位都说自己订了。捎口信的人说，要认准一只青布包。","{{playerName}}，劳烦你再问问他们各自的口味。"]);
       }},
-      ...Object.entries(Game.guests).map(([id,g],i) => ({
-        name:g.name,sprite:id,x:[45,63,81][i],y:[83,80,82][i],
+      ...Object.entries(Game.guests).map(([id,g]) => ({
+        name:g.name,sprite:id,...npcConfig[id].placement,attachBehavior:Game.attachTeashedNpc,
         active:() => Game.state.mark && !Game.interviewed(id),
         action:() => question(id)
       })),
-      {name:"旁听码头闲谈",x:15,y:39,action:() =>
+      {name:"旁听码头闲谈",...dock.listeningPoint,attachBehavior:Game.attachTeashedListening,action:() =>
         talk("spot","码头闲谈",["“船一靠岸，我就得把这几匹绢扛到车上。”","“那可得快些，车夫还要赶进城，布铺里的人都等着呢。”"])}
     ]
   };

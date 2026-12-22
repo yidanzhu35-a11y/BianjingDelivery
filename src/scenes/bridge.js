@@ -3,6 +3,7 @@
   const ready = () => Game.state.unlocked.includes("fruit");
   Game.scenes.bridge = {
     name:"虹桥",ready,
+    mountAmbient:Game.mountHongqiaoAmbient,
     enter:() => Game.unlock("river"),
     goal:() => ready() ? "往右下桥，到茶棚问问「青」字" : "帮货郎阿福装满两筐果子",
     actors:[
@@ -15,7 +16,7 @@
           "桃儿、梨儿、枣包，混着放就成！"
         ],{next:Game.sort});
       }},
-      {name:"听船工说话",x:69,y:41,action() {
+      {name:"听船工说话",x:69,y:41,attachBehavior:Game.attachHongqiaoListening,action() {
         talk("spot","桥下的船工","前头要过桥了！照看着桅杆！",{next() {
           talk("front","我","船舱里的货物堆得老高，船工撑着长篙，一寸寸把船头拨正了。");
         }});

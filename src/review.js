@@ -191,7 +191,7 @@
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const p = node.parentElement;
-        if (!p || p.closest("script,style,.rv-root,[data-rv-key],.exit") || p.id === "help")
+        if (!p || p.closest("script,style,.rv-root,[data-rv-key],[data-rv-ignore],.exit") || p.id === "help")
           return NodeFilter.FILTER_REJECT;
         return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
@@ -215,7 +215,7 @@
     const seq = { value: 0 };
     // 阶段 1：语义标签叶子
     for (const el of root.querySelectorAll(EDIT_SEL)) {
-      if (el.closest(".rv-root,script,style") || el.classList.contains("exit") ||
+      if (el.closest(".rv-root,script,style,[data-rv-ignore]") || el.classList.contains("exit") ||
           el.id === "help" || el.classList.contains("corner") ||
           el.closest("[data-rv-key]") || el.querySelector(EDIT_SEL) ||
           el.querySelector("img,svg,video,canvas") || !el.textContent.trim()) continue;
