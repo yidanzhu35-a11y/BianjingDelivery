@@ -10,10 +10,14 @@
   document.body.append(host);
   const root = host.attachShadow({mode:'open'});
   root.innerHTML = `<style>
-    :host{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:12vh;z-index:12}
+    :host{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(10vh,env(safe-area-inset-bottom));z-index:12}
     :host([hidden]){display:none}
     button{font:18px var(--game-font);cursor:pointer;color:#482916;background:#eed8b1;
       border:3px double #85613e;padding:.4em .8em;box-shadow:0 2px 8px #24130850}
+    .thumbnail{display:block;appearance:none;background:transparent;border:0;padding:0;
+      box-shadow:none;width:min(clamp(94px,14vw,210px),34dvh);cursor:zoom-in}
+    .thumbnail img{aspect-ratio:3/2;filter:drop-shadow(0 2px 4px #24130855)}
+    .thumbnail:focus-visible{outline:2px solid #ffe5af;outline-offset:3px}
     dialog{padding:0;border:0;background:transparent;overflow:visible;width:min(94vw,130dvh,1040px)}
     dialog::backdrop{background:#201609a8}
     img{display:block;width:100%;filter:drop-shadow(0 8px 12px #16090066)}
@@ -25,7 +29,9 @@
       transform:translateX(-50%);width:27%;height:clamp(2px,.4vw,5px);
       background:#a12f1e;border-radius:50%}
   </style>
-  <button aria-haspopup="dialog">汴京舆图</button>
+  <button class="thumbnail" aria-haspopup="dialog" aria-label="放大汴京舆图">
+    <img src="src/bianjing.png" alt="" draggable="false">
+  </button>
   <dialog aria-label="汴京舆图">
     <img src="src/bianjing.png" alt="汴河两岸四景">
     <nav aria-label="选择目的地"></nav>
