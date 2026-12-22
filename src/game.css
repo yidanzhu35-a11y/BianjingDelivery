@@ -1,0 +1,11 @@
+@font-face {
+  font-family: "Planschrift P1";
+  src: url("./PlanschriftP1-Regular.woff") format("woff");
+  font-display: swap;
+}
+:root {
+  --game-font: "汇文明朝体", "匯文明朝體", "Huiwen-mincho", "Huiwen Mincho", "Planschrift P1", "Songti SC", SimSun, serif;
+}
+html, body, body :where(*):not(svg *, .icon, [class^="icon-"], [class*=" icon-"]) {
+  font-family: var(--game-font) !important;
+}
