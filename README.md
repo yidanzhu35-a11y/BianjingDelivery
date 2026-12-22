@@ -1,6 +1,6 @@
 # 雨落汴京
 
-vercel在线部署地址：https://bianjingdelivery.vercel.app/——可在线查看最新效果
+vercel在线部署地址（可在线查看最新效果）：https://bianjingdelivery.vercel.app/
 
 第一次和队友一起改项目，可以看 [GitHub 协作速查](GITHUB_GUIDE.md)。
 
