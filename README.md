@@ -1,6 +1,6 @@
 # 雨落汴京
 
-解压 [雨落汴京-MVP.zip](雨落汴京-MVP.zip) 后，用桌面 Chrome 打开其中的 `index.html`。从 GitHub 下载整仓源码或在本地克隆后，也可以直接打开仓库根目录的 `index.html`。保留原有目录结构，进度仅在当前页面有效。
+vercel在线部署地址：https://bianjingdelivery.vercel.app/——可在线查看最新效果
 
 第一次和队友一起改项目，可以看 [GitHub 协作速查](GITHUB_GUIDE.md)。
 
