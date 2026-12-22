@@ -94,16 +94,16 @@
   let disposeAmbient;
   const paused = () => Game.mapOpen || $("#cover").hidden === false || $("dialog").open || ($("#box3d") && !$("#box3d").hidden);
 
-  const clampGroundY = y => Math.max(GROUND_FAR_Y, Math.min(GROUND_NEAR_Y, y));
+  const clampGroundY = y => Math.max(scene?.groundFarY ?? GROUND_FAR_Y, Math.min(scene?.groundNearY ?? GROUND_NEAR_Y, y));
 
-  function placeActor(el, x, y, hasSprite) {
+  function placeActor(el, x, y, hasSprite, baseScale = 1) {
     el.style.left = x + "%";
     el.style.top = y + "%";
     el.style.zIndex = Math.round(y * 100);
     if (hasSprite) {
-      const depth = (clampGroundY(y) - GROUND_FAR_Y) / (GROUND_NEAR_Y - GROUND_FAR_Y);
+      const depth = (Math.max(GROUND_FAR_Y,Math.min(GROUND_NEAR_Y,y)) - GROUND_FAR_Y) / (GROUND_NEAR_Y - GROUND_FAR_Y);
       const scale = GROUND_FAR_SCALE + depth * (GROUND_NEAR_SCALE - GROUND_FAR_SCALE);
-      el.style.height = BASE_CHARACTER_HEIGHT * CHARACTER_SCALE * scale + "%";
+      el.style.height = BASE_CHARACTER_HEIGHT * CHARACTER_SCALE * scale * baseScale + "%";
     }
   }
 
@@ -125,11 +125,11 @@
       const el = document.createElement("button");
       el.className = actor.sprite ? "npc" : "spot";
       el.dataset.actor = actor.sprite || "spot";
-      placeActor(el, actor.x, actor.y, Boolean(actor.sprite));
+      placeActor(el, actor.x, actor.y, Boolean(actor.sprite), actor.baseScale);
       el.innerHTML = '<span>' + actor.name + '</span>';
       if (actor.sprite) el.innerHTML += `<img draggable="false" src="${image(actor.sprite,"cast")}" alt="">`;
       const entry = {...actor, el};
-      entry.behavior = Game.attachNpcBehavior(entry);
+      entry.behavior = entry.attachBehavior?.(entry) ?? Game.attachNpcBehavior(entry);
       el.onclick = () => walkTo(entry);
       $("#actors").append(el);
       return entry;
@@ -163,7 +163,7 @@
   }
 
   function walkTo(actor) {
-    actor.behavior?.engage(x);
+    actor.behavior?.engage?.(x);
     destination = {
       x:actor.x + (actor.x > x ? -8 : 8),
       y:clampGroundY(actor.sprite ? actor.y : 83),
@@ -214,6 +214,7 @@
     for (const actor of animatedNpcs) {
       actor.behavior.update(time,x,y,gamePaused || destination?.actor === actor,gamePaused ? undefined : nearby === actor);
     }
+    scene?.updateAmbient?.(time,gamePaused || Boolean(destination?.actor));
     if (gamePaused) {
       keys.clear();
       destination = null;
@@ -284,7 +285,7 @@
     if (event.repeat) return;
     keys.add(key);
     if (key === "e" && nearby) {
-      nearby.behavior?.engage(x);
+      nearby.behavior?.engage?.(x);
       nearby.action();
     }
     if (key === "c") Game.journal();

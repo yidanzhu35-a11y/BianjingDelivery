@@ -1,0 +1,88 @@
+.teashed-npc .npc-bark {
+  max-width:26cqw;
+  transition:opacity var(--teashed-bark-fade), visibility 0s var(--teashed-bark-fade);
+}
+.teashed-npc .npc-bark[data-kind] {transition:opacity var(--teashed-bark-fade)}
+.teashed-npc[data-npc-state="INTERACTING"] .npc-bark {transition:none}
+
+#actors .teashed-npc[data-actor="waiter"] .npc-overhead > span::before {content:none}
+#actors .teashed-npc[data-actor="waiter"].important .npc-overhead > span {padding-left:1.85em}
+.teashed-waiting-dots {
+  display:none;
+  position:absolute;
+  top:50%;
+  left:.65em;
+  translate:0 -50%;
+  gap:.12em;
+  color:var(--soot,var(--scroll-ink));
+  pointer-events:none;
+}
+.teashed-npc.important .teashed-waiting-dots {display:inline-flex}
+.teashed-dot {
+  width:.16em;
+  height:.16em;
+  border-radius:50%;
+  background:currentColor;
+  animation:teashed-waiting-dot var(--teashed-dot-cycle) ease-in-out infinite;
+}
+@keyframes teashed-waiting-dot {45% {translate:0 var(--teashed-dot-lift)}}
+.teashed-npc[data-npc-state="INTERACTING"] .teashed-dot {animation-play-state:paused}
+
+.teashed-willow-leaf,.teashed-bag-sparkle {
+  position:absolute;
+  pointer-events:none;
+  opacity:0;
+}
+.teashed-willow-leaf {
+  width:.53cqw;
+  height:.17cqw;
+  border-radius:0 90% 0 90%;
+  background:linear-gradient(65deg,#aaa479,#787e54);
+  animation:teashed-willow-drift ease-in-out infinite;
+}
+@keyframes teashed-willow-drift {
+  0%,100% {opacity:0;transform:translate(0,0) rotate(-20deg)}
+  9% {opacity:.68}
+  22% {transform:translate(calc(var(--teashed-leaf-drift) * .53),calc(var(--teashed-leaf-fall) * .47)) rotate(33deg)}
+  34%,98% {opacity:0;transform:translate(var(--teashed-leaf-drift),var(--teashed-leaf-fall)) rotate(78deg)}
+}
+.teashed-bag-sparkle {
+  width:.78cqw;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff5d1,#f8dc94b3 29%,transparent 70%);
+  animation:teashed-bag-glint ease-in-out infinite;
+}
+@keyframes teashed-bag-glint {
+  0%,100% {opacity:0;transform:translate(-50%,-50%) scale(.5)}
+  6% {opacity:var(--teashed-glint-opacity)}
+  18%,98% {opacity:0;transform:translate(-12%,-130%) scale(1.12)}
+}
+
+.teashed-listening > span {transition:translate .3s ease,box-shadow .3s ease}
+.teashed-listening[data-teashed-near] > span {
+  translate:0 var(--teashed-label-lift);
+  box-shadow:0 0 .85em #f5d18d9e,var(--scroll-shadow);
+}
+
+.teashed-crosshair,.teashed-minimap-guard {position:absolute;pointer-events:none}
+.teashed-crosshair::before,.teashed-crosshair::after {
+  content:"";
+  position:absolute;
+  translate:-50% -50%;
+  width:.9cqw;
+  height:1.5px;
+  background:#b22d29d9;
+  box-shadow:0 0 0 .5px #fff1d0;
+}
+.teashed-crosshair::after {rotate:90deg}
+.teashed-foot-anchor {left:50%;top:100%}
+.teashed-minimap-guard {
+  top:0;
+  bottom:0;
+  z-index:1;
+  border-left:1px dashed #b22d29ce;
+}
+@media (prefers-reduced-motion:reduce) {
+  .teashed-npc .npc-bark,.teashed-npc .npc-bark[data-kind],.teashed-listening > span {transition:none}
+}

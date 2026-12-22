@@ -91,23 +91,38 @@ const NPC_BEHAVIOR_CONFIG = {
     visual.append(steam);
   }
 
+  function poseKeyframes(poses) {
+    return poses.map(({at,y,scale,lean}) => ({
+      offset:at, translate:"0 " + y + "px", "--npc-curtsy-scale":String(scale),
+      ...(lean === undefined ? {} : {rotate:lean + "deg"})
+    }));
+  }
+
   function addProximityGreeting(el, visual, overhead, settings) {
-    overhead.classList.add("npc-greeting-overhead");
+    if (settings.glow !== false) overhead.classList.add("npc-greeting-overhead");
+    const poses = settings.poses ?? [
+      {at:0, y:0, scale:1},
+      {at:.5, y:settings.sink, scale:settings.scale},
+      {at:1, y:0, scale:1}
+    ];
+    const keyframes = poseKeyframes(poses);
     let wasNearby = false;
     let nextGreeting = 0;
     let curtsey;
     return (nearby, time) => {
       el.toggleAttribute("data-npc-near",nearby === true);
       // A modal makes E unavailable without moving the player across the boundary.
-      if (nearby === undefined) return;
+      if (nearby === undefined) {
+        if (settings.stopOnPause && curtsey) {
+          curtsey.cancel();
+          curtsey = null;
+        }
+        return;
+      }
       if (nearby && !wasNearby && time >= nextGreeting && !reducedMotion.matches) {
         nextGreeting = time + settings.cooldown;
         curtsey?.cancel();
-        curtsey = visual.animate([
-          {translate:"0 0", "--npc-curtsy-scale":"1"},
-          {translate:"0 " + settings.sink + "px", "--npc-curtsy-scale":String(settings.scale)},
-          {translate:"0 0", "--npc-curtsy-scale":"1"}
-        ], {duration:settings.duration,easing:"ease-in-out"});
+        curtsey = visual.animate(keyframes,{duration:settings.duration,easing:"ease-in-out"});
       }
       wasNearby = nearby;
     };
@@ -187,8 +202,11 @@ const NPC_BEHAVIOR_CONFIG = {
     if (config.turnDuration) el.style.setProperty("--npc-turn-duration",config.turnDuration + "ms");
     if (config.calm) addCalmMotion(visual,config.calm);
     if (config.steam?.enabled) addTeaSteam(visual,config.steam);
+    config.decorate?.({el,visual,label});
     const updateGreeting = config.greeting ? addProximityGreeting(el,visual,overhead,config.greeting) : null;
     const renderSheet = addSpriteSheets(visual, config);
+    const idleGesture = config.idleGesture;
+    const idlePoses = idleGesture ? poseKeyframes(idleGesture.poses) : null;
 
     const run = Game.state;
     if (!calledThisGame.has(run)) calledThisGame.set(run, new Set());
@@ -208,7 +226,9 @@ const NPC_BEHAVIOR_CONFIG = {
     let hideAt = Infinity;
     let turnAt = Infinity;
     let hawkAt = Infinity;
+    let idleGestureAt = Infinity;
     let lastBark = -1;
+    let previousLines;
 
     function hideBark() {
       bark.removeAttribute("data-kind");
@@ -224,7 +244,8 @@ const NPC_BEHAVIOR_CONFIG = {
       gesture?.cancel();
       if (state === IDLE_HAWKING) {
         if (config.allowRandomFlip !== false) turnAt = time + randomDelay(config.hawking.turnInterval);
-        hawkAt = time + randomDelay(config.hawking.barkInterval);
+        if (!config.hawking.managed) hawkAt = time + randomDelay(config.hawking.barkInterval);
+        if (idleGesture) idleGestureAt = time + randomDelay(idleGesture.interval);
       }
     }
 
@@ -290,13 +311,25 @@ const NPC_BEHAVIOR_CONFIG = {
         }
       } else {
         setState(IDLE_HAWKING);
+        if (time >= idleGestureAt) {
+          if (!reducedMotion.matches) {
+            gesture?.cancel();
+            gesture = visual.animate(idlePoses,{duration:idleGesture.duration,easing:"ease-in-out"});
+          }
+          idleGestureAt = time + randomDelay(idleGesture.interval);
+        }
         if (time >= turnAt) {
           face(facing === "left" ? "right" : "left");
           emphasize(config.hawking.gesture);
           turnAt = time + randomDelay(config.hawking.turnInterval);
         }
         if (time >= hawkAt) {
-          const {lines} = config.hawking;
+          const source = config.hawking.lines;
+          const lines = typeof source === "function" ? source(run) : source;
+          if (lines !== previousLines) {
+            previousLines = lines;
+            lastBark = -1;
+          }
           if (lines.length) {
             const skipLast = lastBark >= 0 && lines.length > 1;
             const index = Math.floor(Math.random() * (lines.length - Number(skipLast)));
@@ -311,6 +344,12 @@ const NPC_BEHAVIOR_CONFIG = {
 
     return {
       update,
+      showAmbient(text) {
+        if (state !== IDLE_HAWKING) return false;
+        showBark(text,"hawking",{duration:Infinity});
+        return true;
+      },
+      hideAmbient:hideBark,
       engage(playerX) {
         opening = false;
         called.add(actor.sprite);

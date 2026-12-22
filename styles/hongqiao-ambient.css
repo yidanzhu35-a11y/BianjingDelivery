@@ -1,0 +1,85 @@
+.hongqiao-ambient {
+  position:absolute;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.hongqiao-image-plane {position:absolute;pointer-events:none}
+.hongqiao-image-plane svg {width:100%;height:100%;display:block;pointer-events:none}
+.hongqiao-whisper {
+  fill:#fff1cd;
+  stroke:#665745;
+  paint-order:stroke;
+  stroke-linejoin:round;
+  font-family:var(--game-font);
+}
+#game:has(dialog[open]) .hongqiao-whisper {visibility:hidden}
+
+.hongqiao-listening > span {transition:translate .3s ease, box-shadow .3s ease}
+.hongqiao-listening[data-hongqiao-near] > span {
+  translate:0 var(--hongqiao-label-lift);
+  box-shadow:0 0 .85em #f5d18d9e, var(--scroll-shadow);
+}
+
+.fu-basket-effects {
+  position:absolute;
+  width:13%;
+  height:5%;
+  pointer-events:none;
+}
+.fu-sparkle {
+  position:absolute;
+  top:0;
+  width:var(--fu-spark-size);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff6d6 6%,#fadd9bb3 29%,#f6cf721f 54%,transparent 74%);
+  opacity:0;
+  animation:fu-basket-glint var(--fu-spark-cycle) ease-in-out infinite;
+}
+@keyframes fu-basket-glint {
+  0%,100% {opacity:0;transform:translate(-50%,-20%) scale(.55)}
+  24% {opacity:var(--fu-spark-opacity)}
+  62%,90% {opacity:0;transform:translate(0,-210%) scale(1.2)}
+}
+.fu-basket-debug::before,.fu-basket-debug::after {
+  position:absolute;
+  content:"";
+  left:0;
+  top:0;
+  translate:-50% -50%;
+  width:.8cqw;
+  height:1.5px;
+  background:#bd3430d9;
+  box-shadow:0 0 0 .45px #fff1d0;
+}
+.fu-basket-debug::after {rotate:90deg}
+
+#actors .npc[data-actor="fu"] .npc-overhead > span::before {content:none}
+#actors .npc[data-actor="fu"].important .npc-overhead > span {padding-left:1.85em}
+.fu-waiting-dots {
+  display:none;
+  position:absolute;
+  left:.65em;
+  top:50%;
+  translate:0 -50%;
+  color:var(--soot,var(--scroll-ink));
+  pointer-events:none;
+}
+.npc.important .fu-waiting-dots {display:inline-flex;gap:.12em}
+.fu-waiting-dots > i {
+  width:.16em;
+  height:.16em;
+  align-self:center;
+  margin-bottom:.08em;
+  border-radius:50%;
+  background:currentColor;
+  animation:fu-waiting-dot var(--fu-dot-cycle) ease-in-out infinite;
+}
+@keyframes fu-waiting-dot {45% {translate:0 var(--fu-dot-lift)}}
+.npc[data-actor="fu"][data-npc-state="INTERACTING"] .npc-calm {animation-name:npc-calm-breath}
+.npc[data-actor="fu"][data-npc-state="INTERACTING"] :is(.fu-sparkle,.fu-waiting-dots) {visibility:hidden}
+@media (prefers-reduced-motion:reduce) {
+  .hongqiao-listening > span {transition:none}
+}
