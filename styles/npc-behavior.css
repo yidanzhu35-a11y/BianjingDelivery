@@ -1,0 +1,146 @@
+.npc-visual {
+  display:block;
+  position:relative;
+  height:100%;
+  font-style:normal;
+  transform-origin:bottom center;
+  scale:var(--npc-facing,1) 1;
+  transition:scale var(--npc-turn-duration) ease-in-out;
+}
+.npc-visual > img {animation:npc-breathe 3.1s ease-in-out infinite}
+@keyframes npc-breathe {50% {scale:1 var(--npc-breath)}}
+.npc-visual.npc-sheet-playing > img {visibility:hidden;animation:none}
+.npc-visual > .npc-sheet {
+  position:absolute;
+  height:100%;
+  width:auto;
+  bottom:0;
+  left:50%;
+  translate:-50% 0;
+}
+.npc-overhead {
+  position:absolute;
+  bottom:calc(100% + 1.2cqh);
+  left:50%;
+  transform:translateX(-50%);
+  font-style:normal;
+}
+.npc .npc-overhead > span {position:relative;left:auto;bottom:auto;transform:none}
+.npc-bark {
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + .6cqw);
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:32cqw;
+  padding:.38em .7em;
+  border:1px solid #896838;
+  border-radius:.45em;
+  background:#f4e4bf;
+  color:#4c341f;
+  box-shadow:0 .14em .42em #442b2338;
+  font-size:clamp(.65rem,1.12cqw,1.1rem);
+  line-height:1.5;
+  white-space:normal;
+  pointer-events:none;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .2s, visibility 0s .2s;
+}
+.npc-bark[data-kind] {opacity:1;visibility:visible;transition:opacity .2s}
+.npc-bark::after {
+  content:"";
+  position:absolute;
+  width:.43em;
+  height:.43em;
+  left:50%;
+  bottom:-.26em;
+  transform:translateX(-50%) rotate(45deg);
+  border-right:1px solid #896838;
+  border-bottom:1px solid #896838;
+  background:inherit;
+}
+.npc-bark[data-kind="calling"] {background:#ffedb4;border-color:#9c6333;font-weight:bold}
+.npc-bark[data-kind="calling"]::before {
+  content:"!";
+  display:inline-block;
+  margin-right:.4em;
+  color:#a44830;
+  animation:npc-call-mark .95s ease-in-out infinite;
+}
+@keyframes npc-call-mark {50% {translate:0 -.16em}}
+#game:has(dialog[open]) .npc-bark,.npc[data-npc-state="INTERACTING"] .npc-bark {
+  visibility:hidden;
+  opacity:0;
+  transition:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .npc-visual,.npc-bark {transition:none}
+}
+
+@property --npc-calm-scale {
+  syntax:"<number>";
+  inherits:false;
+  initial-value:1;
+}
+@property --npc-curtsy-scale {
+  syntax:"<number>";
+  inherits:false;
+  initial-value:1;
+}
+.npc-visual.npc-calm {
+  scale:1 calc(var(--npc-calm-scale,1) * var(--npc-curtsy-scale,1));
+  animation:npc-calm-breath var(--npc-calm-breath-duration) ease-in-out infinite,
+    npc-calm-sway var(--npc-calm-sway-duration) ease-in-out infinite;
+  transition:none;
+}
+.npc-visual.npc-calm > img {animation:none}
+@keyframes npc-calm-breath {
+  0%,100% {--npc-calm-scale:1}
+  50% {--npc-calm-scale:var(--npc-breath)}
+}
+@keyframes npc-calm-sway {
+  0%,100% {transform:skewX(0deg)}
+  25% {transform:skewX(var(--npc-calm-sway-left))}
+  75% {transform:skewX(var(--npc-calm-sway-right))}
+}
+.npc-tea-steam {
+  position:absolute;
+  width:13%;
+  height:5.5%;
+  pointer-events:none;
+}
+.npc-tea-wisp {
+  position:absolute;
+  top:0;
+  width:100%;
+  height:100%;
+  background:radial-gradient(ellipse,#fffef4 0%,#fffef4aa 31%,#fffef432 54%,transparent 75%);
+  opacity:0;
+  animation:npc-tea-rise var(--npc-steam-duration) linear infinite;
+}
+@keyframes npc-tea-rise {
+  0% {opacity:0;transform:translate(-50%,-30%) scale(.45)}
+  28% {opacity:var(--npc-steam-opacity)}
+  70% {opacity:calc(var(--npc-steam-opacity) * .48)}
+  100% {opacity:0;transform:translate(116%,-305%) scale(1.65)}
+}
+.npc-greeting-overhead::before {
+  content:"";
+  position:absolute;
+  inset:-.65em -.9em;
+  background:radial-gradient(ellipse,#ffdb91d9 30%,#ffd7947a 50%,transparent 74%);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .3s ease-in-out;
+}
+[data-npc-near] .npc-greeting-overhead::before {
+  opacity:.7;
+  animation:npc-greeting-glow 2.2s ease-in-out infinite;
+}
+#game:has(dialog[open]) .npc-greeting-overhead::before {opacity:0;animation:none}
+@keyframes npc-greeting-glow {50% {opacity:.42}}
+@media (prefers-reduced-motion:reduce) {
+  .npc-tea-wisp:first-child {opacity:calc(var(--npc-steam-opacity) * .6);transform:translate(-50%,-90%) scale(.8)}
+  .npc-greeting-overhead::before {transition:none}
+}

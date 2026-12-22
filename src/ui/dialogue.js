@@ -19,7 +19,7 @@
   }
 
   Game.talk = (actor, name, lines, {next = Game.close, replies = [], locked = false} = {}) => {
-    const script = Array.isArray(lines) ? lines : [lines];
+    const script = (Array.isArray(lines) ? lines : [lines]).map(line => Game.formatDialogueText(line));
     function show(index) {
       const last = index === script.length - 1;
       const options = last ? replies : [];
