@@ -20,7 +20,7 @@ const Game = {
     return "assets/" + folder + "/" + name + ".webp";
   },
   formatDialogueText(text, playerName = Game.state.playerName) {
-    return text.replaceAll("{{playerName}}", () => playerName);
+    return text.replaceAll("{{playerName}}", () => hasDialogueNameGlyphs(playerName) ? playerName : "姑娘");
   },
   choice(label, action, primary = false) {
     return { label, action, primary };

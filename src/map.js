@@ -33,7 +33,7 @@
     <img src="src/bianjing.png" alt="" draggable="false">
   </button>
   <dialog aria-label="汴京舆图">
-    <img src="src/bianjing.png" alt="汴河两岸四景">
+      <img src="src/bianjing.png" alt="汴河两岸景色">
     <nav aria-label="选择目的地"></nav>
     <button aria-label="收卷">×</button>
   </dialog>`;

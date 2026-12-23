@@ -22,9 +22,9 @@
 
     Game.panel("女主角起名", `
       <form class="name-form">
-        <label for="player-name">初来汴京送食，敢问姑娘芳名？</label>
+        <label for="player-name">姑娘初来汴京送食，请留个名字吧。</label>
         <input id="player-name" name="playerName" type="text" autocomplete="off" aria-describedby="name-hint">
-        <p id="name-hint">可输入 1–${MAX_PLAYER_NAME_LENGTH} 个字符</p>
+        <p id="name-hint">可输入 1 到 ${MAX_PLAYER_NAME_LENGTH} 个字符</p>
         <div class="actions">
           <button type="submit" class="primary">启程</button>
           <button type="button" class="use-default-name">使用默认名</button>

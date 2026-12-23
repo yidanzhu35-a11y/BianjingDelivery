@@ -4,8 +4,17 @@
   font-display: swap;
 }
 :root {
+  --dialogue-font: "Planschrift P1", "Songti SC", SimSun, serif;
   --game-font: "汇文明朝体", "匯文明朝體", "Huiwen-mincho", "Huiwen Mincho", "Planschrift P1", "Songti SC", SimSun, serif;
 }
 html, body, body :where(*):not(svg *, .icon, [class^="icon-"], [class*=" icon-"]) {
   font-family: var(--game-font) !important;
+}
+#game dialog.speech .bubble,
+#game dialog.speech .bubble :is(h2,.content,.actions,.exit),
+#game dialog.speech .bubble :is(h2,.content,.actions) *,
+#actors :is(.npc,.spot) span,
+#actors .npc-bark,
+#world .hongqiao-whisper {
+  font-family: var(--dialogue-font) !important;
 }
