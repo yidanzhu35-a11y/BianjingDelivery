@@ -48,7 +48,7 @@
     }
     talk("liu","刘二郎",[
       "正是我的！青布包在这儿。两枚，没放姜……",
-      "多谢你，{{playerName}}！丫头快来，馒头还热着！"
+      "有劳你啦，{{playerName}}！丫头快来，馒头还热着！"
     ],{next:reunion,locked:true});
   }
 

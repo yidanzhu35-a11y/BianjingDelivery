@@ -19,7 +19,8 @@
   }
   function ask() {
     talk("zhou","周娘子","鞋都湿透了吧？提着这么香的一盒，找谁呀？",{next() {
-      talk("front","我","娘子，我叫{{playerName}}。这儿可有人订了羊肉馒头？单子上只看得清虹桥和茶字了。",{next() {
+      const greeting = hasDialogueNameGlyphs(Game.state.playerName) ? "娘子，我名{{playerName}}。" : "娘子，打听个人。";
+      talk("front","我",greeting + "这儿可有人订了羊肉馒头？单子上只看得清虹桥和茶字了。",{next() {
         if (!Game.state.across) Game.newNote("zhou");
         Game.state.across = true;
         talk("zhou","周娘子",[

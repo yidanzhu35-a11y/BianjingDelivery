@@ -81,7 +81,7 @@
     const {moves} = state;
     Game.panel("阿福的货担", `
       <div class="pack-tools">
-        <button class="undo">↶ 撤回</button><button class="restart">重装</button>
+        <button class="undo">撤回</button><button class="restart">重装</button>
       </div>
       <div class="pack-hint" role="status"></div>
       <div class="pack-stage">
