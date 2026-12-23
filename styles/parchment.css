@@ -337,3 +337,23 @@ dialog.name-entry::backdrop {background:#30231b75;backdrop-filter:none}
 dialog.name-entry.name-closing {animation:name-entry-fade .18s ease-out forwards;pointer-events:none}
 dialog.name-entry.name-closing::backdrop {animation:name-entry-fade .18s ease-out forwards}
 @keyframes name-entry-fade {to {opacity:0}}
+
+/* 钱币栏：金额沿用游戏内的动态文本，钱袋与底板独立绘制。 */
+#world footer #money {
+  box-sizing:border-box;
+  flex:none;
+  min-width:7.2em;
+  height:2.65em;
+  padding:0 .75em 0 2.95em;
+  display:grid;
+  place-items:center;
+  white-space:nowrap;
+  color:#A3422D;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  filter:drop-shadow(0 .1em .12em #352D2544);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 55' stroke='%23352D25' stroke-linejoin='round' stroke-width='1.5'%3E%3Cpath fill='%23B8C6BA' d='M18 16L12 6Q16 1 21 6Q25 0 29 5Q35 1 37 7L31 16Q53 40 40 47Q25 54 10 47Q-3 39 18 16Z'/%3E%3Cpath d='M20 7L22 15M29 6L27 15M20 19Q12 30 12 36M30 19Q39 29 38 39M9 43Q24 52 41 43' fill='none' stroke='%23697c70'/%3E%3Cpath d='M17 16H32Q43 6 40 14Q38 19 31 16Q44 20 41 30M32 16Q34 25 41 23' fill='none' stroke='%23A3422D' stroke-width='2.8'/%3E%3Ccircle cx='24.5' cy='35' r='9' fill='%23dabc79'/%3E%3Crect x='21.5' y='32' width='6' height='6' fill='%23657865'/%3E%3C/svg%3E") .58em center/2.2em auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 165 61' preserveAspectRatio='none' stroke='%23B69A72'%3E%3Cpath d='M1 10Q10 10 10 1H155Q155 10 164 10V51Q155 51 155 60H10Q10 51 1 51Z' fill='%23F3E7D0' stroke-width='2'/%3E%3Cpath d='M5 14Q14 13 14 5H151Q151 13 160 14V47Q151 47 151 56H14Q14 47 5 47Z' fill='none'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
