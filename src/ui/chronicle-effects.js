@@ -1,5 +1,5 @@
 (() => {
-  const effects = {flightMs:890,trailCount:4,trailSpacing:.047,rippleMs:590,bounceMs:480,bannerMs:2850};
+  const effects = {flightMs:890,trailCount:4,trailSpacing:.047,rippleMs:590,bounceMs:480,bannerMs:2850,sweepMs:1200};
   const book = document.querySelector("#book");
   const counter = document.querySelector("#book-count");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -99,7 +99,7 @@
     draw(began);
   };
 
-  Game.showChronicleArrival = title => {
+  Game.showChronicleArrival = (title,complete = false) => {
     if (!motion.matches) {
       const center = point(book);
       if (center) {
@@ -122,6 +122,18 @@
       counterBounce = counter.animate([
         {translate:"0 2px",scale:.88,opacity:.65},{translate:"0 -2px",scale:1.12},{translate:"0 0",scale:1,opacity:1}
       ],{duration:effects.bounceMs,easing:"ease-out"});
+      if (complete) {
+        const sweep = document.createElement("i");
+        sweep.className = "chronicle-complete-sweep";
+        sweep.setAttribute("aria-hidden","true");
+        book.append(sweep);
+        const animation = sweep.animate([
+          {backgroundPosition:"100% 0",opacity:.15},
+          {offset:.45,opacity:.9},
+          {backgroundPosition:"0% 0",opacity:0}
+        ],{delay:effects.bounceMs,duration:effects.sweepMs,easing:"ease-in-out"});
+        animation.onfinish = () => sweep.remove();
+      }
     }
 
     clearTimeout(bannerTimer);
@@ -129,7 +141,7 @@
     banner = effect("chronicle-banner");
     banner.setAttribute("role","status");
     banner.style.top = Math.max(16,book.getBoundingClientRect().bottom + 12) + "px";
-    banner.textContent = "已收录新见闻 · " + title;
+    banner.textContent = "已收录新见闻 · " + title + (complete ? "（汴京见闻录已全数收录）" : "");
     if (!motion.matches) {
       banner.animate([
         {opacity:0,translate:"0 -5px"},{offset:.085,opacity:1,translate:"0 0"},

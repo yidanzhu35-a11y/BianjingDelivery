@@ -25,16 +25,18 @@
   const { scenes, route, choice, panel, close, image } = Game;
   const $ = selector => document.querySelector(selector);
   const keys = new Set();
+  const movementKeys = new Set(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"]);
   const player = document.createElement("div");
   player.className = "player";
   player.dataset.animation = "idle";
-  player.innerHTML = '<img alt="我" draggable="false"><canvas class="player-walk-sprite" aria-hidden="true"></canvas>';
+  player.innerHTML = '<div class="player-visual"><img class="player-idle-image" alt="我" draggable="false"><canvas class="player-walk-sprite" aria-hidden="true"></canvas></div>';
   const idleSprite = player.querySelector("img");
   idleSprite.src = IDLE_SPRITE_PATH;
   const walkCanvas = player.querySelector("canvas");
   const walkContext = walkCanvas.getContext("2d");
   const walkSheet = new Image();
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const playerIdle = Game.attachPlayerIdle(player);
   let walkPhase = 0;
   let paintedFrame = -1;
 
@@ -108,6 +110,7 @@
   }
 
   function enter(index, fromRight = false) {
+    playerIdle.interrupt();
     disposeAmbient?.();
     Game.state.location = index;
     scene = scenes[route[index]];
@@ -216,6 +219,7 @@
     }
     scene?.updateAmbient?.(time,gamePaused || Boolean(destination?.actor));
     if (gamePaused) {
+      playerIdle.interrupt();
       keys.clear();
       destination = null;
       idlePlayer();
@@ -226,6 +230,7 @@
     let dy = held("s","arrowdown")-held("w","arrowup");
     if (dx || dy) destination = null;
     if (destination) {
+      playerIdle.interrupt();
       dx = destination.x - x;
       dy = (destination.y - y)*9/16;
       if (Math.hypot(dx,dy) <= step) {
@@ -243,8 +248,11 @@
     const length = Math.hypot(dx,dy);
     if (!length) {
       idlePlayer();
+      if ([...keys].some(key => movementKeys.has(key))) playerIdle.interrupt();
+      else playerIdle.update(time);
       return;
     }
+    playerIdle.interrupt();
     const previousX = x;
     const previousY = y;
     x = Math.max(2,Math.min(98,x + step*dx/length));
@@ -278,9 +286,13 @@
   $("#guide").onclick = $("#help").onclick = instructions;
   $("#clues").onclick = Game.journal;
   $("#book").onclick = () => Game.collection();
+  for (const type of ["pointerdown","click"]) {
+    $("#world").addEventListener(type,() => playerIdle.interrupt(),true);
+  }
   window.addEventListener("keydown", event => {
     if (paused() || event.ctrlKey || event.metaKey || event.altKey) return;
     const key = event.key.toLowerCase();
+    if (movementKeys.has(key) || ["e","c","b","escape"].includes(key)) playerIdle.interrupt();
     if (key.startsWith("arrow")) event.preventDefault();
     if (event.repeat) return;
     keys.add(key);
@@ -297,6 +309,9 @@
     }
   });
   window.addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
-  window.addEventListener("blur", () => keys.clear());
+  window.addEventListener("blur", () => {
+    keys.clear();
+    playerIdle.interrupt();
+  });
   requestAnimationFrame(frame);
 })();

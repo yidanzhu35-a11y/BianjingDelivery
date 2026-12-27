@@ -13,7 +13,7 @@ const Game = {
     this.state = {
       playerName,
       location: 0, coins: 5, order: false, read: false,
-      scraps: [], assembled: [], across: false, packing: { moves: [], selected: null }, mark: false,
+      scraps: [], assembled: [], across: false, packing: { moves: [], selected: null, completed: false }, mark: false,
       unread: [], witnesses: {}, recipient: "", evidence: [], unlocked: [], chronicleNew: [], delivered: false
     };
     this.restoreChronicle?.();

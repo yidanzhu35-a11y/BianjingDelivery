@@ -1,25 +1,56 @@
 const CHRONICLE_RESET_ON_RELOAD = false;
+const DEFAULT_ILLUSTRATION_REFERENCE = {
+  label:"游戏插画 · 参考出处",
+  text:"故宫博物院藏 · 北宋张择端《清明上河图》卷",
+  url:"https://www.dpm.org.cn/collection/paint/228226.html",
+  title:"前往故宫博物院官网查看《清明上河图》原图"
+};
 
 (() => {
-  const palace = "故宫博物院藏 · 北宋张择端《清明上河图》卷";
   const records = {
-    river:["虹桥与汴河","走上虹桥","scenes/market",
-      "仁宗庆历年间，宿州知州陈希亮见当地汴河旧桥常损官舟、害人命，便效法青州飞桥造法，跨汴河修建无柱飞桥。据《宋史·陈希亮传》等史料记载，宋仁宗下诏赐缣褒奖，并将此法推广至京畿到泗州的汴河沿线，“至今沿汴皆飞桥，为往来之利，俗曰虹桥”",
-      "《宋史·陈希亮传》"],
-    drink:["宋代茶饮","在街市点击茶摊买茶","cast/zhou",
-      "宋代茶饮已深入朝野日用，既位列寻常百姓的生活必需，亦是关乎茶税与“以茶易马”的战略物资。当时主流多行“点茶法”，将团饼茶碾末入盏、分次注水，再以茶匙或茶筅击拂出绵密白沫，时人常借“斗茶”比拼汤色与沫饽持久度。北宋蔡襄《茶录》记载：“茶色白，宜黑盏，建安所造者绀黑，纹如兔毫”，建窑黑釉盏因而备受推崇。汴京街市间，既有供人歇脚叙谈的茶坊，路畔亦常见支伞设座的茶摊，以及售卖花果草本“饮子”的小摊，尽显宋代市井茶风之盛。",
-      "蔡襄《茶录》、孟元老《东京梦华录》卷二"],
-    trade:["宋代商业","查看食店的招牌","scenes/shop",
-      "北宋时期，东京逐步突破封闭的坊市与宵禁旧制，商铺得以临街设肆、占道“侵街”，日常饮食消费也日益依赖街市供给。据《东京梦华录》记载，汴京闹市“夜市直至三更尽，才五更又复开张”，不少市井经纪之家亦“往往只于市店旋置饮食，不置家蔬”。",palace],
-    jobs:["汴京百业","把馒头送到客人手中","scenes/tea",
-      "从河边走到城门，一件货物要经多少双手？找找船上的水手、路上的脚夫和街边的商贩。他们在画卷里相隔几步，做的活儿却各不相同。",palace],
-    fruit:["宋代果品","帮阿福装满两筐果子","props/pear",
-      "汴京的梨有几种吃法？孟元老记下冬日夜市有鹅梨、石榴，也写到街巷有人卖蒸梨枣。阿福筐里的果子，换个做法就能端出一碗热食。","孟元老《东京梦华录》卷三"]
+    trade: {
+      title: "宋代商业",
+      hint: "查看食店的招牌",
+      asset: "scenes/shop",
+      body: "北宋时期，东京逐步突破封闭的坊市与宵禁旧制，商铺得以临街设肆、占道“侵街”，日常饮食消费也日益依赖街市供给。据《东京梦华录》记载，汴京闹市“夜市直至三更尽，才五更又复开张”，不少市井经纪之家亦“往往只于市店旋置饮食，不置家蔬”。",
+      historicalSource: "（宋）孟元老《东京梦华录》卷三《马行街铺席》（坊市夜市与市店饮食）"
+    },
+    drink: {
+      title: "宋代茶饮",
+      hint: "在街市点击茶摊买茶",
+      asset: "cast/zhou",
+      body: "宋代茶饮已深入朝野日用，既位列寻常百姓的生活必需，亦是关乎茶税与“以茶易马”的战略物资。当时主流多行“点茶法”，将团饼茶碾末入盏、分次注水，再以茶匙或茶筅击拂出绵密白沫，时人常借“斗茶”比拼汤色与沫饽持久度。北宋蔡襄《茶录》记载：“茶色白，宜黑盏，建安所造者绀黑，纹如兔毫”，建窑黑釉盏因而备受推崇。汴京街市间，既有供人歇脚叙谈的茶坊，路畔亦常见支伞设座的茶摊，以及售卖花果草本“饮子”的小摊，尽显宋代市井茶风之盛。",
+      historicalSource: "（宋）蔡襄《茶录》；（宋）孟元老《东京梦华录》（汴京茶坊、茶摊与饮子）；（元）脱脱等《宋史·食货志》（茶法与茶马互市）",
+      extraHint: "也可以查看街市左侧茶壶，读完后合上。"
+    },
+    river: {
+      title: "虹桥与汴河",
+      hint: "走上虹桥",
+      asset: "scenes/market",
+      body: "仁宗庆历年间，宿州知州陈希亮见当地汴河旧桥常损官舟、害人命，便效法青州飞桥造法，跨汴河修建无柱飞桥。据《宋史·陈希亮传》等史料记载，宋仁宗下诏赐缣褒奖，并将此法推广至京畿到泗州的汴河沿线，“至今沿汴皆飞桥，为往来之利，俗曰虹桥”",
+      historicalSource: "（元）脱脱等《宋史·陈希亮传》",
+      extraHint: "在虹桥选择「听船工说话」，读完对话。"
+    },
+    fruit: {
+      title: "宋代果品",
+      hint: "帮阿福装满两筐果子",
+      asset: "props/pear",
+      body: "北宋汴京的果品汇集南北风物：除中原一带常见的梨、枣、栗、柿、桃、杏、石榴与葡萄外，依托汴河通畅的水陆转运，江南与岭南出产的柑、橘、橙、甘蔗，以及便于远途贮运的荔枝干、龙眼等南果，亦源源不断北上入京。宋人多将鲜果、干果与果脯蜜煎统称为“果子”；为克服保鲜难题，时人常施以晒干、盐渍与蜜煎之法，甚至制成精巧的雕花蜜煎。北宋蔡襄所撰《荔枝谱》便专记闽地荔枝品目及红盐、蜜煎等贮运工艺；据《东京梦华录》记载，汴京州桥夜市夏月即售有“生淹水木瓜”“药木瓜”“荔枝膏”等果味吃食。桥头往来的果筐挑担，连起的正是四方物产与都城日常的烟火清甜。",
+      historicalSource: "（宋）蔡襄《荔枝谱》；（宋）孟元老《东京梦华录》卷二《州桥夜市》"
+    },
+    jobs: {
+      title: "汴京百业",
+      hint: "把馒头送到客人手中",
+      asset: "scenes/tea",
+      body: "汴河舟楫汇集四方物资，撑起了汴京细密分工的“百业”网络。宋代绢帛既是日常衣料与大宗商品，亦常用于赋税折纳与官府赏赐。货船抵京靠岸后，通常须经脚夫肩扛过板、管事发筹计数，再装上太平车、平头车或独轮车转运入城，分送官仓或铺席。据《东京梦华录》记载，城内专营金银彩帛交易的“界身”，“每一交易，动即千万”；诸行百户衣着亦各有本色，路人往往一望便知其行当。从码头力役到车夫行商，环环相扣的分工维系着整座都城的运转。",
+      historicalSource: "（宋）孟元老《东京梦华录》卷二（“界身”及金银彩帛大宗交易）、卷五（诸行百户衣装本色）",
+      extraHint: "也可以在对岸茶棚旁听码头闲谈，读完对话。"
+    }
   };
 
   const storageKey = "game_chronicle_v1";
   // Only opt in entries that do not double as a flag for the current mission.
-  const persistentEntries = new Set(["river","trade","drink"]);
+  const persistentEntries = new Set(["river","trade","drink","jobs","fruit"]);
   const pendingByRun = new WeakMap();
   const dialog = document.querySelector("dialog");
   const count = document.querySelector("#book-count");
@@ -58,10 +89,12 @@ const CHRONICLE_RESET_ON_RELOAD = false;
   Game.restoreChronicle();
 
   Game.chronicleProgress = (separator = "/") => Game.state.unlocked.length + separator + total;
+  const complete = () => Game.state.unlocked.length === total;
   Game.refreshChronicleButton = () => {
     const progress = Game.chronicleProgress();
     if (count.textContent !== progress) count.textContent = progress;
     dot.hidden = Game.state.chronicleNew.length === 0;
+    count.toggleAttribute("data-chronicle-complete",complete());
   };
 
   function canUnlock(id,run) {
@@ -82,7 +115,8 @@ const CHRONICLE_RESET_ON_RELOAD = false;
     if (!canUnlock(id,run)) return;
     collect(id,run,false);
     save(id,false);
-    if (!dialog.open) Game.toast("见闻录收录 · " + records[id][0]);
+    if (complete()) Game.showChronicleArrival(records[id].title,true);
+    else if (!dialog.open) Game.toast("见闻录收录 · " + records[id].title);
   };
 
   Game.unlockChronicle = (id,origin) => {
@@ -97,33 +131,37 @@ const CHRONICLE_RESET_ON_RELOAD = false;
       pending.delete(id);
       if (Game.state !== run) return;
       collect(id,run,true);
-      Game.showChronicleArrival(records[id][0]);
+      Game.showChronicleArrival(records[id].title,complete());
     });
     return true;
   };
 
   function showCollection(id) {
     const {unlocked,chronicleNew} = Game.state;
-    const [title,hint,asset,body,source] = records[id];
-    const entries = Object.entries(records).map(([key,[name]]) =>
+    const {title,hint,asset,body,historicalSource,extraHint} = records[id];
+    const entries = Object.entries(records).map(([key,{title:name}]) =>
       `<button data-entry="${key}" aria-pressed="${key===id}">${unlocked.includes(key) ? "◆" : "◇"}　${name}${chronicleNew.includes(key) ? '<span class="chronicle-stamp">新</span>' : ""}</button>`);
-    const readingClass = persistentEntries.has(id) ? ' class="chronicle-history"' : "";
+    const reference = historicalSource ? `<small class="chronicle-reference"><b>史料参照：</b>${historicalSource}</small>` : "";
+    const illustration = DEFAULT_ILLUSTRATION_REFERENCE;
+    const credit = `<small class="chronicle-credit"><b>${illustration.label}</b><a class="chronicle-illustration-link" href="${illustration.url}" target="_blank" rel="noopener noreferrer" title="${illustration.title}">${illustration.text}</a></small>`;
+    const metadata = `<div class="chronicle-meta">${reference}${credit}</div>`;
     const page = unlocked.includes(id) ?
-      `<img src="assets/${asset}.webp" alt="${title}游戏插画"><p${readingClass}>${body}</p><small>游戏插画 · 参考出处<br>${source}</small>` :
-      `<p>尚未收录</p><p>寻访提示 · ${hint}</p>${id === "river" ? "<p>在虹桥选择「听船工说话」，读完对话。</p>" : ""}${id === "drink" ? "<p>也可以查看街市左侧茶壶，读完后合上。</p>" : ""}`;
+      `<img src="assets/${asset}.webp" alt="${title}游戏插画"><p class="chronicle-history">${body}</p>${metadata}` :
+      `<p>尚未收录</p><p>寻访提示 · ${hint}</p>${extraHint ? `<p>${extraHint}</p>` : ""}`;
     Game.panel("汴京见闻录　" + Game.chronicleProgress(" / "),`
-      <div class="book"><aside>${entries.join("")}</aside><article data-page="${id}"><h3>${title}</h3>${page}</article></div>`,
+      <div class="book"><aside>${entries.join("")}</aside><article data-page="${id}" tabindex="0" aria-labelledby="chronicle-entry-title"><h3 id="chronicle-entry-title">${title}</h3>${page}</article></div>`,
       Game.state.delivered ? [Game.choice("查看结算",Game.summary),Game.choice("继续逛逛",Game.close,true)] : [],
       {style:"chronicle"});
+    dialog.querySelector(".chronicle-illustration-link")?.addEventListener("click",event => event.stopPropagation());
     for (const button of dialog.querySelectorAll("[data-entry]")) {
       button.onclick = () => Game.collection(button.dataset.entry);
     }
   }
 
   Game.collection = id => {
-    const {unlocked,chronicleNew} = Game.state;
+    const {chronicleNew} = Game.state;
     if (!Object.hasOwn(records,id)) {
-      showCollection(unlocked.find(key => !chronicleNew.includes(key)) ?? unlocked[0] ?? "river");
+      showCollection("trade");
       return;
     }
     const index = chronicleNew.indexOf(id);
