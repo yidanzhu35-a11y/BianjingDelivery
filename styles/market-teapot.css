@@ -1,0 +1,97 @@
+.market-teapot-plane {
+  position:absolute;
+  z-index:1;
+  pointer-events:none;
+}
+#world #actors .market-teapot {
+  all:unset;
+  position:absolute;
+  display:block;
+  box-sizing:border-box;
+  cursor:pointer;
+  pointer-events:auto;
+}
+#world #actors .market-teapot::before,#world #actors .market-teapot::after {content:none}
+#world #actors .market-teapot:focus-visible {outline:1px solid #edcc8a;outline-offset:2px;border-radius:50%}
+.market-teapot-kettle,
+.market-teapot-glow,
+.market-teapot-mask,
+.market-teapot-burst,
+.market-teapot-burst > i {
+  position:absolute;
+  pointer-events:none;
+}
+#world #actors .market-teapot[data-debug] .market-teapot-kettle {outline:1px dashed #ca2a22}
+.market-teapot-glow {
+  inset:-19% -26% -17%;
+  background:radial-gradient(ellipse at 49% 58%,#ffe2ab9c,#F3C86A6e 40%,#F3C86A3b 57%,transparent 74%);
+  opacity:0;
+  transition:opacity .22s ease,transform .22s ease;
+}
+.market-teapot:not([data-collected]) .market-teapot-glow {
+  opacity:calc(var(--teapot-glow) * .66);
+  animation:market-teapot-glow 2.6s ease-in-out infinite;
+}
+@keyframes market-teapot-glow {
+  0%,100% {opacity:calc(var(--teapot-glow) * .66)}
+  50% {opacity:var(--teapot-glow)}
+}
+.market-teapot:is(:hover,:focus-visible) .market-teapot-glow {
+  animation:none;
+  opacity:var(--teapot-glow);
+  transform:scale(1.08);
+}
+.market-teapot-mask {
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.market-teapot-hop {
+  transform-box:view-box;
+  transform-origin:50% 88%;
+  opacity:0;
+}
+.market-teapot[data-boiling] .market-teapot-hop {animation:market-teapot-hop .45s ease-in-out}
+@keyframes market-teapot-hop {
+  0%,100% {transform:scale(1);opacity:0}
+  16% {transform:scale(1.02,1.035) rotate(-.8deg);opacity:.88}
+  40% {transform:scale(1.12,1.15) rotate(2.5deg);opacity:1}
+  62% {transform:scale(1.07,1.09) rotate(-2.5deg);opacity:1}
+  82% {transform:scale(1.025,1.04) rotate(.8deg);opacity:.65}
+}
+.market-teapot-burst {left:49%;top:39%;width:25%;height:22%}
+.market-teapot-burst > i {left:0;top:0;opacity:0}
+.market-teapot-vapor {
+  width:105%;
+  height:100%;
+  background:radial-gradient(ellipse,#fffaeacb,#fff5dd53 47%,transparent 73%);
+}
+.market-teapot[data-boiling] .market-teapot-vapor {animation:market-teapot-vapor .67s ease-out}
+@keyframes market-teapot-vapor {
+  0% {transform:translate(-40%,-18%) scale(.6)}
+  30% {opacity:.57}
+  100% {transform:translate(53%,-215%) scale(1.45);opacity:0}
+}
+.market-teapot-spark {
+  width:26%;
+  aspect-ratio:1;
+  background:radial-gradient(circle,#fff7da 19%,#F3C86A9e 45%,transparent 75%);
+  --pot-drift:-120%;
+}
+.market-teapot-spark:nth-child(3) {left:25%;--pot-drift:120%;animation-delay:65ms!important}
+.market-teapot-spark:nth-child(4) {left:50%;--pot-drift:240%;animation-delay:125ms!important}
+.market-teapot[data-boiling] .market-teapot-spark {animation:market-teapot-spark .52s ease-out}
+@keyframes market-teapot-spark {
+  0% {transform:translate(0,0) scale(.65)}
+  24% {opacity:.8}
+  100% {transform:translate(var(--pot-drift),-290%) scale(.48);opacity:0}
+}
+#game dialog .market-teapot-reading,#game dialog .market-teapot-reading * {
+  font-family:"Kaiti SC","STKaiti",KaiTi,"Songti SC",SimSun,serif !important;
+}
+.market-teapot-reading {text-align:left;color:#5d412c}
+@media (prefers-reduced-motion:reduce) {
+  .market-teapot-glow {transition:none}
+  .market-teapot:not([data-collected]) .market-teapot-glow {opacity:calc(var(--teapot-glow) * .82)}
+  .market-teapot:not([data-collected]):is(:hover,:focus-visible) .market-teapot-glow {opacity:var(--teapot-glow)}
+}

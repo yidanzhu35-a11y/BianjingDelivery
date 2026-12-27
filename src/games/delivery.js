@@ -80,7 +80,7 @@
     panel("第一关 · 雨落汴京",`
       <div class="receipt"><img src="${Game.image("open")}" alt="两枚羊肉馒头">
       <h3>送达成功</h3>收餐人　刘二郎<br>跑腿报酬　＋20 文　·　现有 ${s.coins} 文<br>
-      汴京见闻录　${s.unlocked.length} / 5</div>`,[
+      汴京见闻录　${Game.chronicleProgress(" / ")}</div>`,[
         choice("继续逛逛",close,true),choice("翻阅见闻录",() => Game.collection()),choice("再来一局",Game.start)
       ]);
   };

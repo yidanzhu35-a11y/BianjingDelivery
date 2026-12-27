@@ -3,6 +3,7 @@ const DEFAULT_PLAYER_NAME = "阿满";
 const ALWAYS_ASK_NAME_ON_START = true;
 const PLAYER_NAME_STORAGE_KEY = "game_player_name";
 const MAX_PLAYER_NAME_LENGTH = 6;
+let afterPanelClose;
 
 // Classic scripts share one namespace so the game also runs over file://.
 const Game = {
@@ -13,8 +14,9 @@ const Game = {
       playerName,
       location: 0, coins: 5, order: false, read: false,
       scraps: [], assembled: [], across: false, packing: { moves: [], selected: null }, mark: false,
-      unread: [], witnesses: {}, recipient: "", evidence: [], unlocked: [], delivered: false
+      unread: [], witnesses: {}, recipient: "", evidence: [], unlocked: [], chronicleNew: [], delivered: false
     };
+    this.restoreChronicle?.();
   },
   image(name, folder = "props") {
     return "assets/" + folder + "/" + name + ".webp";
@@ -26,11 +28,16 @@ const Game = {
     return { label, action, primary };
   },
   close() {
-    document.querySelector("dialog").close();
+    const dialog = document.querySelector("dialog");
+    const onClose = dialog.open ? afterPanelClose : undefined;
+    afterPanelClose = undefined;
+    dialog.close();
     Game.refresh();
+    onClose?.();
   },
   panel(title, html, choices = [], options = {}) {
     const dialog = document.querySelector("dialog");
+    afterPanelClose = options.onClose;
     dialog.className = options.style || "";
     dialog.oncancel = event => {
       event.preventDefault();

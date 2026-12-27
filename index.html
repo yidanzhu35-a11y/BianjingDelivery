@@ -18,6 +18,9 @@
   <link rel="stylesheet" href="styles/market-ambient.css">
   <link rel="stylesheet" href="styles/hongqiao-ambient.css">
   <link rel="stylesheet" href="styles/teashed-ambient.css">
+  <link rel="stylesheet" href="styles/chronicle.css">
+  <link rel="stylesheet" href="styles/shop-signboard.css">
+  <link rel="stylesheet" href="styles/market-teapot.css">
 </head>
 <body>
 <main id="game">
@@ -27,7 +30,7 @@
       <div id="mission"><b id="place"></b><span id="goal"></span></div>
       <nav>
         <button id="clues">线索簿</button>
-        <button id="book">汴京见闻录</button>
+        <button id="book">汴京见闻录　<span id="book-count" aria-live="polite" data-rv-ignore></span><i class="chronicle-dot" aria-hidden="true" hidden></i></button>
         <button id="help" aria-label="操作与菜单">？</button>
       </nav>
     </header>
@@ -63,14 +66,17 @@
 <script src="src/ui/player-name.js"></script>
 <script src="src/ui/dialogue.js"></script>
 <script src="src/ui/journal.js"></script>
+<script src="src/ui/chronicle-effects.js"></script>
 <script src="src/ui/collection.js"></script>
 <script src="src/games/lunchbox.js"></script>
 <script src="src/games/box3d.js"></script>
 <script src="src/games/baskets.js"></script>
 <script src="src/games/sort.js"></script>
 <script src="src/games/delivery.js"></script>
+<script src="src/scenes/shop-signboard.js"></script>
 <script src="src/scenes/shop.js"></script>
 <script src="src/scenes/market-ambient.js"></script>
+<script src="src/scenes/market-teapot.js"></script>
 <script src="src/scenes/market.js"></script>
 <script src="src/scenes/boat-ambient.js"></script>
 <script src="src/scenes/hongqiao-ambient.js"></script>

@@ -18,13 +18,13 @@
     bubble.classList.toggle("narration", !speaker);
   }
 
-  Game.talk = (actor, name, lines, {next = Game.close, replies = [], locked = false} = {}) => {
+  Game.talk = (actor, name, lines, {next = Game.close, replies = [], locked = false, onClose} = {}) => {
     const script = (Array.isArray(lines) ? lines : [lines]).map(line => Game.formatDialogueText(line));
     function show(index) {
       const last = index === script.length - 1;
       const options = last ? replies : [];
       advance = options.length ? null : last ? next : () => show(index + 1);
-      Game.panel(name, '<p aria-live="polite"></p>', options, {style:"speech",locked});
+      Game.panel(name, '<p aria-live="polite"></p>', options, {style:"speech",locked,onClose:last ? onClose : undefined});
       const bubble = document.createElement("div");
       bubble.className = "bubble";
       dialog.querySelector("p").textContent = script[index];
