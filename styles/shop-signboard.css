@@ -1,0 +1,147 @@
+.shop-signboard-plane {
+  position:absolute;
+  z-index:1;
+  pointer-events:none;
+}
+#world #actors .shop-signboard {
+  all:unset;
+  box-sizing:border-box;
+  position:absolute;
+  display:block;
+  container-type:inline-size;
+  transform-origin:50% 5%;
+  transition:transform .24s ease,filter .24s ease;
+  pointer-events:auto;
+  cursor:pointer;
+}
+#world #actors .shop-signboard::before,#world #actors .shop-signboard::after {content:none}
+#world #actors .shop-signboard:is(:hover,:focus-visible) {
+  transform:scale(1.04);
+  filter:drop-shadow(0 0 .35em #f3c86a80);
+}
+#world #actors .shop-signboard:focus-visible {outline:1px solid #e5c389;outline-offset:2px}
+#world #actors .shop-signboard[data-debug] {outline:1px dashed #d7302b;outline-offset:3px}
+
+.shop-signboard-hanger,
+.shop-signboard-glow,
+.shop-signboard-face,
+.shop-signboard-art {
+  position:absolute;
+  pointer-events:none;
+}
+.shop-signboard-hanger {
+  top:-9%;
+  left:42%;
+  width:16%;
+  height:16%;
+  border:2px solid #503a27;
+  border-bottom:0;
+  border-radius:45% 45% 0 0;
+  box-shadow:inset 1px 0 #b48858,1px -1px 2px #33221890;
+}
+.shop-signboard-glow {
+  inset:0;
+  border-radius:5% 6% 4% 5%;
+  box-shadow:0 0 0 .9cqw #F9D78CBD,0 0 5cqw 2cqw #F3C86AD0,0 0 18cqw 6cqw #F3C86AA0;
+  opacity:calc(var(--signboard-glow) * .68);
+  transition:opacity .24s ease;
+}
+.shop-signboard:not([data-collected]) .shop-signboard-glow {
+  opacity:calc(var(--signboard-glow) * .72);
+  animation:shop-signboard-glow 2.8s ease-in-out infinite;
+}
+.shop-signboard[data-collected]:is(:hover,:focus-visible) .shop-signboard-glow {opacity:var(--signboard-glow)}
+@keyframes shop-signboard-glow {
+  0%,100% {opacity:calc(var(--signboard-glow) * .72)}
+  50% {opacity:var(--signboard-glow)}
+}
+.shop-signboard-face {
+  inset:0;
+  display:grid;
+  padding:5cqw 6cqw;
+  border:max(1px,2cqw) solid #62432a;
+  border-radius:5% 6% 4% 5%;
+  background:
+    radial-gradient(ellipse at 12% 91%,#efe0b35e 0%,transparent 22%),
+    repeating-linear-gradient(91deg,#7049261f 0 1px,transparent 1px 4px,#ffdcac26 4px 6px,transparent 6px 9px),
+    linear-gradient(105deg,#9e754c 0%,#c5a371 23%,#bc9361 74%,#8b603e);
+  box-shadow:1px 3px 4px #30201693,inset 0 0 0 1px #e4bd82,inset 0 0 0 2px #775336;
+  color:#332216;
+}
+.shop-signboard-face::after {
+  position:absolute;
+  content:"";
+  inset:5%;
+  border:1px solid #6b45284a;
+  border-radius:15% 11% 12% 10%;
+  pointer-events:none;
+}
+.shop-signboard-art {display:none;inset:0;width:100%;height:100%;object-fit:contain}
+.shop-signboard[data-image] .shop-signboard-art {display:block}
+.shop-signboard[data-image] :is(.shop-signboard-face,.shop-signboard-hanger) {visibility:hidden}
+.shop-signboard-copy {
+  display:grid;
+  grid-template-rows:auto auto 1fr auto;
+  gap:.18em;
+  align-items:center;
+  line-height:1.14;
+  text-align:center;
+}
+#world #actors .shop-signboard-copy,#world #actors .shop-signboard-copy *,
+#game .shop-signboard-reading,#game .shop-signboard-reading * {
+  font-family:"Kaiti SC","STKaiti",KaiTi,"Songti SC",SimSun,serif !important;
+}
+.shop-signboard .shop-signboard-copy {font-size:10.7cqw;white-space:nowrap}
+.shop-signboard-copy strong {font-size:1.9em}
+.shop-signboard-copy b {
+  padding-bottom:.22em;
+  border-bottom:1px solid #68472b7a;
+  color:#5b331e;
+  font-size:.99em;
+}
+.shop-signboard-prices {display:grid;gap:.17em}
+.shop-signboard-prices > span {display:flex;justify-content:space-between;gap:.35em}
+.shop-signboard-copy small {padding-top:.24em;border-top:1px solid #68472b66;font-size:.69em;line-height:1.33}
+
+.shop-signboard-spark {
+  position:absolute;
+  width:5cqw;
+  aspect-ratio:1;
+  top:72%;
+  left:1%;
+  background:radial-gradient(circle,#fff2cb 10%,#f3c86a86 40%,transparent 75%);
+  opacity:0;
+  pointer-events:none;
+}
+.shop-signboard-spark:last-child {top:53%;left:95%;animation-delay:-2.1s!important}
+.shop-signboard:not([data-collected]) .shop-signboard-spark {animation:shop-signboard-spark 5.6s ease-in-out infinite}
+@keyframes shop-signboard-spark {
+  0% {opacity:0;transform:translate(0,0)}
+  13% {opacity:.7}
+  30%,100% {opacity:0;transform:translate(.5em,-1.25em)}
+}
+
+.shop-signboard-reading .shop-signboard-copy {
+  max-width:17em;
+  margin:auto;
+  padding:.55em 1.25em .8em;
+  border:3px double #9e754c;
+  border-radius:.35em;
+  color:#442e20;
+  background:repeating-linear-gradient(89deg,#673a1310 0 1px,transparent 1px 8px),linear-gradient(105deg,#efdbb3,#f1e2c2,#e0c49a);
+  box-shadow:inset 0 0 .9em #83603938;
+  font-size:1.1em;
+}
+.shop-signboard-reading .shop-signboard-copy b {margin:.1em 0 .3em}
+.shop-signboard-reading .shop-signboard-copy small {margin-top:.45em;font-size:.86em}
+.shop-signboard-note {
+  margin-top:.85em;
+  padding-top:.6em;
+  border-top:1px solid #b59a70;
+  color:#6a503a;
+  text-align:left;
+}
+@media (prefers-reduced-motion:reduce) {
+  #world #actors .shop-signboard,.shop-signboard-glow {transition:none}
+  .shop-signboard:not([data-collected]) .shop-signboard-glow {opacity:calc(var(--signboard-glow) * .84)}
+}

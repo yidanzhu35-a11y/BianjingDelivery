@@ -1,0 +1,75 @@
+#book-count {display:inline-block;font-variant-numeric:tabular-nums}
+#book .chronicle-dot {
+  position:absolute;
+  top:.26em;
+  right:.32em;
+  width:.51em;
+  aspect-ratio:1;
+  border:1px solid #f8e6be;
+  border-radius:50%;
+  background:#a63f24;
+  pointer-events:none;
+}
+.chronicle-stamp {
+  display:inline-block;
+  margin-left:.48em;
+  padding:0 .21em;
+  border:1px solid #a63f24;
+  border-radius:.2em;
+  background:#f7e8c8;
+  color:#973e2b;
+  font-size:.82em;
+  line-height:1.27;
+}
+#game dialog .chronicle-history,#game dialog .chronicle-history * {
+  font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif !important;
+}
+
+.chronicle-effects {
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  width:auto;
+  height:auto;
+  max-width:none;
+  max-height:none;
+  overflow:visible;
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  pointer-events:none;
+}
+.chronicle-effects::backdrop {background:transparent;pointer-events:none}
+.chronicle-flight,.chronicle-flight > i,.chronicle-ripple,.chronicle-banner {position:absolute;pointer-events:none}
+.chronicle-flight {inset:0}
+.chronicle-flight > i {top:0;left:0;aspect-ratio:1;border-radius:50%}
+.chronicle-light {
+  width:clamp(12px,1.55vw,23px);
+  background:radial-gradient(circle,#FFF7DC 14%,#E2B35A 32%,#E2B35A5e 54%,transparent 74%);
+}
+.chronicle-spark {
+  width:clamp(5px,.64vw,9px);
+  background:radial-gradient(circle,#FFF7DC 11%,#E2B35A99 39%,transparent 75%);
+}
+.chronicle-ripple {
+  transform:translate(-50%,-50%);
+  aspect-ratio:2.45;
+  border:1px solid #f4d496;
+  border-radius:50%;
+  box-shadow:0 0 10px #E2B35A90,inset 0 0 10px #E2B35A60;
+}
+.chronicle-banner {
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:90vw;
+  padding:.55em 1.2em;
+  border:1px solid #ad8655;
+  border-radius:.38em;
+  background:linear-gradient(105deg,#fbf1d4,#f4e0b1);
+  color:#62422d;
+  box-shadow:0 2px 9px #3c2c2538;
+  font-size:clamp(14px,1.24vw,20px);
+  text-align:center;
+}

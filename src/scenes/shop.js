@@ -17,6 +17,7 @@
   }
   Game.scenes.shop = {
     name:"食店",
+    mountAmbient:Game.mountShopSignboard,
     ready:() => Game.state.assembled.length === 3,
     goal() {
       if (this.ready()) return "往右去街市，找茶摊问路";
@@ -25,10 +26,7 @@
     },
     actors:[
       {name:"食店掌柜",sprite:"cook",x:51,y:81.5,action:order,active:() => !Game.scenes.shop.ready()},
-      {name:"看招牌",x:25,y:39,action() {
-        Game.unlock("trade");
-        talk("front","我","招幌画着一枝金橘，和食盒上的图样正好相配。街头这么多铺子，远远望见这枝橘，便知道去哪儿取餐了。");
-      }}
+      {name:"看招牌",x:25,y:39,action:Game.openShopSignboard,attachBehavior:Game.attachShopSignboard}
     ]
   };
 })();
