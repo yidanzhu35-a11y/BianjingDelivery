@@ -1,7 +1,7 @@
 (() => {
   const {talk} = Game;
   const riverChronicle = {entryId:"river",triggerTiming:"onClose"};
-  const ready = () => Game.state.unlocked.includes("fruit");
+  const ready = () => Game.state.packing.completed;
   Game.scenes.bridge = {
     name:"虹桥",ready,
     mountAmbient:Game.mountHongqiaoAmbient,

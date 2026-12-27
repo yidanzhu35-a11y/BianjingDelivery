@@ -19,7 +19,7 @@
       s.read && "湿订单　羊肉馒头 · 虹桥 · 茶",
       s.assembled.length === 3 && mark("order","夹层字条　二枚，勿姜"),
       s.across && mark("zhou","周娘子　桥对面也有一家茶棚"),
-      s.unlocked.includes("fruit") && mark("fu","阿福　收餐人与「青」有关"),
+      s.packing.completed && mark("fu","阿福　收餐人与「青」有关"),
       s.mark && mark("waiter","小满　捎口信的人说要认准青布包")
     ].filter(Boolean);
     const rows = Object.entries(Game.guests).map(([id,g]) => {

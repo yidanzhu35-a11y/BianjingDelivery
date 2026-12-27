@@ -1,0 +1,133 @@
+.player[data-idle-breathing] > .player-visual {
+  animation:player-idle-breathe var(--player-breath-period) ease-in-out infinite;
+}
+@keyframes player-idle-breathe {
+  0%,100% {transform:scale(1,1)}
+  50% {transform:scale(var(--player-breath-x),var(--player-breath-y))}
+}
+
+.player[data-idle-action="WIPE_SWEAT"] > .player-visual {
+  animation:player-idle-wipe var(--player-action-duration) ease-in-out;
+}
+@keyframes player-idle-wipe {
+  0%,100% {transform:none}
+  18% {transform:skewX(1.8deg) scale(1.003,.985)}
+  32% {transform:skewX(1.35deg) scale(1.003,.989)}
+  40% {transform:skewX(1.9deg) scale(1.003,.985)}
+  48% {transform:skewX(1.35deg) scale(1.003,.99)}
+  57% {transform:skewX(1.8deg) scale(1.003,.985)}
+  75% {transform:skewX(.7deg) scale(1,.995)}
+}
+.player[data-idle-action="REST_STRETCH"] > .player-visual {
+  animation:player-idle-rest var(--player-action-duration) ease-in-out;
+}
+@keyframes player-idle-rest {
+  0%,100% {transform:none}
+  39%,53% {transform:scale(.996,1.032)}
+  86% {transform:translateY(1.5px) scale(1.005,.978)}
+}
+.player[data-idle-action="LOOK_AROUND"] > .player-visual {
+  animation:player-idle-look var(--player-action-duration) ease-in-out;
+}
+@keyframes player-idle-look {
+  0%,100% {transform:none}
+  31% {transform:rotate(-1.2deg)}
+  72% {transform:rotate(1.2deg)}
+}
+.player[data-idle-sprite] > .player-visual {animation:none}
+.player[data-idle-sprite] .player-idle-image {visibility:hidden}
+.player .player-action-image {
+  position:absolute;
+  width:auto;
+  height:100%;
+  left:50%;
+  bottom:0;
+  translate:-50% 0;
+  pointer-events:none;
+}
+
+.player .player-idle-sweat,.player .player-idle-debug-point {
+  position:absolute;
+  left:var(--player-sweat-x);
+  top:var(--player-sweat-y);
+  pointer-events:none;
+}
+.player .player-idle-sweat {
+  width:.43cqw;
+  height:.68cqw;
+  border-radius:72% 35% 65% 65%;
+  background:radial-gradient(ellipse at 33% 30%,#fffff4cc,#cfe0ddac 52%,#b4d0d25c 80%);
+  box-shadow:0 0 .13cqw #f8efce45;
+  opacity:0;
+  transform-origin:top center;
+}
+.player[data-idle-action="WIPE_SWEAT"] .player-idle-sweat {
+  animation:player-idle-sweat 1.05s .12s ease-out both;
+}
+@keyframes player-idle-sweat {
+  0% {transform:translate(0,0) rotate(22deg) scale(.75);opacity:0}
+  20% {opacity:.85}
+  55% {opacity:.6}
+  100% {transform:translate(.3cqw,.9cqw) rotate(35deg) scale(.78);opacity:0}
+}
+.player-idle-debug-point {display:none}
+.player[data-idle-debug] .player-idle-debug-point {display:block}
+.player-idle-debug-point::before,.player-idle-debug-point::after {
+  content:"";
+  position:absolute;
+  width:.65cqw;
+  height:1.5px;
+  background:#c84b36;
+  box-shadow:0 0 0 .4px #fff7d5;
+  translate:-50% -50%;
+}
+.player-idle-debug-point::after {rotate:90deg}
+
+.player .player-idle-thought {
+  position:absolute;
+  left:calc(50% + var(--thought-shift,0px));
+  bottom:calc(100% + 1.9cqh);
+  transform:translateX(-50%) scaleX(var(--player-mirror,1));
+  width:max-content;
+  max-width:24cqw;
+  padding:.34em .64em;
+  border:1px solid #ab8759;
+  border-radius:.5em;
+  box-shadow:0 .13em .35em #57402726;
+  background:#f8edcfec;
+  color:#60472e;
+  font-family:var(--dialogue-font) !important;
+  font-size:clamp(.6rem,1.04cqw,.98rem);
+  line-height:1.46;
+  text-align:center;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .18s ease,visibility 0s .18s;
+}
+.player-idle-thought::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-.21em;
+  width:.38em;
+  height:.38em;
+  transform:translateX(-50%) rotate(45deg);
+  border-right:1px solid #ab8759;
+  border-bottom:1px solid #ab8759;
+  background:#f8edcf;
+}
+.player .player-idle-thought[data-visible] {
+  opacity:1;
+  visibility:visible;
+  transition:opacity .18s ease;
+}
+.player:not([data-idle-breathing]) .player-idle-thought,
+#game:has(dialog[open]) .player .player-idle-thought {
+  opacity:0;
+  visibility:hidden;
+  transition:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .player .player-idle-thought {transition:none}
+}

@@ -71,10 +71,19 @@
     }
   }
 
-  Game.reportFruit = () => talk("fu","货郎 · 阿福",[
-    "多亏你啦，{{playerName}}！对岸茶棚，确实有人等着收馒头。我只听清了一个「青」字。",
-    "青衣裳？青头巾？问问那里的伙计小满准没错。"
-  ]);
+  Game.reportFruit = () => {
+    function collectFruit() {
+      if (!Game.state.packing.completed) return;
+      const actor = document.querySelector('[data-actor="fu"]');
+      Game.unlockChronicle("fruit",actor?.querySelector(".npc-overhead > span") ?? actor);
+    }
+    talk("fu","货郎 · 阿福","多亏你啦，{{playerName}}！对岸茶棚，确实有人等着收馒头。我只听清了一个「青」字。",{
+      onClose:collectFruit,
+      next() {
+        talk("fu","货郎 · 阿福","青衣裳？青头巾？问问那里的伙计小满准没错。",{onClose:collectFruit});
+      }
+    });
+  };
 
   Game.sort = () => {
     const state = Game.state.packing;
@@ -244,9 +253,15 @@
       refresh();
     };
     handover.onclick = () => {
+      const {used,remaining} = contents(moves);
+      if (moves.length !== total || remaining.some(count => count !== 0) ||
+          used.some((filled,i) => filled !== capacity[i])) return;
       dispose();
-      Game.newNote("fu");
-      Game.unlock("fruit");
+      if (!state.completed) {
+        state.completed = true;
+        Game.newNote("fu");
+        Game.refresh();
+      }
       Game.reportFruit();
     };
     refresh();

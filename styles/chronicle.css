@@ -1,4 +1,13 @@
 #book-count {display:inline-block;font-variant-numeric:tabular-nums}
+#book-count[data-chronicle-complete] {color:#a05d28}
+#book .chronicle-complete-sweep {
+  position:absolute;
+  inset:1px;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  background:linear-gradient(112deg,transparent 32%,#f1c87870 44%,#fff3cecb 50%,#e6b65366 56%,transparent 68%) 100% 0/280% 100% no-repeat;
+}
 #book .chronicle-dot {
   position:absolute;
   top:.26em;
@@ -21,9 +30,87 @@
   font-size:.82em;
   line-height:1.27;
 }
-#game dialog .chronicle-history,#game dialog .chronicle-history * {
+#game dialog .chronicle-history,#game dialog .chronicle-history *,
+#game dialog .chronicle-meta,#game dialog .chronicle-meta * {
   font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif !important;
 }
+.chronicle[open] {
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.chronicle > .content {
+  display:flex;
+  min-height:0;
+}
+.chronicle .book {
+  width:100%;
+  min-height:25cqw;
+  grid-template-rows:minmax(0,1fr);
+}
+.chronicle .book > aside {
+  min-height:0;
+  overflow-y:auto;
+  padding:2px;
+}
+.chronicle .book > article {
+  min-height:0;
+  min-width:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#b59d78 transparent;
+  padding-right:.65cqw;
+}
+.chronicle .book > article:focus-visible {outline:1px solid #b59d78;outline-offset:2px}
+.chronicle-meta {
+  margin-top:1em;
+  padding-top:.72em;
+  padding-bottom:.35em;
+  border-top:1px solid #d6c4a7;
+  color:#776750;
+  line-height:1.62;
+}
+.chronicle article .chronicle-meta > small {
+  margin-top:0;
+  font-size:.86em;
+  color:inherit;
+}
+.chronicle article .chronicle-meta > small + small {margin-top:.7em}
+.chronicle-meta b {
+  display:block;
+  font-weight:600;
+  margin-bottom:.16em;
+}
+.chronicle-illustration-link,.chronicle-illustration-link:visited {
+  color:#6b4e37;
+  cursor:pointer;
+  text-decoration:underline dashed #baa07f;
+  text-underline-offset:.18em;
+  text-decoration-thickness:1px;
+  transition:color .18s ease,text-decoration-color .18s ease;
+}
+.chronicle-illustration-link::after {
+  content:"↗";
+  display:inline-block;
+  margin-left:.3em;
+  font-family:system-ui,sans-serif;
+  font-size:.8em;
+  opacity:.7;
+  text-decoration:none;
+}
+.chronicle-illustration-link:is(:hover,:focus-visible) {
+  color:#9e3b2b;
+  text-decoration-style:solid;
+  text-decoration-color:currentColor;
+}
+.chronicle-illustration-link:focus-visible {
+  outline:1px solid #b59d78;
+  outline-offset:3px;
+}
+.chronicle article[data-page="jobs"] img {height:9cqw}
+.chronicle article[data-page="fruit"] img {height:7.5cqw}
+.chronicle article[data-page="fruit"] p.chronicle-history {line-height:1.58}
 
 .chronicle-effects {
   position:fixed;

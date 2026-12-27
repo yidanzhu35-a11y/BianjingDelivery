@@ -1,6 +1,7 @@
 (() => {
   const {talk,choice} = Game;
   const {actors:npcConfig,groundFarY,groundNearY,dock} = TEASHED_SCENE_CONFIG;
+  const dockChronicle = {entryId:"jobs",triggerTiming:"onClose"};
   Game.guests = {
     xu:{name:"许生",role:"书生",taste:"不加姜",item:"青衫、书箱",
       food:"羊肉馒头。还得劳烦叮嘱一声，千万别放姜。我一闻那味儿，文章都背不出了。",
@@ -54,8 +55,14 @@
         active:() => Game.state.mark && !Game.interviewed(id),
         action:() => question(id)
       })),
-      {name:"旁听码头闲谈",...dock.listeningPoint,attachBehavior:Game.attachTeashedListening,action:() =>
-        talk("spot","码头闲谈",["“船一靠岸，我就得把这几匹绢扛到车上。”","“那可得快些，车夫还要赶进城，布铺里的人都等着呢。”"])}
+      {name:"旁听码头闲谈",...dock.listeningPoint,attachBehavior:Game.attachTeashedListening,action() {
+        const label = document.querySelector(".teashed-listening > span");
+        const unlock = () => Game.unlockChronicle(dockChronicle.entryId,label);
+        talk("spot","码头闲谈",["“船一靠岸，我就得把这几匹绢扛到车上。”","“那可得快些，车夫还要赶进城，布铺里的人都等着呢。”"],{
+          onClose:dockChronicle.triggerTiming === "onClose" ? unlock : undefined
+        });
+        if (dockChronicle.triggerTiming === "onClick") unlock();
+      }}
     ]
   };
 })();

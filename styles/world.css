@@ -158,10 +158,18 @@ footer span {padding:.52cqw 1.1cqw}
   background:radial-gradient(ellipse closest-side,#33251980,#33251935 55%,transparent);
   pointer-events:none;
 }
-.player {pointer-events:none}
-.player > :is(img,.player-walk-sprite) {transform:scaleX(var(--player-mirror,1))}
-.player > img {scale:1 var(--player-stride,1)}
-.player > .player-walk-sprite {
+.player {
+  pointer-events:none;
+  transform:translate(-50%,-100%) scaleX(var(--player-mirror,1));
+}
+.player > .player-visual {
+  display:block;
+  position:relative;
+  height:100%;
+  transform-origin:bottom center;
+}
+.player .player-idle-image {scale:1 var(--player-stride,1)}
+.player .player-walk-sprite {
   position:absolute;
   left:50%;bottom:0;
   translate:-50% 0;
@@ -169,8 +177,8 @@ footer span {padding:.52cqw 1.1cqw}
   transform-origin:bottom center;
   visibility:hidden;
 }
-.player.has-walk-sprite[data-animation=walk] > img {visibility:hidden}
-.player.has-walk-sprite[data-animation=walk] > .player-walk-sprite {visibility:visible}
+.player.has-walk-sprite[data-animation=walk] .player-idle-image {visibility:hidden}
+.player.has-walk-sprite[data-animation=walk] .player-walk-sprite {visibility:visible}
 .npc span,.spot span {
   white-space:nowrap;
   display:block;
