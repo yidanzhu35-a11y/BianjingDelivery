@@ -21,8 +21,7 @@
     dialog{padding:0;border:0;background:transparent;overflow:visible;width:min(94vw,130dvh,1040px)}
     dialog::backdrop{background:#201609a8}
     img{display:block;width:100%;filter:drop-shadow(0 8px 12px #16090066)}
-    dialog button{position:absolute;right:4%;top:5%;border-radius:50%;padding:0;
-      color:#fff2d9;background:#8c3122;width:36px;height:36px;font:24px serif}
+    dialog button{position:absolute;right:4%;top:5%;width:36px;height:36px;font:24px serif}
     nav button{border:0;border-radius:12%;padding:0;background:transparent;box-shadow:none}
     nav button:hover,nav button:focus-visible{background:#ffe6a833;outline:2px solid #8e3420}
     nav button[aria-current]::after{content:'';position:absolute;left:50%;bottom:0;
@@ -35,7 +34,7 @@
   <dialog aria-label="汴京舆图">
       <img src="src/bianjing.png" alt="汴河两岸景色">
     <nav aria-label="选择目的地"></nav>
-    <button aria-label="收卷">×</button>
+    <button part="panel-close" aria-label="收卷">×</button>
   </dialog>`;
   const dialog = root.querySelector('dialog');
   const nav = root.querySelector('nav');

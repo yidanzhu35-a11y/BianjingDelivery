@@ -98,15 +98,8 @@ body.rv-commenting #game { user-select: text; }
 .rv-root .rv-close {
   flex: none;
   width: 3cqw; height: 3cqw;
-  border-radius: 50%;
-  border: 1px solid #bd9a68;
-  background: #fff8e2;
-  color: #503623;
   font-size: 1.8cqw;
-  line-height: 1;
-  cursor: pointer;
 }
-.rv-root .rv-close:hover { background: #ffedbb; filter: none; }
 
 .rv-ctx-line {
   margin: .9cqw 0 .4cqw;

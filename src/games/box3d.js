@@ -95,7 +95,7 @@
       <canvas id="box3d-canvas"></canvas>
       <div class="box3d-bar">
         <div class="box3d-title">检查食盒 · 找齐三片碎纸 <span id="box3d-count">0 / 3</span></div>
-        <button id="box3d-close" aria-label="关闭">×</button>
+        <button class="panel-close" id="box3d-close" aria-label="关闭">×</button>
       </div>
       <div class="box3d-controls">
         <button id="box3d-lid">掀开盒盖</button>

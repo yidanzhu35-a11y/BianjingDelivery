@@ -127,5 +127,5 @@ dialog.speech::backdrop {background:transparent;backdrop-filter:none}
 .rv-root .rv-bar-btn:hover {background:#ddceb0}
 .rv-root .rv-bar-btn.on,.rv-root .rv-submit {background:var(--red);color:var(--cream)}
 .rv-root .rv-tab.on {background:var(--red);color:var(--cream);border-color:#71372b}
-#box3d-close,.box3d-controls button {border-radius:.12cqw}
+.box3d-controls button {border-radius:.12cqw}
 .box3d-controls button.on,.box3d-tooltip {background:var(--red);color:var(--cream)}
