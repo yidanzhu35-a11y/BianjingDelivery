@@ -66,15 +66,61 @@ const SIGNBOARD_CONFIG = {
     if (!active || dialog.open) return;
     const {board} = active;
     const unlock = () => Game.unlockChronicle(SIGNBOARD_CONFIG.chronicleEntryId,board);
-    Game.panel("食店招牌",`<div class="shop-signboard-reading">${copy()}<p class="shop-signboard-note"></p></div>`,
+    Game.panel("食店招牌",`<div class="shop-signboard-reading">${copy()}<p class="shop-signboard-note"></p></div>
+      <section class="shop-menu">
+        <h3>今日宋食 · 点菜看典故</h3>
+        <div class="shop-menu-list">${SHOP_MENU_DISHES.map(dish =>
+          `<button data-dish="${dish.id}" aria-pressed="false" aria-controls="dish-story">
+            <strong>${dish.title}</strong><small>${dish.tag}</small>
+          </button>`).join("")}</div>
+        <button class="night-dish" aria-pressed="false" aria-controls="dish-story"><s>鳝鱼包子</s>　十五文 · 夜市限定</button>
+        <div id="dish-story" aria-live="polite" hidden></div>
+      </section>`,
       [Game.choice("合上",Game.close,true)],{
-        style:"shop-signboard-dialog",
+        style:"shop-signboard-dialog shop-paper",
         onClose:SIGNBOARD_CONFIG.triggerTiming === "onClose" ? unlock : undefined
       });
     dialog.querySelector(".shop-signboard-note").textContent = Game.formatDialogueText(sign.note);
+    const story = dialog.querySelector("#dish-story");
+    const buttons = dialog.querySelectorAll(".shop-menu button");
+    for (const button of buttons) {
+      button.onclick = () => {
+        for (const other of buttons) other.setAttribute("aria-pressed",String(other === button));
+        const dish = SHOP_MENU_DISHES.find(entry => entry.id === button.dataset.dish);
+        story.hidden = false;
+        if (dish) {
+          showDish(story,dish);
+          Game.collectFood(dish.id);
+        } else {
+          story.innerHTML = `<div class="night-story"><strong>“今儿未出笼，等晚间往州桥夜市碰碰运气吧！”</strong>
+            <p>州桥夜市摊主连肚肺、鸡皮、鳝鱼包子都卖，每个不过十五文，堪称北宋打工人硬核夜宵。</p>
+            <small>出处：《东京梦华录》卷二《州桥夜市》</small></div>`;
+        }
+        story.scrollIntoView({block:"nearest"});
+      };
+    }
     void playWoodTap();
     if (SIGNBOARD_CONFIG.triggerTiming === "onClick") unlock();
   };
+
+  function showDish(story,dish) {
+    story.innerHTML = `<div class="dish-picture"><b aria-hidden="true">${dish.title}</b></div>
+      <div><strong>${dish.tagline}</strong><p>${dish.story}</p>
+        <details><summary>古籍出处</summary>${dish.source}</details>
+      </div>`;
+    const frame = story.querySelector(".dish-picture");
+    const art = new Image();
+    art.alt = dish.title;
+    art.decoding = "async";
+    // 尚未配图的五个位置使用透明小图，替换同名文件即可启用插画。
+    art.onload = () => {
+      if (art.naturalWidth > 1) frame.replaceChildren(art);
+    };
+    art.src = dish.image;
+    story.querySelector("details").ontoggle = event => {
+      if (event.target.open) event.target.scrollIntoView({block:"nearest"});
+    };
+  }
 
   Game.mountShopSignboard = (world,background) => {
     const plane = document.createElement("div");
