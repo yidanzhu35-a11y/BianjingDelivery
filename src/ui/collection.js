@@ -17,10 +17,10 @@ const DEFAULT_ILLUSTRATION_REFERENCE = {
     },
     drink: {
       title: "宋代茶饮",
-      hint: "在街市点击茶摊买茶",
+      hint: "在街市跟周娘子点成一盏茶",
       asset: "cast/zhou",
       body: "宋代茶饮已深入朝野日用，既位列寻常百姓的生活必需，亦是关乎茶税与“以茶易马”的战略物资。当时主流多行“点茶法”，将团饼茶碾末入盏、分次注水，再以茶匙或茶筅击拂出绵密白沫，时人常借“斗茶”比拼汤色与沫饽持久度。北宋蔡襄《茶录》记载：“茶色白，宜黑盏，建安所造者绀黑，纹如兔毫”，建窑黑釉盏因而备受推崇。汴京街市间，既有供人歇脚叙谈的茶坊，路畔亦常见支伞设座的茶摊，以及售卖花果草本“饮子”的小摊，尽显宋代市井茶风之盛。",
-      historicalSource: "（宋）蔡襄《茶录》；（宋）孟元老《东京梦华录》（汴京茶坊、茶摊与饮子）；（元）脱脱等《宋史·食货志》（茶法与茶马互市）",
+      historicalSource: "赵佶《大观茶论·点》、蔡襄《茶录》、孟元老《东京梦华录》、《宋史·食货志》。七汤体验参考温州博物馆宋式点茶示范。",
       extraHint: "也可以查看街市左侧茶壶，读完后合上。"
     },
     river: {
@@ -33,10 +33,11 @@ const DEFAULT_ILLUSTRATION_REFERENCE = {
     },
     fruit: {
       title: "宋代果品",
-      hint: "帮阿福装满两筐果子",
-      asset: "props/pear",
-      body: "北宋汴京的果品汇集南北风物：除中原一带常见的梨、枣、栗、柿、桃、杏、石榴与葡萄外，依托汴河通畅的水陆转运，江南与岭南出产的柑、橘、橙、甘蔗，以及便于远途贮运的荔枝干、龙眼等南果，亦源源不断北上入京。宋人多将鲜果、干果与果脯蜜煎统称为“果子”；为克服保鲜难题，时人常施以晒干、盐渍与蜜煎之法，甚至制成精巧的雕花蜜煎。北宋蔡襄所撰《荔枝谱》便专记闽地荔枝品目及红盐、蜜煎等贮运工艺；据《东京梦华录》记载，汴京州桥夜市夏月即售有“生淹水木瓜”“药木瓜”“荔枝膏”等果味吃食。桥头往来的果筐挑担，连起的正是四方物产与都城日常的烟火清甜。",
-      historicalSource: "（宋）蔡襄《荔枝谱》；（宋）孟元老《东京梦华录》卷二《州桥夜市》"
+      hint: "在虹桥帮阿福配齐两家的食单",
+      asset: "props/steamed",
+      illustrationNote: "蒸梨枣插画据食名绘制，器皿与摆盘为游戏创作。",
+      body: "同一份梨，留给街坊还是送上远船？孟元老笔下，北宋汴京有专门买卖果木的果子行，巷子里还有人卖蒸梨枣。换到南宋江南，临安的食单把梨肉、枣圈列入干果子，市面上还有蜜金桃。切开晾干，或拿蜜糖煎渍，果子的滋味变了，也更经得起远路。阿福这一担，借了两地的吃法来配货。每格算一份，数量是游戏里的约定。",
+      historicalSource: "孟元老《东京梦华录》卷三、周密《武林旧事》卷九、《繁胜录》。参阅葛一《宋代江南的水果产业》第 50 页。"
     },
     jobs: {
       title: "汴京百业",
@@ -138,12 +139,13 @@ const DEFAULT_ILLUSTRATION_REFERENCE = {
 
   function showCollection(id) {
     const {unlocked,chronicleNew} = Game.state;
-    const {title,hint,asset,body,historicalSource,extraHint} = records[id];
+    const {title,hint,asset,body,historicalSource,extraHint,illustrationNote} = records[id];
     const entries = Object.entries(records).map(([key,{title:name}]) =>
       `<button data-entry="${key}" aria-pressed="${key===id}">${unlocked.includes(key) ? "◆" : "◇"}　${name}${chronicleNew.includes(key) ? '<span class="chronicle-stamp">新</span>' : ""}</button>`);
     const reference = historicalSource ? `<small class="chronicle-reference"><b>史料参照：</b>${historicalSource}</small>` : "";
     const illustration = DEFAULT_ILLUSTRATION_REFERENCE;
-    const credit = `<small class="chronicle-credit"><b>${illustration.label}</b><a class="chronicle-illustration-link" href="${illustration.url}" target="_blank" rel="noopener noreferrer" title="${illustration.title}">${illustration.text}</a></small>`;
+    const credit = illustrationNote ? `<small class="chronicle-credit">${illustrationNote}</small>` :
+      `<small class="chronicle-credit"><b>${illustration.label}</b><a class="chronicle-illustration-link" href="${illustration.url}" target="_blank" rel="noopener noreferrer" title="${illustration.title}">${illustration.text}</a></small>`;
     const metadata = `<div class="chronicle-meta">${reference}${credit}</div>`;
     const page = unlocked.includes(id) ?
       `<img src="assets/${asset}.webp" alt="${title}游戏插画"><p class="chronicle-history">${body}</p>${metadata}` :
