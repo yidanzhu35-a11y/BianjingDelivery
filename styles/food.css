@@ -95,10 +95,6 @@
 .fruit-grid.retry svg {animation:fruit-return .48s ease-out forwards}
 @keyframes fruit-return {to {opacity:0}}
 #game dialog.food .fruit-grid button.rejected {background:#a3422d20}
-#game dialog.food .fruit-grid button.stranded:enabled {
-  box-shadow:inset 0 0 0 .2em var(--seal),inset 0 0 0 .32em #fff2c9;
-  background:#fff2c96b;
-}
 .fruit-game .fruit-msg.retry {color:#8c3020}
 .fruit-ready {position:absolute;inset:12%;display:grid;grid-template-columns:1fr 1fr;justify-items:center;align-content:center}
 .fruit-ready img {width:88%;filter:drop-shadow(.2em .6em .4em #4927077a);animation:fruit-dish .36s ease-out backwards}
@@ -119,7 +115,18 @@
 .fruit-game li img {width:4.4em;height:100%;object-fit:contain;filter:drop-shadow(0 .12em .07em #613d1866)}
 .fruit-game li b {font-size:1.05em;letter-spacing:.08em}
 .fruit-game li small {display:block;color:#69472e;font-size:.87em}
-.fruit-game li strong {margin-left:auto;color:var(--pine);font-size:1.05em}
+.fruit-count {margin-left:auto;text-align:right;white-space:nowrap}
+.fruit-count strong {color:var(--pine);font-size:1.05em}
+.fruit-game li .fruit-count small {color:inherit;font-size:.72em}
+#game dialog.food .fruit-return {
+  padding:.13em .42em;
+  color:#8c3020;background:#a3422d13;
+  border:1px solid #a3422d65;border-radius:.23em;
+  font-size:1em;line-height:1.24;letter-spacing:0;
+  box-shadow:none;text-shadow:none;white-space:nowrap;
+}
+#game dialog.food .fruit-return::before,#game dialog.food .fruit-return::after {content:none}
+#game dialog.food .fruit-return:is(:hover,:focus-visible) {background:#a3422d26}
 .fruit-game .served strong {
   border:.09em solid;border-radius:.1em;color:var(--seal);padding:.05em .27em;
   transform:rotate(6deg);box-shadow:inset 0 0 0 .07em #aa452944;

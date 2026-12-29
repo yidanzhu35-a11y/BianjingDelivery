@@ -30,26 +30,30 @@
     }
     orders.forEach(({needs},recipe) => extend([],recipe,needs));
     function solve(used, left) {
-      if (used === 0xffff) return true;
+      if (used === 0xffff) return left.every(count => count === 0);
       const first = (used+1) & ~used;
       return paths.find(({mask,recipe}) => {
-        if (!(mask & first) || (mask & used) || !left[recipe]) return false;
+        if (!(mask & first) || (mask & used) || left[recipe] <= 0) return false;
         const next = left.slice();
         next[recipe]--;
         return solve(used | mask,next);
       });
     }
-    return {paths,solve};
+    return solve;
   }
 
   Game.fruitGame = () => {
     const run = Game.state;
     const {served} = run.fruitOrder ??= {served:[]};
     const {fruit:tray,counts} = trays[run.trayIndex ?? 0];
-    const {paths,solve} = plan(tray);
+    const solve = plan(tray);
     function line({dish,image,needs}) {
       return `<li><img src="${Game.image(image)}" alt=""><div><b>${dish}</b>
-        <small>${[...needs].join(" ＋ ")}</small></div><strong></strong></li>`;
+        <small>${[...needs].join(" ＋ ")}</small></div>
+        <div class="fruit-count">
+          <strong></strong>
+          <button class="fruit-return" hidden><b></b><small>退一份</small></button>
+        </div></li>`;
     }
     Game.panel("阿福的果担",`
       <div class="fruit-tray">
@@ -89,8 +93,8 @@
     const reset = get(".fruit-reset");
     const help = get(".fruit-help");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    let selected = [], hint = [], used, left, next, drag;
-    function showPath(rejected=[],stranded=-1) {
+    let selected = [], hint = [], used, left, done, drag;
+    function showPath(rejected=[]) {
       const path = rejected.length ? rejected : hint.length ? hint : selected;
       grid.classList.toggle("retry",!!rejected.length);
       message.classList.toggle("retry",!!rejected.length);
@@ -100,7 +104,6 @@
         button.classList.toggle("marked",selected.includes(i));
         button.classList.toggle("suggested",hint.includes(i));
         button.classList.toggle("rejected",rejected.includes(i));
-        button.classList.toggle("stranded",i===stranded);
         button.setAttribute("aria-pressed", selected.includes(i));
       });
     }
@@ -112,11 +115,18 @@
         used |= move.mask;
         left[move.recipe]--;
       }
-      next = solve(used,left);
-      const done = next === true;
+      done = used === 0xffff && left.every(count => count === 0);
       rows.forEach((row,i) => {
-        row.classList.toggle("served",!left[i]);
-        row.querySelector("strong").textContent = left[i] ? (counts[i]-left[i]) + " / " + counts[i] : "齐";
+        const total = counts[i]-left[i];
+        const count = total + " / " + counts[i];
+        const normal = row.querySelector("strong");
+        const returnButton = row.querySelector(".fruit-return");
+        row.classList.toggle("served",left[i] === 0);
+        normal.hidden = left[i] < 0;
+        normal.textContent = left[i] === 0 ? "齐" : count;
+        returnButton.hidden = left[i] >= 0;
+        returnButton.querySelector("b").textContent = count;
+        returnButton.setAttribute("aria-label",`${orders[i].dish}已配 ${total} 份，食单要 ${counts[i]} 份。退回最近配的一份`);
       });
       buttons.forEach((b,i) => b.disabled = Boolean(used & (1<<i)));
       showPath();
@@ -125,13 +135,15 @@
       help.hidden = done;
       grid.hidden = done;
       message.textContent = done ? "茶摊趁热吃，船家留着慢慢吃。" :
-        text || "一格一份。依次点选，或按住一路划过。";
+        used === 0xffff ? "果子分完了。点红色数字退回多配的果子。" :
+        text || (left.some(count => count < 0) ? "点红色数字，可退回多配的果子。" :
+          "一格一份。依次点选，或按住一路划过。");
       if (done) give.focus({preventScroll:true});
     }
-    function retry(path,text,stranded) {
+    function retry(path,text) {
       selected = hint = [];
       drag = null;
-      showPath(path,stranded);
+      showPath(path);
       message.textContent = text;
       if (!reduce.matches) {
         for (const i of path) buttons[i].querySelector("img").animate([
@@ -141,19 +153,9 @@
       }
     }
     function deliver(move) {
-      // Check both orders before accepting a group. A failed attempt never
-      // consumes fruit or changes the player's undo history.
-      const after = used | move.mask;
-      const remaining = left.slice();
-      remaining[move.recipe]--;
-      if (!solve(after,remaining)) {
-        const lone = buttons.findIndex((_,i) => !(after & (1<<i)) &&
-          !paths.some(p => remaining[p.recipe] && !(after & p.mask) && (p.mask & (1<<i))));
-        const why = lone<0 ? "两家食单配不齐。" : "圈里的"+tray[lone]+"会落单。";
-        return retry(move.path,why+"果子已放回，换个连法吧。",lone);
-      }
       served.push(move);
       const row = rows[move.recipe];
+      const {dish,tip} = orders[move.recipe];
       if (!reduce.matches) {
         const end = row.querySelector("img").getBoundingClientRect();
         for (const i of move.path) {
@@ -168,10 +170,10 @@
         }
         row.querySelector("img").animate([{scale:1},{scale:1.18},{scale:1}],{duration:300,delay:300});
       }
-      refresh(orders[move.recipe].tip);
+      refresh(left[move.recipe] <= 0 ? `${dish}配多了。点红色数字可退一份。` : tip);
     }
     function choose(i) {
-      if (next === true || buttons[i].disabled) return;
+      if (done || buttons[i].disabled) return;
       if (!hint.includes(i)) hint = [];
       if (selected.includes(i)) {
         selected = selected.slice(0,selected.indexOf(i));
@@ -179,24 +181,27 @@
         return showPath();
       }
       const trial = [...selected,i];
-      const possible = paths.filter(move => !(used & move.mask) && left[move.recipe] &&
-        trial.every((n,k) => move.path[k] === n));
-      const match = possible.find(move => move.path.length === trial.length);
+      if (selected.length && !neighbors(selected.at(-1),i)) {
+        return retry(trial,"只能连上下左右相邻的果子，不能斜跨。");
+      }
+      const possible = orders.filter(({needs}) => {
+        for (const index of trial) {
+          if (!needs.includes(tray[index])) return false;
+          needs = needs.replace(tray[index],"");
+        }
+        return true;
+      });
+      const match = possible.find(({needs}) => needs.length === trial.length);
       if (match) {
         drag = null;
-        return deliver(match);
+        return deliver({path:trial, recipe:orders.indexOf(match), mask:bits(trial)});
       }
       if (!possible.length) {
-        const full = paths.find(m => !left[m.recipe] && bits(trial) === m.mask);
-        const why = selected.length && !neighbors(selected.at(-1),i) ?
-          "只能连上下左右相邻的两格，不能斜跨。" : full ?
-          orders[full.recipe].dish+"够了，留些给别家吧。" : "配不成这一味，换个搭配试试。";
-        return retry(trial,why);
-      } else {
-        selected = trial;
-        message.textContent = "已选" + trial.map(n=>tray[n]).join("、") + "。可配" +
-          [...new Set(possible.map(m => orders[m.recipe].dish))].join("或") + "。";
+        return retry(trial,"食单上没有这个搭配，换一组试试。");
       }
+      selected = trial;
+      message.textContent = "已选" + trial.map(n=>tray[n]).join("、") + "。可配" +
+        possible.map(({dish}) => dish).join("或") + "。";
       showPath();
     }
     grid.onpointerdown = event => {
@@ -224,7 +229,7 @@
       const b = event.target.closest("button");
       if (!event.detail && b) {
         choose(Number(b.dataset.index));
-        if (b.disabled && next!==true) buttons.find(btn=>!btn.disabled)?.focus();
+        if (b.disabled && !done) buttons.find(btn=>!btn.disabled)?.focus();
       }
     };
     grid.onkeydown = event => {
@@ -240,14 +245,36 @@
     };
     undo.onclick = () => { served.pop(); refresh("上一份已放回竹匾。"); };
     reset.onclick = () => { served.length = 0; refresh(); };
+    rows.forEach((row,recipe) => {
+      const button = row.querySelector(".fruit-return");
+      button.onclick = () => {
+        if (left[recipe] >= 0) return;
+        const index = served.findLastIndex(move => move.recipe === recipe);
+        served.splice(index,1);
+        refresh(`一份${orders[recipe].dish}的果子已放回竹匾。`);
+        if (button.hidden) undo.focus({preventScroll:true});
+      };
+    });
     help.onclick = () => {
       selected = [];
+      hint = [];
+      if (left.some(count => count < 0)) {
+        showPath();
+        message.textContent = "先点红色数字，退回多配的果子。";
+        return;
+      }
+      const next = solve(used,left);
+      if (!next) {
+        showPath();
+        message.textContent = "余下的果子凑不齐食单。撤回一份，换个连法试试。";
+        return;
+      }
       hint = next.path;
       showPath();
       message.textContent = "照金线连起" + hint.map(i=>tray[i]).join("、") + "，配一份" + orders[next.recipe].dish + "。";
     };
     give.onclick = () => {
-      if (used !== 0xffff || left.some(Boolean)) return;
+      if (!done) return;
       run.fruitOrder = null;
       run.trayIndex = ((run.trayIndex ?? 0)+1)%trays.length;
       if (!run.packing.completed) {
