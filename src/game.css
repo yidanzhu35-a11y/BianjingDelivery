@@ -1,20 +1,17 @@
 @font-face {
-  font-family: "Planschrift P1";
-  src: url("./PlanschriftP1-Regular.woff") format("woff");
-  font-display: swap;
+  font-family:"Planschrift P1";
+  src:url("./PlanschriftP1-Regular.woff") format("woff");
+  font-display:block;
 }
 :root {
-  --dialogue-font: "Planschrift P1", "Songti SC", SimSun, serif;
-  --game-font: "汇文明朝体", "匯文明朝體", "Huiwen-mincho", "Huiwen Mincho", "Planschrift P1", "Songti SC", SimSun, serif;
+  --reading-font: "Bianjing Serif", "Noto Serif SC", "Songti SC", "STSong", SimSun, serif;
+  --game-font: "Planschrift P1", var(--reading-font);
+  --dialogue-font: var(--game-font);
+  --serif: var(--game-font);
 }
 html, body, body :where(*):not(svg *, .icon, [class^="icon-"], [class*=" icon-"]) {
-  font-family: var(--game-font) !important;
+  font-family: var(--active-font,var(--game-font)) !important;
 }
-#game dialog.speech .bubble,
-#game dialog.speech .bubble :is(h2,.content,.actions,.exit),
-#game dialog.speech .bubble :is(h2,.content,.actions) *,
-#actors :is(.npc,.spot) span,
-#actors .npc-bark,
-#world .hongqiao-whisper {
-  font-family: var(--dialogue-font) !important;
-}
+[data-reading-font] {--active-font:var(--reading-font)}
+.rv-root {--active-font:var(--game-font)}
+.rv-root[data-reading-font] {--active-font:var(--reading-font)}

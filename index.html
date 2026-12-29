@@ -5,34 +5,45 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>雨落汴京 · 清明上河图里送外卖</title>
   <link rel="icon" href="assets/cast/front.webp" type="image/webp">
-  <link rel="stylesheet" href="styles/world.css">
+  <link rel="preload" href="src/PlanschriftP1-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="src/fonts/noto-serif-sc-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="src/fonts/font-faces.css?v=song-2">
+  <link rel="stylesheet" href="styles/world.css?v=song-2">
   <link rel="stylesheet" href="styles/panels.css">
   <link rel="stylesheet" href="styles/puzzles.css">
-  <link rel="stylesheet" href="styles/review.css">
-  <link rel="stylesheet" href="styles/box3d.css">
+  <link rel="stylesheet" href="styles/review.css?v=song-2">
+  <link rel="stylesheet" href="styles/box3d.css?v=song-2">
   <link rel="stylesheet" href="styles/dialogue.css">
-  <link rel="stylesheet" href="styles/ink.css">
-  <link rel="stylesheet" href="styles/parchment.css">
+  <link rel="stylesheet" href="styles/ink.css?v=song-2">
+  <link rel="stylesheet" href="styles/parchment.css?v=font-mix-3">
   <link rel="stylesheet" href="styles/npc-behavior.css">
   <link rel="stylesheet" href="styles/market-ambient.css">
   <link rel="stylesheet" href="styles/hongqiao-ambient.css">
   <link rel="stylesheet" href="styles/teashed-ambient.css">
-  <link rel="stylesheet" href="styles/chronicle.css">
-  <link rel="stylesheet" href="styles/shop-signboard.css">
+  <link rel="stylesheet" href="styles/chronicle.css?v=book-layout-2">
+  <link rel="stylesheet" href="styles/shop-signboard.css?v=song-2">
   <link rel="stylesheet" href="styles/shop-food.css">
-  <link rel="stylesheet" href="styles/market-teapot.css">
-  <link rel="stylesheet" href="styles/player-idle.css">
+  <link rel="stylesheet" href="styles/market-teapot.css?v=song-2">
+  <link rel="stylesheet" href="styles/player-idle.css?v=font-mix-3">
   <link rel="stylesheet" href="styles/food.css">
+  <link rel="stylesheet" href="styles/scroll-hunt.css">
+  <link rel="stylesheet" href="src/game.css?v=font-mix-3">
 </head>
 <body>
 <main id="game">
   <section id="world" hidden>
     <div id="actors"></div>
     <header>
-      <div id="mission"><b id="place"></b><span id="goal"></span></div>
+      <div class="mission-stack">
+        <div id="mission"><b id="place"></b><span id="goal"></span></div>
+        <button id="scroll-hunt-entry" type="button" aria-haspopup="dialog">
+          <span>画中寻味</span><i class="hunt-entry-dot" aria-hidden="true"></i><small class="hunt-entry-mark" hidden>已寻得</small>
+        </button>
+        <button id="scroll-hunt-tip" type="button" hidden>画中寻味 · 千年前的《清明上河图》里也藏着这一幕，点此寻宝 ›</button>
+      </div>
       <nav>
         <button id="clues">线索簿</button>
-        <button id="book">汴京见闻录　<span id="book-count" aria-live="polite" data-rv-ignore></span><i class="chronicle-dot" aria-hidden="true" hidden></i></button>
+        <button id="book" aria-haspopup="dialog">汴京见闻录<i class="chronicle-dot" aria-hidden="true" hidden></i></button>
         <button id="help" aria-label="操作与菜单">？</button>
       </nav>
     </header>
@@ -62,16 +73,17 @@
 </button>
 <script src="src/music.js"></script>
 <script src="vendor/three-bundle.js"></script>
-<script src="src/ui/dialogue-font.js"></script>
-<script src="src/core.js"></script>
+<script src="src/ui/dialogue-font.js?v=song-2"></script>
+<script src="src/core.js?v=scroll-hunt-1"></script>
 <script src="src/npc-behavior.js"></script>
 <script src="src/ui/player-name.js"></script>
 <script src="src/ui/dialogue.js"></script>
 <script src="src/ui/journal.js"></script>
 <script src="src/ui/chronicle-effects.js"></script>
-<script src="src/ui/collection.js"></script>
+<script src="src/ui/image-viewer.js"></script>
+
 <script src="src/games/lunchbox.js"></script>
-<script src="src/games/box3d.js"></script>
+<script src="src/games/box3d.js?v=font-mix-3"></script>
 <script src="src/games/fruit.js"></script>
 <script src="src/games/tea-art.js"></script>
 <script src="src/games/diancha.js"></script>
@@ -88,8 +100,12 @@
 <script src="src/scenes/bridge.js"></script>
 <script src="src/scenes/teashed-ambient.js"></script>
 <script src="src/scenes/tea.js"></script>
+<script src="src/games/scroll-hunt-levels.js"></script>
+<script src="src/games/scroll-hunt.js"></script>
+<script src="src/ui/collection.js?v=book-layout-2"></script>
 <script src="src/player-idle.js"></script>
-<script src="src/world.js"></script>
+<script src="src/world.js?v=scroll-hunt-1"></script>
 <script src="src/review.js"></script>
+<script src="src/ui/font-policy.js"></script>
 </body>
 </html>

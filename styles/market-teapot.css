@@ -86,9 +86,6 @@
   24% {opacity:.8}
   100% {transform:translate(var(--pot-drift),-290%) scale(.48);opacity:0}
 }
-#game dialog .market-teapot-reading,#game dialog .market-teapot-reading * {
-  font-family:"Kaiti SC","STKaiti",KaiTi,"Songti SC",SimSun,serif !important;
-}
 .market-teapot-reading {text-align:left;color:#5d412c}
 @media (prefers-reduced-motion:reduce) {
   .market-teapot-glow {transition:none}

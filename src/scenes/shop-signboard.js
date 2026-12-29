@@ -92,11 +92,13 @@ const SIGNBOARD_CONFIG = {
           showDish(story,dish);
           Game.collectFood(dish.id);
         } else {
+          const nightDish = NIGHT_MARKET_BAOZI;
+          Game.collectFood(nightDish.id);
           story.innerHTML = `<div class="night-story"><strong>“今儿未出笼，等晚间往州桥夜市碰碰运气吧！”</strong>
-            <p>州桥夜市摊主连肚肺、鸡皮、鳝鱼包子都卖，每个不过十五文，堪称北宋打工人硬核夜宵。</p>
-            <small>出处：《东京梦华录》卷二《州桥夜市》</small></div>`;
+            <p>${nightDish.story[0]}</p>
+            <small>出处：${nightDish.source}</small></div>`;
         }
-        story.scrollIntoView({block:"nearest"});
+        story.scrollIntoView({block:dish?.card ? "start" : "nearest"});
       };
     }
     void playWoodTap();
@@ -104,6 +106,20 @@ const SIGNBOARD_CONFIG = {
   };
 
   function showDish(story,dish) {
+    if (dish.card) {
+      const {card,tagline,source} = dish;
+      story.innerHTML = `<div class="mantou-story">
+        <button type="button" class="dish-picture knowledge-image" aria-haspopup="dialog"${card.aspectRatio ? ` style="aspect-ratio:${card.aspectRatio}"` : ""}${card.zoomBadge ? ` data-zoom-badge="${card.zoomBadge}"` : ""}><img src="${card.image}" alt="${card.alt}" decoding="async"></button>
+        <strong>${tagline}</strong>
+        ${dish.story.map(text => `<p class="chronicle-history">${text}</p>`).join("")}
+        <div class="chronicle-meta">
+          <small class="chronicle-reference"><b>史料出处：</b>${source}</small>
+          <small class="chronicle-credit"><b>插画来源：</b>${card.imageCredit}</small>
+        </div>
+      </div>`;
+      Game.attachKnowledgeImage(story.querySelector(".knowledge-image"));
+      return;
+    }
     story.innerHTML = `<div class="dish-picture"><b aria-hidden="true">${dish.title}</b></div>
       <div><strong>${dish.tagline}</strong><p>${dish.story}</p>
         <details><summary>古籍出处</summary>${dish.source}</details>
@@ -112,7 +128,7 @@ const SIGNBOARD_CONFIG = {
     const art = new Image();
     art.alt = dish.title;
     art.decoding = "async";
-    // 尚未配图的五个位置使用透明小图，替换同名文件即可启用插画。
+    // 尚未配图的位置使用透明小图，替换同名文件即可启用插画。
     art.onload = () => {
       if (art.naturalWidth > 1) frame.replaceChildren(art);
     };

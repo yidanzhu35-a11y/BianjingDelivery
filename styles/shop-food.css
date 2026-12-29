@@ -155,6 +155,26 @@
   box-shadow:inset 0 0 1em #83522438;
 }
 .dish-picture img {width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+.mantou-story {
+  display:flow-root;
+  width:100%;
+  min-width:0;
+  line-height:1.8;
+}
+.mantou-story > strong {font-size:1.1em;text-wrap:balance}
+.mantou-story > .dish-picture {
+  float:left;
+  width:28%;
+  margin:0 1em .55em 0;
+  min-width:0;
+  min-height:0;
+  aspect-ratio:1225/1320;
+}
+.mantou-story .dish-picture img {object-position:center}
+.mantou-story > p + p {margin-top:.9em}
+.mantou-story .chronicle-meta {clear:both}
+.mantou-story .chronicle-meta > small {display:block;font-size:.86em}
+.mantou-story .chronicle-meta > small + small {margin-top:.7em}
 .dish-picture b {
   writing-mode:vertical-rl;
   letter-spacing:.15em;
@@ -217,6 +237,121 @@
 .shop-food-card .chronicle-meta b {display:inline}
 .shop-food-card .chronicle-meta {margin-top:.65em}
 .shop-food-card .chronicle-meta > small + small {margin-top:.3em}
+
+/* 知识卡的插图保留原位置，原图查看器覆盖在当前面板上。 */
+#game dialog button.knowledge-image {
+  position:relative;
+  cursor:zoom-in;
+  padding:0;
+  border-radius:0;
+  text-shadow:none;
+}
+#game dialog .mantou-story button.knowledge-image {
+  border:3px double #a78151;
+  background:linear-gradient(140deg,#fff3d768,#bf99533b),var(--paper) center/cover;
+  box-shadow:inset 0 0 1em #83522438;
+}
+#game dialog.shop-food-card button.knowledge-image {
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  margin:.6em auto;
+  border:0;
+  background:none;
+  box-shadow:none;
+}
+.shop-food-card button.knowledge-image img {width:auto;max-width:100%;margin:0}
+#game dialog button.knowledge-image::before {content:none}
+#game dialog button.knowledge-image::after {
+  content:"放大";
+  position:absolute;
+  top:auto;
+  right:4px;
+  bottom:4px;
+  width:auto;
+  height:auto;
+  padding:1px 6px;
+  color:#fff5dc;
+  background:#473829d9;
+  border:1px solid #ead8b5;
+  border-radius:3px;
+  font-size:12px;
+  line-height:1.5;
+  pointer-events:none;
+}
+#game dialog button.knowledge-image[data-zoom-badge="top-left"]::after {
+  top:4px;
+  left:4px;
+  right:auto;
+  bottom:auto;
+}
+#game dialog button.knowledge-image:focus-visible {outline:2px solid var(--red);outline-offset:3px}
+
+body > dialog.knowledge-viewer[open] {
+  display:flex;
+  flex-direction:column;
+  width:min(96vw,1100px);
+  height:min(94dvh,900px);
+  max-width:96vw;
+  max-height:94dvh;
+  padding:12px;
+  border:3px double #a78151;
+  border-radius:4px;
+  background:#f2ebd9 var(--paper) center/cover;
+  overflow:hidden;
+  font-size:16px;
+}
+.knowledge-viewer::backdrop {background:#1d1814c9;backdrop-filter:blur(3px)}
+.knowledge-viewer-tools {display:flex;align-items:center;gap:10px;margin-bottom:10px;text-align:left}
+.knowledge-viewer-tools p {flex:1;min-width:0;color:var(--ink);line-height:1.45}
+body > dialog.knowledge-viewer button.knowledge-viewer-size {
+  flex:none;
+  padding:5px 10px;
+  font-size:14px;
+  white-space:nowrap;
+  color:#65482f;
+  background:#f6eedb;
+  border:1px solid #a78151;
+  border-radius:3px;
+}
+body > dialog.knowledge-viewer button.knowledge-viewer-close {
+  flex:none;
+  display:grid;
+  place-items:center;
+  padding:0;
+  width:34px;
+  height:34px;
+  font-size:24px;
+  line-height:1;
+  border-radius:50%;
+  color:#65482f;
+  background:#f6eedb;
+  border:1px solid #a78151;
+  cursor:pointer;
+}
+body > dialog.knowledge-viewer button::before,
+body > dialog.knowledge-viewer button::after {content:none}
+.knowledge-viewer-stage {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  background:#d2c2a9;
+}
+.knowledge-viewer-stage img {
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+.knowledge-viewer.original-size .knowledge-viewer-stage {display:block}
+.knowledge-viewer.original-size .knowledge-viewer-stage img {max-width:none;max-height:none;margin:auto}
+
 @media (prefers-reduced-motion:no-preference) {
   .shop-paper > .content {scroll-behavior:smooth}
 }
@@ -228,6 +363,7 @@
   .shop-menu-list {grid-template-columns:repeat(2,1fr)}
   .dish-picture {flex-basis:25%;aspect-ratio:auto}
   .dish-picture:has(img) {min-height:0;aspect-ratio:4/3}
+  .mantou-story > .dish-picture {width:40%;margin:0 .85em .4em 0}
   .shop-menu {margin-top:.65em}
 }
 @media (max-height:500px) {

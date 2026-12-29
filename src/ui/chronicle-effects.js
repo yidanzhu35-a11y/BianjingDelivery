@@ -1,7 +1,7 @@
 (() => {
   const effects = {flightMs:890,trailCount:4,trailSpacing:.047,rippleMs:590,bounceMs:480,bannerMs:2850,sweepMs:1200};
   const book = document.querySelector("#book");
-  const counter = document.querySelector("#book-count");
+
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const layer = document.createElement("div");
   layer.className = "chronicle-effects";
@@ -9,7 +9,7 @@
   let banner;
   let bannerTimer;
   let bounce;
-  let counterBounce;
+  let notices = [];
 
   function mount() {
     if (layer.isConnected) return;
@@ -63,7 +63,7 @@
 
   Game.flyToChronicle = (origin,arrive) => {
     const first = point(origin);
-    const last = point(counter) ?? point(book);
+    const last = point(book);
     if (!first || !last || motion.matches) {
       arrive();
       return;
@@ -86,7 +86,7 @@
       }
       const progress = time * time * (3 - 2 * time);
       const start = point(origin) ?? first;
-      const end = point(counter) ?? point(book) ?? last;
+      const end = point(book) ?? last;
       particles.forEach((node,index) => {
         const offset = Math.max(0,progress - index * effects.trailSpacing);
         const {x,y} = bezier(start,end,offset);
@@ -99,7 +99,7 @@
     draw(began);
   };
 
-  Game.showChronicleArrival = (title,complete = false) => {
+  Game.showChronicleArrival = (title,complete = false,kind = "见闻") => {
     if (!motion.matches) {
       const center = point(book);
       if (center) {
@@ -118,10 +118,7 @@
       bounce = book.animate([rest,{
         offset:.37,scale:1.09,borderColor:"#D8A74D",boxShadow:"0 0 13px #E2B35A80"
       },rest],{duration:effects.bounceMs,easing:"ease-in-out"});
-      counterBounce?.cancel();
-      counterBounce = counter.animate([
-        {translate:"0 2px",scale:.88,opacity:.65},{translate:"0 -2px",scale:1.12},{translate:"0 0",scale:1,opacity:1}
-      ],{duration:effects.bounceMs,easing:"ease-out"});
+
       if (complete) {
         const sweep = document.createElement("i");
         sweep.className = "chronicle-complete-sweep";
@@ -141,7 +138,8 @@
     banner = effect("chronicle-banner");
     banner.setAttribute("role","status");
     banner.style.top = Math.max(16,book.getBoundingClientRect().bottom + 12) + "px";
-    banner.textContent = "已收录新见闻 · " + title + (complete ? "（汴京见闻录已全数收录）" : "");
+    notices = [...notices.slice(-1),"已收录新" + kind + " · " + title + (complete ? "（市井见闻已集齐）" : "")];
+    banner.textContent = notices.join("　｜　");
     if (!motion.matches) {
       banner.animate([
         {opacity:0,translate:"0 -5px"},{offset:.085,opacity:1,translate:"0 0"},
@@ -151,6 +149,7 @@
     bannerTimer = setTimeout(() => {
       remove(banner);
       banner = null;
+      notices = [];
     },effects.bannerMs);
   };
 })();

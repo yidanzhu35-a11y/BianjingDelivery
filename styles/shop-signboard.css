@@ -87,10 +87,6 @@
   line-height:1.14;
   text-align:center;
 }
-#world #actors .shop-signboard-copy,#world #actors .shop-signboard-copy *,
-#game .shop-signboard-reading,#game .shop-signboard-reading * {
-  font-family:"Kaiti SC","STKaiti",KaiTi,"Songti SC",SimSun,serif !important;
-}
 .shop-signboard .shop-signboard-copy {font-size:10.7cqw;white-space:nowrap}
 .shop-signboard-copy strong {font-size:1.9em}
 .shop-signboard-copy b {
