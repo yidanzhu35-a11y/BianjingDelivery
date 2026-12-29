@@ -56,7 +56,7 @@
     const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
     const view=Game.teaView(canvas,redraw);
     const active={water:0,tip:null,spin:0,trail:[]};
-    let pouredByButton=false,raf,held,disposed=false,lastPoint,edge,started;
+    let raf,held=null,disposed=false,lastPoint,edge,started;
     let arcStart=0,swept=0;
     const onTarget=()=>active.water>=active.range[0] && active.water<=active.range[1];
     function redraw() {
@@ -74,7 +74,8 @@
     function blur() {
       if(!held) return;
       release();
-      if(s.mode!=="auto") cancelAnimationFrame(raf);
+      cancelAnimationFrame(raf);
+      if(s.progress===1) get("#tea-instruction").textContent="这一汤好了，轻点一下收筅";
       paint();
     }
     function dispose() {
@@ -184,7 +185,14 @@
     function work(value) {
       s.progress=clamp(s.progress+value);
       if(!reduced) active.spin+=value*1.3;
-      if(s.progress>.999) return enter(s.round+1);
+      if(s.progress>.999) {
+        s.progress=1;
+        if(!held) return enter(s.round+1);
+        active.tip=null;
+        active.trail.length=0;
+        get("#tea-instruction").textContent="这一汤好了，松手收筅";
+        feedback.textContent=rounds[s.round+1].range ? "下一汤要重新按住注水。" : "收筅后，周娘子来添汤。";
+      }
       paint();
     }
     function spot(point) {
@@ -224,45 +232,45 @@
       }
       redraw();
     }
+    // A press belongs to the step where it started. In particular, don't
+    // start Zhou's next pour until the whisk has actually been lifted.
     function begin(id,p) {
-      if(held || s.mode==="auto") return;
-      if(s.mode==="scoop") return enter(1);
-      if(s.mode==="spots") return spot(p);
-      if(s.finished) {
-        if (!p) return Game.close();
-        s.ink.push([]);
-      }
+      if(held || s.mode==="auto" || disposed) return;
+      held={id,mode:s.mode,point:p};
       if(s.mode==="pour") {
         started=performance.now();
         raf=requestAnimationFrame(flow);
-      } else if(!p) {
-        return work(s.mode==="beat"?1/5:.5);
+      } else if(p && (s.mode==="circle" || s.mode==="beat" || s.finished)) {
+        if(s.finished) s.ink.push([]);
+        arcStart=s.progress;
+        swept=0;
+        move(p);
       }
-      arcStart=s.progress;
-      swept=0;
-      held=id;
-      if(p && s.mode!=="pour") move(p);
     }
     function end(id) {
-      if(held!==id) return;
-      if(s.mode==="pour") return stopPour();
+      if(held?.id!==id || disposed) return;
+      const {mode,point}=held;
+      if(mode==="pour") return stopPour();
       release();
+      if(mode==="scoop") return enter(1);
+      if(mode==="spots") return spot(point);
+      if(s.progress===1) return enter(s.round+1);
+      if(!point) {
+        if(s.finished) return Game.close();
+        return work(mode==="beat"?1/5:.5);
+      }
       redraw();
     }
     for(const el of [canvas,button]) {
       el.onpointerdown=event=>{
-        if(event.button!==0 || !event.isPrimary || held) return;
-        if(el===button) {
-          pouredByButton=s.mode==="pour";
-          if(!pouredByButton) return;
-        }
+        if(event.button!==0 || !event.isPrimary || held || s.mode==="auto") return;
         const pt=el===canvas ? view.point(event) : null;
         if(pt && Math.hypot(...pt)>428 && s.mode!=="scoop") return;
         el.setPointerCapture(event.pointerId);
         begin(event.pointerId,pt);
       };
       el.onpointerup=event=>end(event.pointerId);
-      el.onlostpointercapture=el.onpointercancel=event=>{if(held===event.pointerId) blur();};
+      el.onlostpointercapture=el.onpointercancel=event=>{if(held?.id===event.pointerId) blur();};
       el.oncontextmenu=event=>event.preventDefault();
       el.onkeydown=event=>{
         if(![" ","Enter"].includes(event.key)) return;
@@ -270,19 +278,25 @@
         if(!event.repeat) begin(event.key);
       };
       el.onkeyup=event=>end(event.key);
-      el.onblur=()=>{ if(typeof held==="string") blur(); };
+      el.onblur=()=>{ if(typeof held?.id==="string") blur(); };
     }
     canvas.onpointermove=event=>{
-      if(held===event.pointerId && s.mode!=="pour") move(view.point(event));
+      if(held?.id===event.pointerId && s.progress<1 &&
+        ["circle","beat","done"].includes(held.mode)) move(view.point(event));
     };
-    button.onclick=event=>{if(!(event.detail && pouredByButton) && s.mode!=="pour") begin("click");};
+    button.onclick=event=>{
+      if(event.detail || s.mode==="pour") return;
+      begin("click");
+      end("click");
+    };
     demo.onclick=()=>{
       s.example=true;
       feedback.textContent="一弯虹桥，一叶小舟。你也来添几笔吧。";
       redraw();
     };
     clear.onclick=()=>{s.ink=[];s.example=false;refresh();};
-    if(s.mode==="auto") enter(s.round);
+    if(s.progress===1) enter(s.round+1);
+    else if(s.mode==="auto") enter(s.round);
     else refresh();
     canvas.focus({preventScroll:true});
   };

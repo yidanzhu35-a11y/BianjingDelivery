@@ -241,7 +241,7 @@
               bubble(c,x,y,39);
               arc(c,x,y,48,null,"#734719c9",4);
             }
-          } else {
+          } else if(progress<1) {
             c.globalAlpha=active.tip ? .42 : 1;
             guide(mode,round);
             c.globalAlpha=1;

@@ -36,18 +36,17 @@
 }
 .food h2 {font-size:1.71em;line-height:1.2;letter-spacing:.085em;margin:0;color:var(--pine)}
 .food .food-direction {margin:.6em 0 .35em;font-size:.98em}
-#game dialog.food :is(.food-tools button,.exit) {
+#game dialog.food .food-tools button {
   background:#f3e7d0b0;border:1px solid #9f8055;border-radius:.22em;
   text-shadow:none;box-shadow:0 .12em .18em #46372826,inset 0 0 0 2px #fff7dc66;
   color:var(--soot);outline:none;font-size:.94em;padding:.43em .82em;line-height:1.35;
   white-space:nowrap;letter-spacing:.04em;
 }
 #game dialog.food button.exit {
-  top:.68em;right:.7em;font-size:1.3em;width:1.6em;height:1.6em;padding:0;
-  border-radius:50%;color:#715435;line-height:1;
+  top:.68em;right:.7em;font-size:1.3em;width:1.6em;height:1.6em;
 }
-#game dialog.food :is(.food-tools button,.exit)::before,#game dialog.food :is(.food-tools button,.exit)::after {content:none}
-#game dialog.food .food-tools button:is(.main,:enabled:hover),#game dialog.food .exit:hover {
+#game dialog.food .food-tools button::before,#game dialog.food .food-tools button::after {content:none}
+#game dialog.food .food-tools button:is(.main,:enabled:hover) {
   background:var(--pine);color:#fff1d4;border-color:#283c39;
 }
 #game dialog.food .food-tools button.main:hover {background:#486661}
@@ -91,6 +90,16 @@
 .fruit-grid svg {position:absolute;inset:0;width:100%;pointer-events:none;overflow:visible}
 .fruit-grid polyline {fill:none;stroke:#593815cf;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
 .fruit-grid polyline+polyline {stroke:#ffec8b;stroke-width:6}
+.fruit-grid.retry polyline {stroke:#fff2c9;stroke-width:8}
+.fruit-grid.retry polyline+polyline {stroke:#a3422d;stroke-width:5}
+.fruit-grid.retry svg {animation:fruit-return .48s ease-out forwards}
+@keyframes fruit-return {to {opacity:0}}
+#game dialog.food .fruit-grid button.rejected {background:#a3422d20}
+#game dialog.food .fruit-grid button.stranded:enabled {
+  box-shadow:inset 0 0 0 .2em var(--seal),inset 0 0 0 .32em #fff2c9;
+  background:#fff2c96b;
+}
+.fruit-game .fruit-msg.retry {color:#8c3020}
 .fruit-ready {position:absolute;inset:12%;display:grid;grid-template-columns:1fr 1fr;justify-items:center;align-content:center}
 .fruit-ready img {width:88%;filter:drop-shadow(.2em .6em .4em #4927077a);animation:fruit-dish .36s ease-out backwards}
 .fruit-ready img:nth-child(2) {animation-delay:.09s}
@@ -174,7 +183,7 @@
   .food .food-page {padding:1em 1.35em;box-shadow:none}
   .food .food-title {font-size:.87em}
   .food .food-direction {margin:.45em 0 .2em}
-  #game dialog.food button.exit {top:.35em;right:.35em;background:#f3e7d0}
+  #game dialog.food button.exit {top:.35em;right:.35em}
   .fruit-tray {width:100%}
   .fruit-game li {height:3.35em;gap:.65em}
   .fruit-game li img {width:3.5em}
@@ -188,4 +197,5 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .fruit-grid img {transition:none}
+  .fruit-grid.retry svg {opacity:0}
 }

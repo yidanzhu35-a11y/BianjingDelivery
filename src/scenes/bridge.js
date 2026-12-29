@@ -2,6 +2,20 @@
   const {talk} = Game;
   const riverChronicle = {entryId:"river",triggerTiming:"onClose"};
   const ready = () => Game.state.packing.completed;
+  Game.reportFruit = () => {
+    function collectFruit() {
+      if (!Game.state.packing.completed) return;
+      const actor = document.querySelector('[data-actor="fu"]');
+      Game.unlockChronicle("fruit",actor?.querySelector(".npc-overhead > span") ?? actor);
+    }
+    talk("fu","货郎 · 阿福","多亏你啦，{{playerName}}！对岸茶棚，确实有人等着收馒头。我只听清了一个「青」字。",{
+      onClose:collectFruit,
+      next() {
+        talk("fu","货郎 · 阿福","青衣裳？青头巾？问问那里的伙计小满准没错。",{onClose:collectFruit});
+      }
+    });
+  };
+
   Game.scenes.bridge = {
     name:"虹桥",ready,
     mountAmbient:Game.mountHongqiaoAmbient,
@@ -11,8 +25,7 @@
         if (ready()) return talk("fu","货郎 · 阿福","你问对岸茶棚那位？我只听清了一个「青」字。",{
           replies:[
             Game.choice("再听口信",Game.reportFruit),
-            Game.choice(Game.state.fruitOrder ? "接着分果子" : "换张食单",Game.fruitGame),
-            Game.choice("玩立体装筐",Game.sort)
+            Game.choice(Game.state.fruitOrder ? "接着分果子" : "换张食单",Game.fruitGame)
           ]
         });
         talk("fu","货郎 · 阿福",Game.state.fruitOrder ?

@@ -58,7 +58,7 @@
     <div class="rv-sheet" id="rv-sheet">
       <div class="rv-sheet-head">
         <h3 class="rv-sheet-title">评论与修改意见</h3>
-        <button class="rv-close" id="rv-sheet-close" type="button">×</button>
+        <button class="rv-close panel-close" id="rv-sheet-close" type="button" aria-label="关闭评论">×</button>
       </div>
       <div class="rv-ctx-line">当前位置：<b id="rv-ctx-name"></b></div>
       <div class="rv-tabs">

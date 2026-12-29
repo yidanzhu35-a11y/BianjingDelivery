@@ -49,7 +49,7 @@ const Game = {
       <div class="actions"></div>`;
     if (!options.locked) {
       const exit = document.createElement("button");
-      exit.className = "exit";
+      exit.className = "exit panel-close";
       exit.textContent = "×";
       exit.ariaLabel = "关闭";
       exit.onclick = Game.close;

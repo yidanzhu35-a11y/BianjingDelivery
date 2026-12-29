@@ -90,13 +90,17 @@
     const help = get(".fruit-help");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     let selected = [], hint = [], used, left, next, drag;
-    function showPath() {
-      const path = hint.length ? hint : selected;
+    function showPath(rejected=[],stranded=-1) {
+      const path = rejected.length ? rejected : hint.length ? hint : selected;
+      grid.classList.toggle("retry",!!rejected.length);
+      message.classList.toggle("retry",!!rejected.length);
       const points = path.map(i => [50+(i%4)*100,50+(i>>2)*100].join(",")).join(" ");
       grid.querySelectorAll("polyline").forEach(line => line.setAttribute("points", points));
       buttons.forEach((button,i) => {
         button.classList.toggle("marked",selected.includes(i));
         button.classList.toggle("suggested",hint.includes(i));
+        button.classList.toggle("rejected",rejected.includes(i));
+        button.classList.toggle("stranded",i===stranded);
         button.setAttribute("aria-pressed", selected.includes(i));
       });
     }
@@ -119,15 +123,35 @@
       reset.disabled = undo.disabled = !served.length;
       give.hidden = get(".fruit-ready").hidden = !done;
       help.hidden = done;
-      help.textContent = next ? "请阿福指点" : "撤回并指点";
       grid.hidden = done;
       message.textContent = done ? "茶摊趁热吃，船家留着慢慢吃。" :
-        !next ? "有果子落了单，撤回上一份换个配法吧。" :
         text || "一格一份。依次点选，或按住一路划过。";
       if (done) give.focus({preventScroll:true});
-      else if (!next) undo.focus({preventScroll:true});
+    }
+    function retry(path,text,stranded) {
+      selected = hint = [];
+      drag = null;
+      showPath(path,stranded);
+      message.textContent = text;
+      if (!reduce.matches) {
+        for (const i of path) buttons[i].querySelector("img").animate([
+          {transform:"translateX(0)"},{transform:"translateX(-6%)"},
+          {transform:"translateX(5%)"},{transform:"translateX(0)"}
+        ],{duration:240});
+      }
     }
     function deliver(move) {
+      // Check both orders before accepting a group. A failed attempt never
+      // consumes fruit or changes the player's undo history.
+      const after = used | move.mask;
+      const remaining = left.slice();
+      remaining[move.recipe]--;
+      if (!solve(after,remaining)) {
+        const lone = buttons.findIndex((_,i) => !(after & (1<<i)) &&
+          !paths.some(p => remaining[p.recipe] && !(after & p.mask) && (p.mask & (1<<i))));
+        const why = lone<0 ? "两家食单配不齐。" : "圈里的"+tray[lone]+"会落单。";
+        return retry(move.path,why+"果子已放回，换个连法吧。",lone);
+      }
       served.push(move);
       const row = rows[move.recipe];
       if (!reduce.matches) {
@@ -147,7 +171,7 @@
       refresh(orders[move.recipe].tip);
     }
     function choose(i) {
-      if (!next || next === true || buttons[i].disabled) return;
+      if (next === true || buttons[i].disabled) return;
       if (!hint.includes(i)) hint = [];
       if (selected.includes(i)) {
         selected = selected.slice(0,selected.indexOf(i));
@@ -164,11 +188,10 @@
       }
       if (!possible.length) {
         const full = paths.find(m => !left[m.recipe] && bits(trial) === m.mask);
-        message.textContent = selected.length && !neighbors(selected.at(-1),i) ?
+        const why = selected.length && !neighbors(selected.at(-1),i) ?
           "只能连上下左右相邻的两格，不能斜跨。" : full ?
           orders[full.recipe].dish+"够了，留些给别家吧。" : "配不成这一味，换个搭配试试。";
-        selected = hint = [];
-        drag = null;
+        return retry(trial,why);
       } else {
         selected = trial;
         message.textContent = "已选" + trial.map(n=>tray[n]).join("、") + "。可配" +
@@ -201,7 +224,7 @@
       const b = event.target.closest("button");
       if (!event.detail && b) {
         choose(Number(b.dataset.index));
-        if (b.disabled && next && next!==true) buttons.find(btn=>!btn.disabled)?.focus();
+        if (b.disabled && next!==true) buttons.find(btn=>!btn.disabled)?.focus();
       }
     };
     grid.onkeydown = event => {
@@ -218,10 +241,6 @@
     undo.onclick = () => { served.pop(); refresh("上一份已放回竹匾。"); };
     reset.onclick = () => { served.length = 0; refresh(); };
     help.onclick = () => {
-      if (!next) {
-        served.pop();
-        refresh();
-      }
       selected = [];
       hint = next.path;
       showPath();
