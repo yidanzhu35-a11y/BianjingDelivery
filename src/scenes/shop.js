@@ -26,7 +26,8 @@
     },
     actors:[
       {name:"食店掌柜",sprite:"cook",x:51,y:81.5,action:order,active:() => !Game.scenes.shop.ready()},
-      {name:"看招牌",x:25,y:39,action:Game.openShopSignboard,attachBehavior:Game.attachShopSignboard}
+      {name:"看招牌",x:25,y:39,action:Game.openShopSignboard,attachBehavior:Game.attachShopSignboard},
+      {name:"查看蒸笼",x:58,y:54,action:Game.openShopSteamer,attachBehavior:Game.attachShopSteamer}
     ]
   };
 })();

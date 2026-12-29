@@ -1,0 +1,238 @@
+/* 热点在掌柜右侧的一笼，坐标随食店原画缩放。 */
+#world #actors .shop-steamer {
+  all:unset;
+  position:absolute;
+  left:54.8%;
+  top:47%;
+  width:6.1%;
+  height:8%;
+  cursor:pointer;
+  pointer-events:auto;
+  border-radius:50%;
+  background:radial-gradient(ellipse,#ffdf8a38,transparent 73%);
+}
+#world #actors .shop-steamer::before {
+  content:"";
+  position:absolute;
+  left:52%;
+  top:12%;
+  width:.6cqw;
+  height:.6cqw;
+  background:#fffadc;
+  border:1px solid #ad7333;
+  box-shadow:0 0 .45cqw .22cqw #ffdc79;
+  transform:rotate(45deg);
+  animation:shop-signboard-glow 2.8s ease-in-out infinite;
+  --signboard-glow:1;
+}
+#world #actors .shop-steamer::after {content:none}
+#world #actors .shop-steamer:is(:hover,:focus-visible) {
+  box-shadow:0 0 .9cqw .22cqw #f8ce71,inset 0 0 1cqw #ffe7a9;
+}
+.shop-steamer > span {
+  position:absolute;
+  bottom:115%;
+  left:58%;
+  transform:translateX(-50%);
+  padding:.14em .64em;
+  white-space:nowrap;
+  color:#563821;
+  border:1px solid #936b3b;
+  background:#fff0cb;
+  box-shadow:var(--soft-shadow);
+  border-radius:.25em;
+  pointer-events:none;
+  visibility:hidden;
+}
+.shop-steamer:is(:hover,:focus-visible) > span {visibility:visible}
+
+/* 标题和操作栏留在纸面上，只有中间的内容滚动。 */
+#game dialog.shop-paper[open] {
+  display:flex;
+  flex-direction:column;
+  width:min(94vw,42em);
+  max-width:96vw;
+  max-height:94dvh;
+  padding:1em 1.6em;
+  overflow:hidden;
+  background-color:#f2ebd9;
+  border:4px double #73563b;
+  font-size:clamp(15px,1.35cqw,21px);
+  line-height:1.6;
+}
+.shop-paper h2 {font-size:1.48em;margin:0 1em .48em}
+.shop-paper h3 {font-size:1.22em}
+.shop-paper > .content {
+  display:block;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#b59d78 transparent;
+  padding:.28em .6em;
+}
+.shop-paper .actions {margin-top:.8em;gap:1.3em}
+#game .shop-paper .actions button {font-size:1em;padding:.3em 1.35em}
+#game .shop-paper .panel-close {
+  width:1.46em;
+  height:1.46em;
+  top:.44em;
+  right:.44em;
+  font-size:1.4em;
+}
+.shop-paper .shop-signboard-reading {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.5em;
+  align-items:center;
+}
+.shop-paper .shop-signboard-copy {
+  width:100%;
+  font-size:1em;
+  padding:.55em 1.5em;
+}
+.shop-paper .shop-signboard-copy strong {font-size:1.5em;letter-spacing:.16em}
+.shop-paper .shop-signboard-note {margin:0;border:0;padding:0;line-height:1.95}
+.shop-menu {border-top:1px solid #b59a70;margin-top:1em;padding-top:.55em}
+.shop-menu-list {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:.62em;
+  margin:.65em 0;
+}
+#game dialog .shop-menu button::before,#game dialog .shop-menu button::after,
+#game dialog .mantou-picture::before,#game dialog .mantou-picture::after {content:none}
+#game dialog .shop-menu-list button[data-dish] {
+  padding:.45em .2em;
+  border:1px solid #966740;
+  border-radius:.22em;
+  color:#452810;
+  background:
+    repeating-linear-gradient(2deg,#7d41150e 0 1px,transparent 2px 5px),
+    linear-gradient(107deg,#d4af79,#efdaa9 43%,#d9b37c);
+  box-shadow:inset 0 0 0 2px #efd4a0,inset 0 0 0 3px #91602f80,0 2px 2px #5e351434;
+  font-size:1em;
+  outline-offset:1px;
+}
+.shop-menu-list small {display:block;font-size:.82em;letter-spacing:.08em}
+#game dialog .shop-menu-list button[data-dish][aria-pressed=true] {
+  background:linear-gradient(110deg,#773426,#a14b38);
+  color:#fff1d2;
+  text-shadow:none;
+  outline:none;
+}
+#game dialog .shop-menu button:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
+#game dialog .shop-menu .night-dish {
+  padding:.26em .45em;
+  font-size:.92em;
+  border:0;
+  background:none;
+  color:#745944;
+  box-shadow:none;
+  outline-offset:1px;
+}
+#game dialog .shop-menu .night-dish:hover {color:var(--red)}
+#dish-story {
+  display:flex;
+  align-items:flex-start;
+  gap:1em;
+  padding:1em 0 .4em;
+  margin-top:.6em;
+  border-top:1px solid #b59a70;
+  text-align:left;
+}
+#dish-story strong {color:var(--red);display:block;margin-bottom:.35em}
+#dish-story details {margin-top:.46em;font-size:.91em;color:#694e33}
+#dish-story summary {cursor:pointer;width:fit-content;font-weight:bold}
+.dish-picture {
+  flex:0 0 30%;
+  display:grid;
+  place-items:center;
+  min-height:6.8em;
+  aspect-ratio:4/3;
+  background:linear-gradient(140deg,#fff3d768,#bf99533b),var(--paper) center/cover;
+  border:3px double #a78151;
+  box-shadow:inset 0 0 1em #83522438;
+}
+.dish-picture img {width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+.dish-picture b {
+  writing-mode:vertical-rl;
+  letter-spacing:.15em;
+  font-size:1.1em;
+  padding:.4em .12em .25em;
+  border:3px double #a3422d;
+  border-radius:.2em;
+  color:#a3422d;
+  transform:rotate(-4deg);
+}
+
+#game dialog.shop-tasting[open] {width:min(94vw,32em)}
+#game dialog.shop-tasting .mantou-picture {
+  display:block;
+  position:relative;
+  width:min(100%,65dvh);
+  aspect-ratio:4/3;
+  margin:0 auto;
+  padding:0;
+  overflow:hidden;
+  touch-action:pan-y;
+  border:1px solid #b9a076;
+  box-shadow:var(--soft-shadow);
+  background:var(--paper);
+  cursor:grab;
+}
+.mantou-picture > * {position:absolute;pointer-events:none}
+.mantou-picture img {inset:0;width:100%;height:100%}
+.mantou-filling {opacity:0;transition:opacity .38s ease}
+.mantou-picture.is-broken .mantou-filling {opacity:1;animation:mantou-break .45s ease-out}
+#game .shop-tasting button.mantou-picture.is-broken {cursor:default}
+@keyframes mantou-break {
+  30% {transform:scale(1.03) rotate(-.6deg)}
+  62% {transform:scale(1.012) rotate(.35deg)}
+}
+.mantou-picture i {
+  bottom:54%;
+  left:32%;
+  width:8%;
+  height:34%;
+  border-left:.64em solid #fffffff2;
+  filter:blur(.35em);
+  border-radius:50%;
+  animation:mantou-steam 3.6s infinite ease-out;
+}
+.mantou-picture i:nth-of-type(2) {left:49%;bottom:48%;animation-delay:-2.2s}
+.mantou-picture i:nth-of-type(3) {left:64%;animation-delay:-1s}
+@keyframes mantou-steam {
+  0% {opacity:0;transform:translateY(30%) scale(.6)}
+  32% {opacity:.85}
+  70% {transform:translate(-43%,-30%) rotate(12deg)}
+  100% {opacity:0;transform:translate(30%,-60%) scale(1.2)}
+}
+.mantou-tip {margin-top:.58em;color:var(--red)}
+.shop-tasting .mantou-line {margin-top:.45em;padding-top:.5em;border-top:1px solid #b59a70}
+.shop-food-card article {padding:0;border:none;font-size:max(15px,.93em);min-height:0}
+.shop-food-card article h3 {text-align:center}
+.shop-food-card article img {height:clamp(165px,27dvh,320px);margin:.6em auto}
+.shop-food-card .chronicle-history {text-indent:2em}
+.shop-food-card .chronicle-meta b {display:inline}
+.shop-food-card .chronicle-meta {margin-top:.65em}
+.shop-food-card .chronicle-meta > small + small {margin-top:.3em}
+@media (prefers-reduced-motion:no-preference) {
+  .shop-paper > .content {scroll-behavior:smooth}
+}
+@media (max-width:580px) {
+  #game dialog.shop-paper[open] {padding:.8em .5em}
+  .shop-paper h2 {font-size:1.24em;margin:.16em 1.7em .5em}
+  .shop-paper .shop-signboard-reading {grid-template-columns:1fr;gap:.6em}
+  .shop-paper .shop-signboard-note {line-height:1.55}
+  .shop-menu-list {grid-template-columns:repeat(2,1fr)}
+  .dish-picture {flex-basis:25%;aspect-ratio:auto}
+  .dish-picture:has(img) {min-height:0;aspect-ratio:4/3}
+  .shop-menu {margin-top:.65em}
+}
+@media (max-height:500px) {
+  #game dialog.shop-paper[open] {padding:.4em .7em}
+  .shop-paper h2 {font-size:1.2em;margin:0 1.7em .24em}
+  .shop-paper .actions {margin-top:.35em}
+  #game dialog.shop-tasting .mantou-picture {width:min(100%,49dvh)}
+}
