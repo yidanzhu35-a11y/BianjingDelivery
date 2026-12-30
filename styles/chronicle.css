@@ -103,8 +103,6 @@
   outline:1px solid #b59d78;
   outline-offset:3px;
 }
-.chronicle article[data-page="jobs"] img {height:9cqw}
-.chronicle article[data-page="fruit"] img {height:7.5cqw}
 .chronicle article[data-page="fruit"] p.chronicle-history {line-height:1.58}
 
 /* Keep the title and chapter tabs on the paper while either page scrolls. */
@@ -237,4 +235,14 @@
   box-shadow:0 2px 9px #3c2c2538;
   font-size:clamp(14px,1.24vw,20px);
   text-align:center;
+}
+
+/* 市井见闻与宋式点茶：横图按栏宽，竖图按可视高度等比居中。 */
+.field-book .book article > img[src^="assets/cards/"],
+.field-book .book article[data-page="song_diancha"] .book-recipe-image img {
+  display:block;width:auto;height:auto;max-width:100%;max-height:min(50dvh,410px);
+  margin-inline:auto;object-fit:contain;
+}
+.field-book .book article > img[src^="assets/cards/"] {
+  margin-block:.7em;border:3px double #a6865f;box-sizing:border-box;
 }
