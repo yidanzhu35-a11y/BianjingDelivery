@@ -25,6 +25,24 @@
       filter:drop-shadow(0 8px 12px #16090066)}
     dialog::backdrop{background:#201609a8}
     .map-frame{display:block;position:relative;width:100%;container-type:inline-size}
+    /* Separate paper backing and curled rim. Keep the painting and hit areas intact. */
+    .map-frame{isolation:isolate;--rim:clamp(3px,1.15cqw,12px)}
+    .map-frame::before,.map-frame::after{content:"";position:absolute;pointer-events:none}
+    .map-frame::before{inset:calc(-1 * var(--rim));z-index:-1;
+      background:
+        radial-gradient(ellipse at 2% 3%,#74431c99,transparent 15%),
+        radial-gradient(ellipse at 95% 98%,#75411d99,transparent 19%),
+        url("assets/ui/paper.webp") center/cover,#caa46f;
+      background-blend-mode:multiply,multiply,soft-light,normal;
+      box-shadow:inset 0 0 0 1px #71431f,inset 0 0 var(--rim) #653512bd;
+      clip-path:polygon(0 1%,3% .3%,11% .7%,18% .2%,32% .8%,47% .3%,61% .6%,78% 0,94% .6%,99.7% .1%,100% 8%,99.7% 33%,100% 58%,99.6% 80%,100% 99%,96% 100%,78% 99.4%,62% 99.8%,42% 99.2%,23% 100%,9% 99.4%,.4% 100%,0 94%,.3% 67%,0 49%,.4% 19%)}
+    .map-frame::after{inset:0;box-shadow:inset 0 0 var(--rim) #512e147a;
+      background:
+        linear-gradient(147deg,#ba8953 0%,#f2d8a5 42%,#926331 48%,#48240f70 50%,transparent 66%) left top/5% 6% no-repeat,
+        linear-gradient(326deg,#ae7744,#f3d8a6 41%,#84542b 48%,#391f1066 50%,transparent 67%) right bottom/6% 8% no-repeat,
+        linear-gradient(to right,#ffe7b980,transparent 1.1%,transparent 98.6%,#ffdfaa77),
+        linear-gradient(#ffe2ab70,transparent 2%,transparent 97%,#ffdea064)}
+    .positions{z-index:1}
     .painting{display:block;width:100%;height:auto;aspect-ratio:2048/919}
     .positions{position:absolute;inset:0;pointer-events:none}
     .map-pin{position:absolute;left:var(--x);
