@@ -249,7 +249,7 @@ body:has(#box3d:not([hidden])) .rv-bar {top:1.1cqw!important;bottom:auto!importa
   color:var(--silk);
   border-radius:.45em;
 }
-#actors .npc.important span::before {content:"••• ";color:inherit}
+#actors .npc.important span::before {content:"··· ";color:inherit}
 #game dialog.speech .bubble {
   color:var(--soot);
   background:var(--silk) var(--paper) center/cover;

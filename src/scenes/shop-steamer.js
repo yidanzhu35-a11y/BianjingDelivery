@@ -28,12 +28,12 @@
     const {card,title,id} = dish;
     function collect() {
       Game.close();
-      if (Game.collectFood(id)) Game.toast("已收录新食谱 · " + title);
+      Game.collectFood(id);
     }
     Game.panel("汴京食谱",`
       <article tabindex="0" aria-labelledby="chronicle-entry-title">
         <h3 id="chronicle-entry-title">${title}</h3>
-        <img src="${card.image}" decoding="async" alt="${card.alt}">
+        <button type="button" class="knowledge-image" aria-haspopup="dialog"><img src="${card.image}" decoding="async" alt="${card.alt}"></button>
         <p class="chronicle-history">${card.body}</p>
         <div class="chronicle-meta">
           <small class="chronicle-reference"><b>史料参照：</b>${card.source}</small>
@@ -41,6 +41,7 @@
         </div>
       </article>`,[Game.choice(Game.unlockedFoods.has(id) ? "合上" : "收入汴京食谱",collect,true)],
       {style:"shop-paper chronicle shop-food-card"});
+    Game.attachKnowledgeImage(dialog.querySelector(".knowledge-image"));
   }
 
   Game.openShopSteamer = () => {
@@ -80,6 +81,7 @@
 
     function split() {
       if (lineIndex >= 0) return;
+      Game.collectFood(dish.id);
       picture.classList.add("is-broken");
       picture.setAttribute("aria-label","掰开后露出羊肉馅的小馒头");
       picture.setAttribute("aria-disabled","true");

@@ -14,7 +14,7 @@ body.rv-commenting #game { user-select: text; }
   position: absolute;
   z-index: 100;
   pointer-events: none;
-  font-family: "STKaiti","Kaiti SC","KaiTi","Songti SC","SimSun",serif;
+  font-family:var(--game-font);
   color: #452d1e;
   /* 隔离游戏 dialog 的 text-align:center / line-height 继承 */
   text-align: left;

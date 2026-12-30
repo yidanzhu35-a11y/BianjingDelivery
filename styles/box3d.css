@@ -5,7 +5,7 @@
   z-index: 90;
   background: #f3eee3;
   overflow: hidden;
-  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-family:var(--game-font);
 }
 #box3d[hidden] { display: none; }
 #box3d-canvas {

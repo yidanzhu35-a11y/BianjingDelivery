@@ -179,6 +179,7 @@
         s.poor=s.accurate<2;
         s.mode="done";
         s.finished=true;
+        Game.collectFood("song_diancha");
       } else s.mode=rounds[s.round].action;
       refresh(s.finished?null:good?"水量正好，趁热运筅。":"水量稍偏，下一汤看准金段。");
     }

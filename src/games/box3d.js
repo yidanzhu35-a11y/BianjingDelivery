@@ -21,6 +21,7 @@
   ];
 
   let viewer = null;
+  const fragmentFont = size => `700 ${size}px ${getComputedStyle(document.querySelector("#box3d")).fontFamily}`;
 
   function paperTexture(text) {
     const c = document.createElement("canvas");
@@ -43,7 +44,7 @@
       x.fill();
     }
     x.fillStyle = "#3a2410";
-    x.font = `bold ${text.length > 2 ? 58 : 78}px "KaiTi","STKaiti","SimSun",serif`;
+    x.font = fragmentFont(text.length > 2 ? 58 : 78);
     x.textAlign = "center"; x.textBaseline = "middle";
     x.fillText(text, 128, 84);
     const tex = new THREE.CanvasTexture(c);
@@ -438,7 +439,9 @@
       syncButtons();
       const loading = overlay.querySelector(".box3d-loading");
       loading.style.display = "flex";
-      loadModelBuffer().then(buffer => {
+      Game.syncTextFonts?.();
+      const fontReady = document.fonts.load(fragmentFont(58),"二枚，勿姜").catch(() => {});
+      Promise.all([loadModelBuffer(),fontReady]).then(([buffer]) => {
         if (state.disposed) return;
         new GLTFLoader().parse(buffer, "", gltf => {
           if (state.disposed) return;

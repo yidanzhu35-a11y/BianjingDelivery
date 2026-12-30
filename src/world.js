@@ -15,12 +15,9 @@
   const WALK_ANIM_SPEED = 1 / 25;
   const SPRITE_DEFAULT_FACING = "right";
 
-  const fonts = document.createElement("link");
-  fonts.rel = "stylesheet";
-  fonts.href = "src/game.css";
   const mapScript = document.createElement("script");
   mapScript.src = "src/map.js";
-  document.head.append(fonts, mapScript);
+  document.head.append(mapScript);
 
   const { scenes, route, choice, panel, close, image } = Game;
   const $ = selector => document.querySelector(selector);
@@ -149,6 +146,7 @@
       $("#routes").append(button);
     }
     scene.enter?.();
+    Game.visitScrollHuntScene?.();
     Game.refresh();
     position();
   }

@@ -34,6 +34,7 @@ const Game = {
     dialog.close();
     Game.refresh();
     onClose?.();
+    Game.maybeShowScrollHuntPrompt?.();
   },
   panel(title, html, choices = [], options = {}) {
     const dialog = document.querySelector("dialog");
@@ -63,6 +64,7 @@ const Game = {
       dialog.querySelector(".actions").append(button);
     }
     if (!dialog.open) dialog.showModal();
+    Game.noteScrollHuntPanel?.(options.style);
     dialog.scrollTop = 0;
     dialog.querySelector("button")?.focus({preventScroll:true});
   },

@@ -1,5 +1,4 @@
-#book-count {display:inline-block;font-variant-numeric:tabular-nums}
-#book-count[data-chronicle-complete] {color:#a05d28}
+/* The HUD seal belongs to the whole book. Counts are printed on each tab. */
 #book .chronicle-complete-sweep {
   position:absolute;
   inset:1px;
@@ -29,10 +28,6 @@
   color:#973e2b;
   font-size:.82em;
   line-height:1.27;
-}
-#game dialog .chronicle-history,#game dialog .chronicle-history *,
-#game dialog .chronicle-meta,#game dialog .chronicle-meta * {
-  font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif !important;
 }
 .chronicle[open] {
   display:flex;
@@ -112,6 +107,89 @@
 .chronicle article[data-page="fruit"] img {height:7.5cqw}
 .chronicle article[data-page="fruit"] p.chronicle-history {line-height:1.58}
 
+/* Keep the title and chapter tabs on the paper while either page scrolls. */
+#game dialog.field-book {
+  width:min(92vw,96cqw,820px);
+  height:min(89dvh,720px);
+  max-height:94dvh;
+  padding:clamp(14px,2vw,24px);
+  background-color:#f2ebd9;
+  border:4px double #866b4d;
+  font-size:clamp(15px,1.4vw,19px);
+}
+.field-book #heading {flex:none;font-size:1.55em;color:var(--red);margin:0 2rem}
+#game .field-book .panel-close {width:clamp(30px,3vw,42px);height:clamp(30px,3vw,42px);font-size:clamp(22px,2.3vw,32px)}
+.field-book > .content {
+  display:flex;flex:1;min-width:0;min-height:0;overflow:hidden;box-sizing:border-box;
+}
+.field-book > .book-tabs {
+  display:flex;flex:none;flex-flow:row nowrap;justify-content:center;align-items:center;
+  gap:12px;margin:10px 0 16px;padding:0 .35em 12px;border-bottom:1px solid #b69c73;
+}
+#game .field-book .book-tabs button {
+  flex:none;font-size:.96em;white-space:nowrap;padding:.3em .85em;
+}
+.field-book .book-tabs small {font-size:.83em}
+#game .field-book .book-tabs [aria-selected="true"] {
+  border-color:#95533b;color:#843e2c;box-shadow:inset 0 -3px #9c4935;
+  font-weight:700;
+}
+.book-tab-dot {
+  position:absolute;top:.15em;right:.24em;width:.47em;aspect-ratio:1;
+  border-radius:50%;background:#ab3b28;box-shadow:0 0 0 1px #fbeac9;
+}
+.field-book .book {
+  flex:1;display:grid;grid-template-columns:clamp(170px,25%,190px) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);gap:20px;min-width:0;min-height:0;
+  overflow:hidden;box-sizing:border-box;text-align:left;
+}
+.field-book .book > :is(aside,article) {
+  min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;
+  overscroll-behavior:contain;scrollbar-width:thin;
+}
+.field-book .book > aside {grid-template-columns:minmax(0,1fr);gap:.5em;padding:5px 7px}
+#game .field-book aside button {
+  display:flex;align-items:center;text-align:left;gap:.3em;
+  font-size:.94em;line-height:1.45;padding:.38em .45em;
+}
+.field-book aside .chronicle-stamp {margin-left:auto;flex:none;font-size:.75em}
+.book-diamond {color:#87623c;font-size:.76em}
+.field-book .book > article {
+  padding:0 6px .6em 16px;font-size:clamp(17px,2.25vw,19px);line-height:1.8;
+  overflow-wrap:anywhere;user-select:text;
+}
+.book-page-heading {display:flex;align-items:center;justify-content:space-between;gap:1em}
+.book-page-heading h3 {font-size:1.35em}
+.book-page-heading .chronicle-stamp {white-space:nowrap}
+.field-book .book-lead {margin:.65em 0 .9em;color:#884c32;font-size:1.09em;font-weight:600;line-height:1.55}
+.field-book .book-place {margin:.15em 0 0}
+.field-book h4 {color:var(--red);margin:.8em 0 .4em;font-size:1em}
+#game .field-book .book-recipe-image {
+  display:block;width:fit-content;max-width:100%;margin:.7em auto;
+  border:3px double #a6865f;background:#eee2c9;
+}
+.field-book .book-recipe-image img {width:auto;height:auto;max-width:100%;max-height:min(36vh,310px);margin:0}
+.book-ink-seal {
+  width:3em;margin:.8em auto;padding:.25em;border:4px double currentColor;color:#99503d;
+  text-align:center;line-height:1.22;letter-spacing:.12em;font-size:1.4em;transform:rotate(-4deg);
+}
+.field-book details summary {cursor:pointer;color:#804a33;font-weight:600}
+.field-book details[open] summary {margin-bottom:.55em}
+.field-book .book-painting {display:block;margin:1em auto;width:100%}
+.field-book .book-painting img {width:100%;height:auto;margin:0}
+.field-book .book-open-hunt {margin:.8em .25em}
+.field-book .actions {flex:none}
+@media (max-width:600px) {
+  #game dialog.field-book {padding:12px;width:min(97vw,98cqw)}
+  .field-book > .book-tabs {gap:8px;margin:8px 0 10px;padding-bottom:8px}
+  #game .field-book .book-tabs button {font-size:clamp(11px,3.2vw,15px);padding:.35em .3em}
+  .field-book .book {grid-template-columns:clamp(82px,28%,150px) minmax(0,1fr);gap:8px}
+  #game .field-book aside button {font-size:.88em;padding:.36em .18em}
+  .field-book .book > article {padding:0 2px .6em 8px;font-size:15px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .field-book .book > :is(aside,article) {scroll-behavior:smooth}
+}
 .chronicle-effects {
   position:fixed;
   inset:0;

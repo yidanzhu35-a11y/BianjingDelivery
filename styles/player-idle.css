@@ -96,7 +96,6 @@
   box-shadow:0 .13em .35em #57402726;
   background:#f8edcfec;
   color:#60472e;
-  font-family:var(--dialogue-font) !important;
   font-size:clamp(.6rem,1.04cqw,.98rem);
   line-height:1.46;
   text-align:center;

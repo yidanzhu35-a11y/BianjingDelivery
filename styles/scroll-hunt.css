@@ -1,0 +1,344 @@
+/* 画中寻味入口，与任务栏同一侧，独立于人物和路线。 */
+.mission-stack {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:clamp(4px,.55cqw,8px);
+  min-width:0;
+}
+#game #world button#scroll-hunt-entry {
+  display:flex;
+  align-items:center;
+  gap:.45em;
+  padding:.35em .7em;
+  border:1px solid #9e4939;
+  border-radius:.16em;
+  background:#f3e7d0 var(--paper) center/cover;
+  box-shadow:0 2px 5px #412c1b35,inset 0 0 0 2px #f9edda;
+  color:#963b2d;
+  font-size:clamp(10px,1.22cqw,18px);
+  font-weight:700;
+  line-height:1.25;
+  pointer-events:auto;
+  touch-action:manipulation;
+}
+#game #world button#scroll-hunt-entry::before,
+#game #world button#scroll-hunt-entry::after,
+#game #world button#scroll-hunt-tip::before,
+#game #world button#scroll-hunt-tip::after {content:none}
+#game #world button#scroll-hunt-entry:is(:hover,:focus-visible) {
+  color:#fff2d8;
+  background:#99452f;
+  border-color:#793120;
+}
+.hunt-entry-dot {
+  width:.48em;
+  height:.48em;
+  border-radius:50%;
+  background:#a3422d;
+  box-shadow:0 0 0 .15em #a3422d24;
+  animation:hunt-entry-pulse 2s ease-in-out infinite;
+}
+@keyframes hunt-entry-pulse {
+  50% {opacity:.55;box-shadow:0 0 0 .35em #a3422d12}
+}
+.hunt-entry-mark {
+  padding:.08em .24em;
+  border:1px solid currentColor;
+  border-radius:.12em;
+  font-size:.72em;
+  font-weight:600;
+  white-space:nowrap;
+}
+#game #world button#scroll-hunt-tip {
+  position:absolute;
+  top:calc(100% + .45cqw);
+  left:0;
+  z-index:2;
+  width:min(32cqw,420px);
+  padding:.55em .75em;
+  border:1px solid #b38c55;
+  border-radius:.28em;
+  background:linear-gradient(100deg,#faefcf,#f3e3be);
+  box-shadow:0 3px 9px #38231145;
+  color:#65452e;
+  font-size:clamp(10px,1.13cqw,16px);
+  line-height:1.55;
+  text-align:left;
+  pointer-events:auto;
+  touch-action:manipulation;
+  animation:hunt-tip-appear .25s ease-out;
+}
+@keyframes hunt-tip-appear {from{opacity:0;transform:translateY(-5px)}}
+
+/* 原画弹窗与现有宣纸面板共用底色、关闭键和卷轴按钮。 */
+#game dialog.scroll-hunt[open] {
+  width:min(94vw,1070px);
+  max-height:94dvh;
+  padding:.7em 1.15em .85em;
+  font-size:clamp(13px,1.13cqw,17px);
+  text-align:left;
+}
+.scroll-hunt > h2 {text-align:center}
+.scroll-hunt > .content {padding:.2em .55em .35em}
+.scroll-hunt .actions {flex-shrink:0}
+.scroll-hunt button {touch-action:manipulation}
+.hunt-progress {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:.25em 1em;
+  margin-bottom:.55em;
+  color:#756145;
+  font-size:.91em;
+}
+.hunt-progress b {color:#9f3c2b;font-weight:700}
+.hunt-tabs {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.5em;
+}
+#game dialog.scroll-hunt .hunt-level-tab {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.4em;
+  padding:.45em .65em;
+  border:1px solid #b59b72;
+  border-radius:.22em;
+  background:linear-gradient(105deg,#f9eed8,#ead8b3);
+  box-shadow:inset 0 0 0 2px #fff4df;
+  font-size:.94em;
+  color:#55412d;
+  text-shadow:none;
+  text-align:left;
+}
+.hunt-level-tab small {color:#8b6b4b;font-size:.75em;white-space:nowrap}
+#game dialog.scroll-hunt .hunt-level-tab[aria-pressed=true] {
+  outline:none;
+  border-color:#90432c;
+  background:linear-gradient(105deg,#a24735,#8c3a2b);
+  color:#fff2dc;
+}
+.hunt-level-tab[aria-pressed=true] small {color:#fff0cf}
+#game dialog.scroll-hunt .hunt-level-tab:disabled {opacity:.55}
+#game dialog.scroll-hunt .hunt-level-tab::before,
+#game dialog.scroll-hunt .hunt-level-tab::after,
+#game dialog.scroll-hunt .hunt-tools button::before,
+#game dialog.scroll-hunt .hunt-tools button::after {content:none}
+.hunt-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.1em;
+  margin:.7em 0 .55em;
+}
+.hunt-heading > div:first-child {min-width:0;flex:1}
+.hunt-heading h3 {font-size:1.28em;color:#933d2d;margin-bottom:.2em}
+.hunt-heading p {line-height:1.5}
+.hunt-stamp {
+  flex:none;
+  display:grid;
+  align-content:center;
+  width:3.8em;
+  height:3.8em;
+  padding:.2em .45em;
+  border:3px double #a3422d;
+  border-radius:.16em;
+  color:#a3422d;
+  background:#f5e6ce9c;
+  box-shadow:inset 0 0 0 1px #a3422d30;
+  font-size:.96em;
+  font-weight:700;
+  text-align:center;
+  line-height:1.25;
+  letter-spacing:.12em;
+  transform:rotate(-6deg);
+}
+.hunt-stamp-new {animation:hunt-stamp-press .68s cubic-bezier(.2,.8,.3,1) both}
+@keyframes hunt-stamp-press {
+  0% {transform:scale(1.8) rotate(10deg);opacity:0}
+  57% {transform:scale(.94) rotate(-8deg);opacity:1}
+  80% {transform:scale(1.05) rotate(-5deg)}
+  100% {transform:scale(1) rotate(-6deg)}
+}
+.hunt-tools {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.45em;
+  margin:.1em 0 .65em;
+}
+#game dialog.scroll-hunt .hunt-tools button {
+  font-size:.9em;
+  padding:.27em .64em;
+  border-radius:.2em;
+  border:1px solid #ae956c;
+  background:#f6ead3;
+  color:#60452d;
+  box-shadow:inset 0 0 0 1px #fff5df;
+  text-shadow:none;
+  white-space:nowrap;
+}
+#game dialog.scroll-hunt .hunt-tools button:enabled:hover {background:#f0deb5}
+#game dialog.scroll-hunt .hunt-tools button:disabled {opacity:.46}
+#game dialog.scroll-hunt .hunt-tools [data-hunt-action=hint] {margin-left:auto}
+#game dialog.scroll-hunt .hunt-tools [data-hunt-action=hint]:enabled {
+  border-color:#9e6537;
+  background:#f5d79a;
+  color:#864925;
+  box-shadow:0 0 .45em #e6b65960,inset 0 0 0 1px #fff1bb;
+  font-weight:700;
+}
+.hunt-scale {
+  min-width:3.1em;
+  text-align:center;
+  color:#7e6645;
+  font-variant-numeric:tabular-nums;
+}
+.hunt-viewport {
+  position:relative;
+  display:block;
+  width:100%;
+  height:clamp(170px,46dvh,550px);
+  border:1px solid #9f8057;
+  outline:3px double #e2cca6;
+  background:radial-gradient(ellipse,#8e785c,#6e5b43);
+  box-shadow:inset 0 0 1em #402d1c75;
+  text-align:left;
+  line-height:0;
+  overflow:hidden;
+  touch-action:none;
+  user-select:none;
+  cursor:grab;
+}
+.hunt-viewport.hunt-dragging {cursor:grabbing}
+.hunt-viewport:focus-visible {outline:2px solid #9e4230;outline-offset:3px}
+.hunt-plane {
+  display:inline-block;
+  position:relative;
+  vertical-align:top;
+  transform-origin:0 0;
+  transform:translate(0,0) scale(1);
+  line-height:0;
+  --hunt-zoom:1;
+}
+.hunt-plane.hunt-moving {transition:transform .32s ease-out}
+.hunt-plane img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+}
+.hunt-target {
+  display:block;
+  position:absolute;
+  pointer-events:none;
+  opacity:0;
+  box-sizing:border-box;
+  border-radius:calc(4px / var(--hunt-zoom));
+}
+.hunt-plane[data-found] .hunt-target {
+  opacity:1;
+  border:calc(2.5px / var(--hunt-zoom)) solid #ffe29d;
+  box-shadow:0 0 calc(10px / var(--hunt-zoom)) #ffcf68,
+    inset 0 0 calc(8px / var(--hunt-zoom)) #ffde7c80;
+  background:#f9c95a0d;
+}
+.hunt-plane[data-hint]:not([data-found]) .hunt-target[data-primary] {
+  opacity:1;
+  outline:calc(2.5px / var(--hunt-zoom)) dashed #ffe6a3;
+  outline-offset:calc(5px / var(--hunt-zoom));
+  border-radius:30%;
+  filter:drop-shadow(0 0 3px #e8b451);
+  animation:hunt-hint-glow 1.6s ease-in-out infinite;
+}
+@keyframes hunt-hint-glow {50%{opacity:.5}}
+.hunt-miss-ripple {
+  position:absolute;
+  width:calc(45px / var(--hunt-zoom));
+  aspect-ratio:1;
+  border:calc(2px / var(--hunt-zoom)) solid #53432fbf;
+  border-radius:50%;
+  pointer-events:none;
+  animation:hunt-miss .6s ease-out forwards;
+}
+@keyframes hunt-miss {
+  0% {transform:translate(-50%,-50%) scale(.2);opacity:1}
+  100% {transform:translate(-50%,-50%) scale(1.3);opacity:0}
+}
+.hunt-cursor {
+  position:absolute;
+  width:16px;height:16px;
+  border:2px solid #fff0bd;
+  border-radius:50%;
+  box-shadow:0 0 0 1px #573a1f;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.hunt-feedback-row {
+  display:flex;
+  align-items:center;
+  gap:.75em;
+  min-height:1.6em;
+  margin:.15em 0 .45em;
+}
+.hunt-feedback {
+  flex:1;
+  color:#73593e;
+  font-size:.87em;
+  line-height:1.4;
+}
+#game dialog.scroll-hunt button.hunt-read {
+  flex:none;
+  padding:.15em .35em;
+  font-size:.86em;
+  color:#963b2d;
+  border:0;
+  background:none;
+  box-shadow:none;
+  text-shadow:none;
+}
+#game dialog.scroll-hunt button.hunt-read::before,
+#game dialog.scroll-hunt button.hunt-read::after {content:none}
+#game dialog.scroll-hunt button.hunt-read:hover {text-decoration:underline}
+.hunt-discovery {
+  min-height:0;
+  padding:.85em .9em;
+  border:1px solid #c2a276;
+  border-left:3px double #a3422d;
+  background:linear-gradient(110deg,#fffae7a8,#ead6b533);
+  font-size:1em;
+  line-height:1.75;
+  text-align:left;
+  transform-origin:top;
+  margin-top:.8em;
+}
+.hunt-discovery h3 {font-size:1.15em;margin-bottom:.35em}
+.hunt-discovery .chronicle-meta {margin-top:.65em}
+.hunt-discovery .chronicle-meta small {display:block;font-size:.83em;margin:0}
+.hunt-discovery-new {animation:hunt-discovery-appear .55s ease-out both}
+@keyframes hunt-discovery-appear {
+  from {opacity:0;transform:translateY(-8px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@media (max-width:580px) {
+  #game dialog.scroll-hunt[open] {padding:.65em .45em}
+  .scroll-hunt > .content {padding:.2em .4em}
+  .hunt-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hunt-tools {gap:.35em}
+  #game dialog.scroll-hunt .hunt-tools button {font-size:.84em;padding:.27em .45em}
+  #game dialog.scroll-hunt .hunt-tools [data-hunt-action=hint] {margin-left:0}
+  .hunt-viewport {height:clamp(170px,39dvh,340px)}
+  #game #world button#scroll-hunt-tip {width:45cqw}
+}
+@media (max-height:500px) {
+  .hunt-viewport {height:clamp(115px,38dvh,240px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .hunt-entry-dot,.hunt-stamp-new,.hunt-miss-ripple,.hunt-discovery-new {animation:none}
+  .hunt-plane.hunt-moving {transition:none}
+}
