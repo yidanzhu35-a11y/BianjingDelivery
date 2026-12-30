@@ -5,7 +5,7 @@ const SIGNBOARD_CONFIG = {
   height:16.5,
   chronicleEntryId:"trade",
   glowOpacity:.82,
-  soundVolume:.12,
+
   triggerTiming:"onClose", // Use "onClick" to collect as soon as the panel opens.
   SIGNBOARD_IMG_PATH:"",
   SIGNBOARD_DEBUG_OUTLINE:false
@@ -23,30 +23,7 @@ const SIGNBOARD_CONFIG = {
   };
   const dialog = document.querySelector("#game > dialog");
   let active;
-  let audio;
 
-  async function playWoodTap() {
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) return;
-    try {
-      audio ??= new Audio();
-      if (audio.state !== "running") await audio.resume();
-    } catch {
-      return;
-    }
-    const start = audio.currentTime;
-    for (const [frequency,level,duration] of [[480,1,.13],[935,.32,.075],[1470,.10,.034]]) {
-      const tone = audio.createOscillator();
-      const envelope = audio.createGain();
-      tone.frequency.value = frequency;
-      envelope.gain.setValueAtTime(.0001,start);
-      envelope.gain.linearRampToValueAtTime(level * SIGNBOARD_CONFIG.soundVolume,start + .003);
-      envelope.gain.exponentialRampToValueAtTime(.0001,start + duration);
-      tone.connect(envelope).connect(audio.destination);
-      tone.start(start);
-      tone.stop(start + duration);
-    }
-  }
 
   function copy() {
     return `<span class="shop-signboard-copy">
@@ -101,7 +78,7 @@ const SIGNBOARD_CONFIG = {
         story.scrollIntoView({block:dish?.card ? "start" : "nearest"});
       };
     }
-    void playWoodTap();
+
     if (SIGNBOARD_CONFIG.triggerTiming === "onClick") unlock();
   };
 

@@ -180,6 +180,7 @@
     $("#clues").classList.toggle("fresh", s.unread.length > 0);
     $("#money").textContent = s.coins + " 文";
     Game.refreshChronicleButton();
+    $("#travel-report").hidden = !s.delivered;
     $("#clues").textContent = s.location === 3 && Game.canSolve() && !s.delivered ? "线索簿 · 交付" : "线索簿";
     for (const actor of actors) actor.el.classList.toggle("important", !!actor.active?.());
   };
@@ -284,6 +285,7 @@
   $("#guide").onclick = $("#help").onclick = instructions;
   $("#clues").onclick = Game.journal;
   $("#book").onclick = () => Game.collection();
+  $("#travel-report").onclick = Game.summary;
   for (const type of ["pointerdown","click"]) {
     $("#world").addEventListener(type,() => playerIdle.interrupt(),true);
   }

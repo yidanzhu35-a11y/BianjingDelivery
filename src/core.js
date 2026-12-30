@@ -11,7 +11,7 @@ const Game = {
   route: ["shop", "market", "bridge", "tea"],
   reset(playerName = DEFAULT_PLAYER_NAME) {
     this.state = {
-      playerName,
+      playerName, travel:{foods:new Set(), hunts:new Set(), tea:false},
       location: 0, coins: 5, order: false, read: false,
       scraps: [], assembled: [], across: false, packing: { moves: [], selected: null, completed: false }, mark: false,
       unread: [], witnesses: {}, recipient: "", evidence: [], unlocked: [], chronicleNew: [], delivered: false
