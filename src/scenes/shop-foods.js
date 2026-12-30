@@ -139,7 +139,7 @@ const BOOK_RECIPES = [...SHOP_MENU_DISHES, NIGHT_MARKET_BAOZI, {
   story:["北宋人点茶，先将茶饼碾成细末，过罗筛细，再在盏中注少量热水，把茶末调成细滑的茶膏。随后边注汤边用茶筅快速击拂，黑釉盏里渐渐浮起一层洁白绵密的汤花。","斗茶时，人们既看汤花是否洁白，也看它能否贴着盏壁久聚不散。盏边迟迟不露水痕的样子，便称为“咬盏”。"],
   source:"（宋）蔡襄《茶录》",
   unlockHint:"到街市跟周娘子完成点茶，或点摊边的茶壶买茶、读完茶饮见闻。",
-  card:{image:Game.image("tea-table"),alt:"游戏插画中的街市茶案",imageCredit:"游戏插画 · 街市茶案"}
+  card:{image:"assets/cards/diancha.jpg",alt:"游戏插画中的街市茶案",imageCredit:"游戏插画 · 街市茶案"}
 }];
 
 (() => {
