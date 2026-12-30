@@ -1,3 +1,11 @@
+/* Map-only subset of the original Planschrift P1 font, including 舍. */
+@font-face {
+  font-family:"Planschrift Map";
+  src:url("./PlanschriftMap-Regular.woff") format("woff");
+  font-style:normal;
+  font-weight:400;
+  font-display:block;
+}
 @font-face {
   font-family:"Planschrift P1";
   src:url("./PlanschriftP1-Regular.woff") format("woff");
