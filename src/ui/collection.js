@@ -96,6 +96,7 @@ const DEFAULT_ILLUSTRATION_REFERENCE = {
 
   Game.chronicleProgress = (separator = "/") => Game.state.unlocked.length + separator + total;
   const complete = () => Game.state.unlocked.length === total;
+  Game.chronicleComplete = complete;
   const sections = {
     city:{title:"市井见闻", entries:Object.entries(records).map(([id,item]) => ({id,...item})),
       owns:id => Game.state.unlocked.includes(id)},
@@ -152,6 +153,7 @@ const DEFAULT_ILLUSTRATION_REFERENCE = {
   const isBookOpen = () => dialog.open && dialog.classList.contains("field-book");
 
   Game.noteBookDiscovery = (name,id) => {
+    Game.playWoodClick("stamp");
     ledger[name + "." + id] = ++sequence;
     saveLedger();
     Game.refreshChronicleButton();
@@ -179,6 +181,7 @@ const DEFAULT_ILLUSTRATION_REFERENCE = {
   };
   Game.unlockChronicle = (id,origin) => {
     const run = Game.state;
+    if (id === "drink") run.travel.tea = true;
     if (!canUnlock(id,run)) return false;
     const pending = pendingByRun.get(run) ?? new Set();
     pendingByRun.set(run,pending);

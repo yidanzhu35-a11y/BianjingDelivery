@@ -262,6 +262,7 @@
     function reveal() {
       if (found.has(level.id)) return;
       found.add(level.id);
+      Game.state.travel.hunts.add(level.id);
       save();
       refreshEntry();
       Game.noteBookDiscovery("hunt",level.id);

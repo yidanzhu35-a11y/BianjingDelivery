@@ -158,7 +158,9 @@ const BOOK_RECIPES = [...SHOP_MENU_DISHES, NIGHT_MARKET_BAOZI, {
   Game.unlockedFoods = unlockedFoods;
   Game.collectFood = (id,notify = true) => {
     const dish = BOOK_RECIPES.find(item => item.id === id);
-    if (!dish || unlockedFoods.has(id)) return false;
+    if (!dish) return false;
+    if (notify && id !== "song_diancha") Game.state.travel.foods.add(id);
+    if (unlockedFoods.has(id)) return false;
     unlockedFoods.add(id);
     try {
       sessionStorage.setItem(key,JSON.stringify([...unlockedFoods]));

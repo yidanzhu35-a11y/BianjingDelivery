@@ -81,6 +81,7 @@
 
     function split() {
       if (lineIndex >= 0) return;
+      Game.playWoodClick("stamp");
       Game.collectFood(dish.id);
       picture.classList.add("is-broken");
       picture.setAttribute("aria-label","掰开后露出羊肉馅的小馒头");

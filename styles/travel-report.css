@@ -1,0 +1,38 @@
+#game dialog.travel-report {
+  width:min(92vw,750px);max-height:90dvh;padding:clamp(16px,2vw,32px);
+  border:4px double #765a3f;background-color:#f2ebd9;
+  font-size:clamp(15px,1.35vw,19px);text-align:center;
+}
+.travel-report[open] {display:flex;flex-direction:column;overflow:hidden}
+.travel-report #heading {display:flex;align-items:center;justify-content:center;gap:.5em;margin:0 28px .4em;color:#8c4432;font-size:1.8em}
+.travel-report .content {overflow:auto;overscroll-behavior:contain;padding:0 .5em .35em;min-height:0}
+.travel-receipt {display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:.2em 1.1em;padding:.5em 0;border-block:1px solid #b29870;font-size:.88em}
+.travel-receipt small {color:#715e49}
+.travel-spread {display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,36px);padding:1em 0 .65em}
+.travel-hero {height:clamp(110px,19vh,185px);max-width:28%;object-fit:contain}
+.travel-foods {display:flex;align-items:center;justify-content:center;gap:.65em;max-width:70%;min-width:0}
+.travel-foods figure {margin:0;min-width:0;font-size:.8em}
+.travel-foods img {display:block;object-fit:contain;width:100%;height:clamp(64px,12vh,118px);max-width:160px;background:#f4ecdc;border:3px double #ab916e}
+.travel-poem {text-align:left;line-height:1.85;padding:.25em .7em}
+.travel-poem p+p {margin-top:.25em}
+.travel-stats {display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #b29870;margin:.8em 0;padding:.65em 0}
+.travel-stats div+div {border-left:1px solid #c3ae8e}
+.travel-stats dt {font-size:.8em}
+.travel-stats dd {margin:0;font-size:1.3em;color:#86422f}
+.travel-rank {display:inline-block;padding:.35em 1.25em;background:#914733;color:#fff1d5;border:3px double #dabc81}
+.travel-comment {color:#73583e;font-size:.9em;margin:.4em}
+.travel-stamps {display:flex;justify-content:center;gap:.7em;flex-wrap:wrap}
+.travel-seal {display:inline-block;width:2.65em;padding:.16em .17em;border:3px double #9c4733;color:#9c4733;line-height:1.1;font-size:.88em;letter-spacing:.06em;transform:rotate(-4deg);font-weight:700}
+.travel-report #heading small {font-size:.44em}
+.travel-report .actions {flex:none;margin:.7em 0 0;gap:1em}
+#game .travel-report .actions button,body .travel-preview button {font-size:1em;padding:.4em .9em}
+.travel-status {font-size:.85em}
+body dialog.travel-preview {width:fit-content;max-width:96vw;max-height:96dvh;padding:12px 18px;font-size:15px}
+.travel-preview img {display:block;max-width:85vw;height:min(74dvh,135vw);object-fit:contain;margin:auto;user-select:auto}
+.travel-preview p {margin:.45em 0}
+#world nav #travel-report {font-size:.9em;padding-inline:.7em}
+@media (max-width:600px) {
+  .travel-report .content {padding-inline:0}
+  .travel-report .travel-stats dt {font-size:12px}
+  .travel-report .travel-poem {padding-inline:.2em}
+}
